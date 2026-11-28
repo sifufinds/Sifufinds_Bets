@@ -4,6 +4,8 @@
 import os
 import json
 import re
+import hashlib
+import subprocess
 from datetime import date, datetime
 
 BASE    = os.path.dirname(os.path.abspath(__file__))
@@ -29,17 +31,109 @@ def _is_noindex(index_html_path: str) -> bool:
     return bool(_NOINDEX_RE.search(head))
 
 
+LASTMOD_MANIFEST = os.path.join(BASE, 'data', 'sitemap_lastmod.json')
+_manifest: dict = {}
+_git_dates: dict | None = None
+_manifest_dirty = False
+
+
+def _load_manifest() -> None:
+    global _manifest
+    try:
+        with open(LASTMOD_MANIFEST, encoding='utf-8') as f:
+            _manifest = json.load(f)
+    except (OSError, json.JSONDecodeError):
+        _manifest = {}
+
+
+def _git_last_commit_dates() -> dict:
+    """path -> ISO date of the last commit touching it (one pass over history).
+
+    Only used to seed a page the manifest has never seen, so a first run
+    reports when each page really last changed rather than "today".
+    """
+    global _git_dates
+    if _git_dates is not None:
+        return _git_dates
+    _git_dates = {}
+    try:
+        shallow = subprocess.run(['git', 'rev-parse', '--is-shallow-repository'], cwd=BASE,
+                                 capture_output=True, text=True, timeout=30).stdout.strip()
+    except (OSError, subprocess.SubprocessError):
+        shallow = 'true'
+    if shallow != 'false':
+        return _git_dates  # shallow history would stamp every page with the graft date
+    try:
+        out = subprocess.run(
+            ['git', 'log', '--format=@@%cs', '--name-only', '--no-renames'],
+            cwd=BASE, capture_output=True, text=True, timeout=300, check=True,
+        ).stdout
+    except (OSError, subprocess.SubprocessError):
+        return _git_dates
+    current = None
+    for line in out.splitlines():
+        if line.startswith('@@'):
+            current = line[2:]
+        elif line and current:
+            _git_dates.setdefault(line, current)  # newest commit comes first
+    return _git_dates
+
+
+_post_dates: dict | None = None
+
+
+def _post_published_dates() -> dict:
+    """blog/<slug>/index.html -> post's published_at date (seed fallback)."""
+    global _post_dates
+    if _post_dates is None:
+        _post_dates = {}
+        try:
+            with open(os.path.join(BASE, 'blog', 'posts.json'), encoding='utf-8') as f:
+                for post in json.load(f).get('posts', []):
+                    if post.get('slug') and post.get('published_at'):
+                        _post_dates[f"blog/{post['slug']}/index.html"] = post['published_at'][:10]
+        except (OSError, json.JSONDecodeError):
+            pass
+    return _post_dates
+
+
 def file_lastmod(url: str) -> str:
-    """Return the ISO date of the index.html for this URL, falling back to TODAY."""
+    """ISO date this page's content last actually changed.
+
+    The date only moves when the file's content hash differs from the one
+    recorded in data/sitemap_lastmod.json. It is never bumped just because a
+    build ran or a file was re-checked-out (mtime on a CI checkout is always
+    "today", which made all 3,001 URLs claim to be modified every day and
+    taught Google to ignore lastmod).
+    """
+    global _manifest_dirty
     path = url.replace(DOMAIN, '').strip('/')
-    candidates = [
-        os.path.join(BASE, path, 'index.html'),
-        os.path.join(BASE, path + '.html'),
-    ]
-    for fp in candidates:
-        if os.path.exists(fp):
-            return datetime.fromtimestamp(os.path.getmtime(fp)).strftime('%Y-%m-%d')
+    for rel in (f'{path}/index.html' if path else 'index.html', path + '.html'):
+        fp = os.path.join(BASE, rel)
+        if not os.path.isfile(fp):
+            continue
+        with open(fp, 'rb') as f:
+            digest = hashlib.sha1(f.read()).hexdigest()
+        entry = _manifest.get(rel)
+        if entry and entry.get('hash') == digest:
+            return entry['date']
+        if entry:
+            date_str = TODAY  # content really changed
+        else:
+            date_str = (_git_last_commit_dates().get(rel)
+                        or _post_published_dates().get(rel) or TODAY)
+        _manifest[rel] = {'hash': digest, 'date': date_str}
+        _manifest_dirty = True
+        return date_str
     return TODAY
+
+
+def _save_manifest() -> None:
+    if not _manifest_dirty:
+        return
+    os.makedirs(os.path.dirname(LASTMOD_MANIFEST), exist_ok=True)
+    with open(LASTMOD_MANIFEST, 'w', encoding='utf-8') as f:
+        json.dump(dict(sorted(_manifest.items())), f, indent=0, separators=(',', ':'))
 
 # Directories to exclude from crawl
 EXCLUDED_DIRS = {
@@ -202,7 +296,7 @@ def build_child_sitemap(name: str, urls: list[str]) -> str:
     return '\n'.join(lines)
 
 
-def build_sitemap_index(child_names: list[str]) -> str:
+def build_sitemap_index(child_names: list[str], child_lastmods: dict | None = None) -> str:
     lines = [
         '<?xml version="1.0" encoding="UTF-8"?>',
         '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
@@ -214,7 +308,7 @@ def build_sitemap_index(child_names: list[str]) -> str:
         lines += [
             '  <sitemap>',
             f'    <loc>{DOMAIN}/{name}</loc>',
-            f'    <lastmod>{TODAY}</lastmod>',
+            f'    <lastmod>{(child_lastmods or {}).get(name, TODAY)}</lastmod>',
             '  </sitemap>',
         ]
     lines.append('</sitemapindex>')
@@ -222,6 +316,7 @@ def build_sitemap_index(child_names: list[str]) -> str:
 
 
 def main():
+    _load_manifest()
     urls = collect_urls()
     print(f'  Found {len(urls)} indexable URLs')
 
@@ -244,6 +339,7 @@ def main():
 
     # Write child sitemaps
     written_names = []
+    child_lastmods: dict = {}
     for name, urls_in_bucket in buckets.items():
         if not urls_in_bucket:
             continue
@@ -252,13 +348,15 @@ def main():
         with open(out_path, 'w', encoding='utf-8') as f:
             f.write(content)
         written_names.append(name)
+        child_lastmods[name] = max(file_lastmod(u) for u in urls_in_bucket)
         print(f'  ✓  {name} — {len(urls_in_bucket)} URLs')
 
     # Write sitemap index
-    index_content = build_sitemap_index(written_names)
+    index_content = build_sitemap_index(written_names, child_lastmods)
     index_path = os.path.join(BASE, 'sitemap.xml')
     with open(index_path, 'w', encoding='utf-8') as f:
         f.write(index_content)
+    _save_manifest()
     print(f'  ✓  sitemap.xml (index) — {len(written_names)} child sitemaps, {len(urls)} total URLs')
 
 

@@ -2441,6 +2441,14 @@ def main():
     print(f'\n✅  {pages_created} static blog post pages created ({pages_skipped} already existed).')
     print(f'    Total blog posts in JSON: {len(data["posts"])}')
 
+    # Keep the crawlable HTML archive (and the /blog/ hub's static links) in
+    # step with posts.json. Failure must never block post generation.
+    try:
+        import gen_blog_archive
+        gen_blog_archive.main([])
+    except Exception as exc:  # noqa: BLE001
+        print(f'⚠️  blog archive not updated: {exc}')
+
 
 if __name__ == '__main__':
     main()
