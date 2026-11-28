@@ -112,6 +112,11 @@ RewriteRule ^winwinbet/?$ "https://refpa49781.com/L?tag=d_6330538m_126158c_&site
 RewriteRule ^megapari/?$ "https://6330487.megapari-229404.com" [R=301,L,NC]
 RewriteRule ^megapari-apk/?$ "https://refpazitag.top/L?tag=d_6330487m_54987c_&site=6330487&ad=54987" [R=301,L,NC]
 RewriteRule ^megapari-ios/?$ "https://6330487ai.megapari-229404.com" [R=301,L,NC]
+# AfricaSports, LekkerBets, BetNeptune, AceLucky affiliate links (added 2026-11-28).
+RewriteRule ^africasports/?$ "https://wyn.one/ypVtmzViWB" [R=301,L,NC]
+RewriteRule ^lekkerbets/?$ "https://wyn.one/tSRJVdkVbS" [R=301,L,NC]
+RewriteRule ^betneptune/?$ "https://wyn.one/bKrTslNnVH" [R=301,L,NC]
+RewriteRule ^acelucky/?$ "https://wyn.one/yhmPSkfpAY" [R=301,L,NC]
 # Betika is no longer promoted (removed 2026-10-21). Old masked/social links go to the
 # relevant on-site country comparison instead of the operator.
 RewriteRule ^betika/?$ /best-betting-in-kenya/ [R=301,L,NC]
