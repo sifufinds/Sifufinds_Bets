@@ -1,13 +1,37 @@
 {
   "date": "2026-11-28",
-  "total": 136,
+  "total": 140,
   "by_severity": {
     "CRITICAL": 0,
-    "HIGH": 0,
+    "HIGH": 4,
     "MEDIUM": 135,
     "INFO": 1
   },
   "issues": [
+    {
+      "severity": "HIGH",
+      "check": "title_length",
+      "page": "bafana-trio-mls-cup-playoff-south-africa",
+      "detail": "Title 76 chars (max 60): 'Bafana Trio Face MLS Cup Playoff Fight Survival \u2013 South Africa Betting'"
+    },
+    {
+      "severity": "HIGH",
+      "check": "title_length",
+      "page": "coupe-caf-singida-black-stars-en-route-pour-betting-tips-tanzania",
+      "detail": "Title 65 chars (max 60): 'Coupe CAF Singida Black Stars en route pour betting tips Tanzania'"
+    },
+    {
+      "severity": "HIGH",
+      "check": "meta_desc_length",
+      "page": "bafana-trio-mls-cup-playoff-south-africa",
+      "detail": "Excerpt 156 chars (max 155)"
+    },
+    {
+      "severity": "HIGH",
+      "check": "meta_desc_length",
+      "page": "coupe-caf-singida-black-stars-en-route-pour-betting-tips-tanzania",
+      "detail": "Excerpt 159 chars (max 155)"
+    },
     {
       "severity": "MEDIUM",
       "check": "potential_duplicate",
