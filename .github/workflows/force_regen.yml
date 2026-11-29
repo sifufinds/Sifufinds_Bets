@@ -1,0 +1,58 @@
+name: Rebuild blog pages after content edit (one-off, self-removing)
+
+# Found 2026-11-29: gen_blog_post_pages.py skips any post directory that
+# already exists unless run with --force. So the tone/accuracy pass wrote new
+# titles and bodies into blog/posts.json, the generator skipped every existing
+# page, and the live HTML still showed the old title and the old amputee
+# preview. This rebuilds every page from the current posts.json, then deletes
+# itself.
+
+on:
+  push:
+    paths:
+      - ".github/workflows/force_regen.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  regen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install fonts for feature images
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq fonts-dejavu-core fonts-noto-color-emoji
+
+      - name: Rebuild every blog page from posts.json
+        run: python3 gen_blog_post_pages.py --force
+
+      - name: Pre-deploy gates
+        run: |
+          python3 scripts/validate_site.py
+          python3 scripts/audit_titles.py
+          python3 scripts/seo_check.py
+          python3 scripts/compliance_check.py
+
+      - name: Commit and push
+        run: |
+          git config user.name "SifuFinds Agent"
+          git config user.email "agents@sifufinds.com"
+          git add -A
+          git diff --cached --quiet && echo "Nothing to commit" && exit 0
+          git commit -m "fix(blog): regenerate all post pages from posts.json so tone-pass edits reach the HTML"
+          git push
+
+      - name: Remove this workflow
+        run: |
+          git rm -q .github/workflows/force_regen.yml
+          git commit -m "chore: remove one-off regeneration workflow"
+          git push
