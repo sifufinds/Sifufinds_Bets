@@ -1,13 +1,55 @@
 {
-  "date": "2026-11-28",
-  "total": 136,
+  "date": "2026-11-29",
+  "total": 143,
   "by_severity": {
     "CRITICAL": 0,
-    "HIGH": 0,
-    "MEDIUM": 135,
+    "HIGH": 6,
+    "MEDIUM": 136,
     "INFO": 1
   },
   "issues": [
+    {
+      "severity": "HIGH",
+      "check": "title_length",
+      "page": "caf-patrice-motsepe-abuja-betting-tips-tanzania",
+      "detail": "Title 64 chars (max 60): 'CAF Patrice Motsepe in Abuja: Betting Tips & Tanzania Guide 2024'"
+    },
+    {
+      "severity": "HIGH",
+      "check": "title_length",
+      "page": "where-to-watch-monmouth-vs-harvard-betting-tips-south-africa",
+      "detail": "Title 61 chars (max 60): 'Where to Watch Monmouth vs Harvard: South Africa Betting Tips'"
+    },
+    {
+      "severity": "HIGH",
+      "check": "title_length",
+      "page": "win-or-lose-harambee-stars-benni-mccarthy-betting-tips-kenya",
+      "detail": "Title 73 chars (max 60): \"Win or Lose: Why Harambee Stars' Benni McCarthy Betting Tips Kenya Mat\""
+    },
+    {
+      "severity": "HIGH",
+      "check": "title_length",
+      "page": "ligue-des-champions-caf-derby-betting-tips-tanzania",
+      "detail": "Title 83 chars (max 60): 'Ligue des Champions CAF o\u00f9 suivre le derby betting tips en Tanzanie \u2013 '"
+    },
+    {
+      "severity": "HIGH",
+      "check": "meta_desc_length",
+      "page": "where-to-watch-monmouth-vs-harvard-betting-tips-south-africa",
+      "detail": "Excerpt 173 chars (max 155)"
+    },
+    {
+      "severity": "HIGH",
+      "check": "meta_desc_length",
+      "page": "ligue-des-champions-caf-derby-betting-tips-tanzania",
+      "detail": "Excerpt 164 chars (max 155)"
+    },
+    {
+      "severity": "MEDIUM",
+      "check": "potential_duplicate",
+      "page": "where-to-watch-monmouth-vs-harvard-betting-tips-south-africa",
+      "detail": "High title overlap (5 meaningful tokens) with 'monmouth-vs-harvard-betting-tips-south-africa' \u2014 consider noindex"
+    },
     {
       "severity": "MEDIUM",
       "check": "potential_duplicate",
