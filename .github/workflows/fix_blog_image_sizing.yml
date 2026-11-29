@@ -1,0 +1,85 @@
+name: Fix blog image sizing (one-off, self-removing)
+
+# Added 2026-11-29: in-article markdown images rendered at their natural
+# width (1792px) because nothing constrained .post-body img. They overflowed
+# the 760px article column on every post and made the page scroll sideways on
+# mobile. This applies the rule to the generator template (future posts), to
+# assets/shared.css (every page), and to the one post already live, then
+# deletes itself. Re-runnable: every edit is a no-op when the rule is present.
+
+on:
+  push:
+    paths:
+      - ".github/workflows/fix_blog_image_sizing.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Apply image-width rule
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+
+          RULE = ".post-body img{display:block;max-width:100%;height:auto;border-radius:10px;margin:18px 0}"
+          changed = []
+
+          # 1. Generator template: future posts get it inline.
+          gen = Path("gen_blog_post_pages.py")
+          if gen.exists():
+              src = gen.read_text(encoding="utf-8")
+              anchor = ".post-body{{max-width:760px;font-size:15px;color:#222;line-height:1.8}}"
+              rule_tpl = RULE.replace("{", "{{").replace("}", "}}")
+              if anchor in src and ".post-body img" not in src:
+                  gen.write_text(src.replace(anchor, anchor + "\n" + rule_tpl, 1), encoding="utf-8")
+                  changed.append("gen_blog_post_pages.py")
+
+          # 2. Shared stylesheet: covers every existing page.
+          css = Path("assets/shared.css")
+          if css.exists():
+              src = css.read_text(encoding="utf-8")
+              if ".post-body img" not in src:
+                  css.write_text(src.rstrip() + "\n\n/* In-article images must stay inside the article column (added 2026-11-29) */\n" + RULE + "\n", encoding="utf-8")
+                  changed.append("assets/shared.css")
+
+          # 3. The post that is already live, patched in place.
+          page = Path("blog/premier-league-predictions-how-to-read-picks-and-odds/index.html")
+          if page.exists():
+              src = page.read_text(encoding="utf-8")
+              anchor = ".post-body{max-width:760px;font-size:15px;color:#222;line-height:1.8}"
+              if anchor in src and ".post-body img" not in src:
+                  page.write_text(src.replace(anchor, anchor + "\n" + RULE, 1), encoding="utf-8")
+                  changed.append(str(page))
+
+          Path("changed.txt").write_text("\n".join(changed) if changed else "none", encoding="utf-8")
+          print("changed:", changed or "none")
+          PY
+
+      - name: Commit and push
+        run: |
+          git config user.name "SifuFinds Agent"
+          git config user.email "agents@sifufinds.com"
+          git add gen_blog_post_pages.py assets/shared.css blog/premier-league-predictions-how-to-read-picks-and-odds/index.html 2>/dev/null || true
+          if git diff --cached --quiet; then
+            echo "Nothing to commit"
+          else
+            git commit -m "fix(blog): cap in-article image width at the article column"
+            git push
+          fi
+          rm -f changed.txt
+
+      - name: Remove this one-off workflow
+        run: |
+          git rm -q .github/workflows/fix_blog_image_sizing.yml
+          git commit -m "chore: remove one-off image-sizing workflow"
+          git push
