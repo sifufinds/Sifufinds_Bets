@@ -2280,31 +2280,39 @@
     "CAF le président de la FFF, Philippe Diallo, betting tips Tanzania": {
       "slug": "caf-fff-president-philippe-diallo-betting-tips-tanzania",
       "posted_at": "2026-11-29T01:54:05.912402+00:00"
+    },
+    "Ligue des Champions CAF où suivre le derby betting tips Tanzania": {
+      "slug": "ligue-des-champions-caf-derby-betting-tips-tanzania",
+      "posted_at": "2026-11-29T02:58:18.709466+00:00"
+    },
+    "Win or lose Why Harambee Stars' Benni McCarthy betting tips Kenya": {
+      "slug": "win-or-lose-harambee-stars-benni-mccarthy-betting-tips-kenya",
+      "posted_at": "2026-11-29T03:11:20.598424+00:00"
     }
   },
   "last_run": {
-    "checked_at": "2026-11-29T01:54:09.671900+00:00",
-    "candidates_available": 361,
+    "checked_at": "2026-11-29T03:11:24.631266+00:00",
+    "candidates_available": 359,
     "attempted": 3,
     "written": 2,
     "attempts": [
       {
         "keyword": "Ligue des Champions CAF où suivre le derby betting tips Tanzania",
         "country": "Tanzania",
-        "result": "failed",
-        "reason": "quality_gate: final line was 'Oui, les opérateurs licenciés par le Gaming Board of Tanzania, comme Betway et 22Bet, acceptent les cartes Visa et Mastercard et sont tenus de respecter les normes de sécurité des données et de protection des joueurs.', must be exactly '*18+ | Bet Responsibly | T&Cs Apply*'"
-      },
-      {
-        "keyword": "REVEALED Young duo closes dream Chiefs promotion betting tips South Africa",
-        "country": "South Africa",
         "result": "written",
-        "slug": "chiefs-promotion-betting-tips-south-africa"
+        "slug": "ligue-des-champions-caf-derby-betting-tips-tanzania"
       },
       {
-        "keyword": "CAF le président de la FFF, Philippe Diallo, betting tips Tanzania",
+        "keyword": "Libye-Tunisie les Aigles de Carthage quittent le terrain, betting tips Tanzania",
         "country": "Tanzania",
+        "result": "failed",
+        "reason": "quality_gate: found a heading with 4+ '#' characters — FAQ questions must use exactly '### '"
+      },
+      {
+        "keyword": "Win or lose Why Harambee Stars' Benni McCarthy betting tips Kenya",
+        "country": "Kenya",
         "result": "written",
-        "slug": "caf-fff-president-philippe-diallo-betting-tips-tanzania"
+        "slug": "win-or-lose-harambee-stars-benni-mccarthy-betting-tips-kenya"
       }
     ]
   }
