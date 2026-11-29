@@ -1,0 +1,168 @@
+name: Content tone + accuracy pass (one-off, self-removing)
+
+# Added 2026-11-29. Fixes the problems found reviewing the 12 posts published
+# today: four truncated titles, em dashes the writer prompt already bans,
+# non-breaking hyphens, US spellings, and one post that previewed the Amputee
+# World Cup a week after Ghana had won it. Also patches the writer prompts,
+# which is what produced the sameness. Idempotent. Deletes itself at the end.
+
+on:
+  push:
+    paths:
+      - ".github/workflows/content_tone_pass.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  pass:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Apply the pass
+        run: |
+          python3 - <<'PYEOF'
+          import json, re, urllib.request
+          from pathlib import Path
+
+          TITLES = {
+              "comparing-the-best-free-bets-in-nigeria-for-2026-licensed-bookmaker-offers":
+                  "Best Free Bets in Nigeria 2026: Licensed Offers Compared",
+              "win-or-lose-harambee-stars-benni-mccarthy-betting-tips-kenya":
+                  "Harambee Stars Under Benni McCarthy: Kenya Betting Tips",
+              "amputee-world-cup-opentil-rallies-black-challenge-usa-betting-tips-ghana":
+                  "Ghana Win the Amputee World Cup: What It Means for Bettors",
+              "can-2027-rdc-desabre-betting-tips-tanzania":
+                  "CAN 2027 DR Congo Betting Tips: Desabre's Squad and Odds",
+          }
+          SPELL = {
+              "analyzing": "analysing", "analyzed": "analysed", "analyze": "analyse",
+              "professionalization": "professionalisation", "defense": "defence",
+              "maximizing": "maximising", "maximize": "maximise",
+              "optimizing": "optimising", "optimize": "optimise",
+              "organizing": "organising", "organize": "organise",
+              "realizing": "realising", "realize": "realise",
+              "emphasizing": "emphasising", "emphasize": "emphasise",
+              "minimizing": "minimising", "minimize": "minimise",
+              "prioritizing": "prioritising", "prioritize": "prioritise",
+              "utilizing": "utilising", "utilize": "utilise",
+              "favor": "favour", "favoring": "favouring",
+          }
+
+          def clean(t):
+              t = t.replace("\u2011", "-")
+              t = re.sub(r"([a-z0-9,)])\s*\u2014\s*([a-zA-Z])", r"\1, \2", t)
+              t = re.sub(r"([a-z0-9,)])\s*\u2014\s*", r"\1, ", t)
+              t = t.replace("\u2014", ", ")
+              t = re.sub(r"([a-z,)])\s*\u2013\s*([a-z])", r"\1, \2", t)
+              for us, uk in SPELL.items():
+                  t = re.sub(r"\b" + us + r"\b", uk, t, flags=re.I)
+              t = re.sub(r",\s*,", ",", t)
+              t = re.sub(r"[ \t]{2,}", " ", t)
+              t = re.sub(r",\s*([.!?])", r"\1", t)
+              return t
+
+          amp = urllib.request.urlopen(
+              "https://cdn.marblism.com/auC7rRm5H8v.md").read().decode("utf-8")
+          amp = re.sub(r"^# .*\n+", "", amp).strip()
+          amp = clean(amp)
+
+          path = Path("blog/posts.json")
+          data = json.loads(path.read_text(encoding="utf-8"))
+          retitled = replaced = cleaned = 0
+          for p in data["posts"]:
+              slug = p.get("slug", "")
+              if slug in TITLES and p.get("title") != TITLES[slug]:
+                  p["title"] = TITLES[slug]
+                  retitled += 1
+              if slug.startswith("amputee-world-cup-opentil"):
+                  if p.get("body") != amp:
+                      p["body"] = amp
+                      p["excerpt"] = ("Ghana won the 2026 Amputee Football World Cup in Mexico, "
+                                      "beating Morocco 1-0. What the result means for bettors, and "
+                                      "why there is no market to bet on it.")
+                      replaced += 1
+                  continue
+              new = clean(p.get("body", ""))
+              if new != p.get("body"):
+                  p["body"] = new
+                  cleaned += 1
+          path.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
+          print(f"retitled={retitled} replaced={replaced} cleaned={cleaned}")
+
+          VOICE = (
+              "\n- BANNED (found in every batch on 29 Nov): punters (write bettors or you), "
+              "this guide, in this article, landscape, leverage, seamless, robust, vibrant, "
+              "crucial, unlock, elevate, navigate, whether you, informed decision, delve, realm, "
+              "furthermore, moreover, additionally, in conclusion. If one is the natural word, "
+              "rewrite the sentence instead.\n"
+              "- NO BOILERPLATE SKELETON. Do not reflexively run How to choose the right bookmaker, "
+              "Step-by-step guide to placing a bet, Payment methods, Licensing and regulation and "
+              "Responsible gambling as five consecutive H2s. That template made six of twelve posts "
+              "on 29 Nov interchangeable. Keep a section only if it carries information specific to "
+              "this story, vary the order, and reduce responsible gambling to one paragraph at the "
+              "end without a heading.\n"
+              "- VARY THE OPENING. Never start with If you are looking for, When it comes to, "
+              "In the world of, Bettors frequently assume, Evaluating X requires, or a restatement "
+              "of the headline. Open with the answer, a number, or the most useful fact.\n"
+              "- SENTENCES AVERAGE 12 TO 18 WORDS. Split anything past 25.\n"
+              "- CONCRETE OVER ABSTRACT. Give the price, stake, percentage or date. Without the "
+              "number, say what the reader should check instead of describing it in general terms.\n"
+              "- CHECK THE EVENT IS STILL IN THE FUTURE before writing any preview. The Amputee "
+              "World Cup post published 29 Nov previewed a tournament that ended 22 Nov. If it is "
+              "over, write a retrospective with no betting CTA for it, or skip the story.\n"
+          )
+          patched = []
+          for f in ["agents/python/agent_priority_writer.py",
+                    "agents/python/agent_sports_blog.py",
+                    "agents/python/agent_country_trending_writer.py",
+                    "agents/python/agent_breaking_post.py",
+                    "agents/python/agent_brand_reviews.py"]:
+              fp = Path(f)
+              if not fp.exists():
+                  continue
+              src = fp.read_text(encoding="utf-8")
+              if "BANNED (found in every batch" in src or "BRAND VOICE:" not in src:
+                  continue
+              fp.write_text(src.replace("BRAND VOICE:", "BRAND VOICE:" + VOICE, 1),
+                            encoding="utf-8")
+              patched.append(f)
+          print("prompts patched:", patched or "none")
+          PYEOF
+
+      - name: Regenerate static pages
+        run: python3 gen_blog_post_pages.py
+
+      - name: Pre-deploy gates
+        run: |
+          python3 scripts/validate_site.py
+          python3 scripts/audit_titles.py
+          python3 scripts/seo_check.py
+          python3 scripts/compliance_check.py
+
+      - name: Commit and push
+        run: |
+          git config user.name "SifuFinds Agent"
+          git config user.email "agents@sifufinds.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Nothing to commit"
+          else
+            git commit -m "content: tone and accuracy pass, retitle truncated posts, rewrite amputee preview, tighten writer prompts"
+            git push
+          fi
+
+      - name: Remove this workflow
+        run: |
+          git rm -q .github/workflows/content_tone_pass.yml
+          git commit -m "chore: remove one-off tone pass workflow"
+          git push
