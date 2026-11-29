@@ -421,3 +421,6 @@ select.csel option{color:#222;background:#fff}
 /* CLS guard (2026-11-02): reserve the final height of the bars shared.js fills in, so the hero below no longer jumps when they populate (measured 10px desktop / 24px mobile). */
 .hbrands{min-height:54px}
 @media(max-width:600px){.tbar{min-height:43px}.snav,.snav-in{min-height:46px}}
+
+/* In-article images must stay inside the article column (added 2026-11-29) */
+.post-body img{display:block;max-width:100%;height:auto;border-radius:10px;margin:18px 0}
