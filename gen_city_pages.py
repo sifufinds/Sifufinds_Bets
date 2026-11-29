@@ -174,7 +174,7 @@ def make_city_page(c):
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title}</title>
-<meta name="description" content="{seo_meta_description(meta_desc)}">
+<meta name="description" content="{seo_meta_description(meta_desc, prefer_sentence=True)}">
 <meta name="keywords" content="betting sites {c['city'].lower()}, {c['city'].lower()} bookmakers, sports betting {c['city'].lower()} 2026, best betting {c['city'].lower()} {c['country'].lower()}, online betting {c['city'].lower()}">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
 <meta name="author" content="SifuFinds">
