@@ -898,7 +898,7 @@ def build_page(city_data):
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{seo_title(title.removesuffix(' | SifuFinds'))}</title>
-<meta name="description" content="{seo_meta_description(description)}">
+<meta name="description" content="{seo_meta_description(description, prefer_sentence=True)}">
 <meta name="keywords" content="{keywords}">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
 <meta name="author" content="SifuFinds">
