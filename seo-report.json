@@ -1,25 +1,13 @@
 {
   "date": "2026-11-29",
-  "total": 138,
+  "total": 136,
   "by_severity": {
     "CRITICAL": 0,
-    "HIGH": 2,
+    "HIGH": 0,
     "MEDIUM": 135,
     "INFO": 1
   },
   "issues": [
-    {
-      "severity": "HIGH",
-      "check": "title_length",
-      "page": "arsenal-vs-man-city-betting-tips-south-africa",
-      "detail": "Title 74 chars (max 60): 'Arsenal vs Man City betting tips South Africa \u2013 Best offers and how to'"
-    },
-    {
-      "severity": "HIGH",
-      "check": "meta_desc_length",
-      "page": "arsenal-vs-man-city-betting-tips-south-africa",
-      "detail": "Excerpt 156 chars (max 155)"
-    },
     {
       "severity": "MEDIUM",
       "check": "potential_duplicate",
