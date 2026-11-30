@@ -2339,28 +2339,28 @@
     }
   },
   "last_run": {
-    "checked_at": "2026-11-29T21:43:03.764173+00:00",
-    "candidates_available": 351,
+    "checked_at": "2026-11-29T23:42:20.099379+00:00",
+    "candidates_available": 349,
     "attempted": 3,
-    "written": 2,
+    "written": 0,
     "attempts": [
-      {
-        "keyword": "Elim. CAN 2027 Thomas Partey forfait pour le betting tips Tanzania",
-        "country": "Tanzania",
-        "result": "written",
-        "slug": "elim-can-2027-thomas-partey-forfait-betting-tips-tanzania"
-      },
-      {
-        "keyword": "Coupe CAF où suivre Maniema Union – Singida betting tips Uganda",
-        "country": "Uganda",
-        "result": "written",
-        "slug": "follow-maniema-union-singida-caf-confederation-cup-uganda-betting-tips"
-      },
       {
         "keyword": "Coupe CAF où suivre Maniema Union – Singida betting tips Zambia",
         "country": "Zambia",
         "result": "failed",
-        "reason": "quality_gate: fewer than 3 '### ' FAQ question headings found"
+        "reason": "quality_gate: found a heading with 4+ '#' characters — FAQ questions must use exactly '### '; final line was 'Mobile‑money withdrawals are usually instant, while bank transfers can take up to two business days. Visa card payouts may require an additional processing day.', must be exactly '*18+ | Bet Responsibly | T&Cs Apply*'"
+      },
+      {
+        "keyword": "Coupe CAF où suivre Maniema Union – Singida betting tips Ethiopia",
+        "country": "Ethiopia",
+        "result": "failed",
+        "reason": "quality_gate: no '## FAQ' section heading found"
+      },
+      {
+        "keyword": "Coupe CAF où suivre Maniema Union – Singida betting tips Ivory Coast",
+        "country": "Ivory Coast",
+        "result": "failed",
+        "reason": "quality_gate: final line was 'Yes. All bonuses come with a wagering requirement of x5, and the minimum odds for the bet must be 1.40. Terms and conditions apply, and the offers are valid for 30 days.', must be exactly '*18+ | Bet Responsibly | T&Cs Apply*'"
       }
     ]
   }
