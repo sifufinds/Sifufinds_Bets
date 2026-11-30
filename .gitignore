@@ -17,6 +17,11 @@
 *.pem
 *.p12
 *.pfx
+# Generated public pages/images whose slug happens to contain one of the words
+# above (e.g. 'victorias-secret-fashion-show') must still be committed and deployed.
+!blog/*/
+!blog/*/index.html
+!assets/og/*.png
 
 # ── Telegram session files ────────────────────────────────────────────────────
 *.session
