@@ -327,6 +327,11 @@ Write the guide now, following every rule in the system prompt exactly."""
             failures = _validate_body(body_candidate)
             if not failures:
                 meta = json.loads(_clean_json(meta_raw))
+                # LLMs occasionally echo the META template verbatim (a live
+                # "url-slug-Format" post shipped this way); never publish it.
+                if str(meta.get("slug", "")).strip().lower() == "url-slug-format":
+                    print("  ✗ LLM echoed the META template instead of filling it in")
+                    return None, "template_echo"
                 blog_body = body_candidate
                 break
 

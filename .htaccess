@@ -59,6 +59,16 @@ RewriteRule ^(.*)$ https://sifufinds.com/$1 [R=301,L]
 RewriteCond %{THE_REQUEST} /index\.html[\s?] [NC]
 RewriteRule ^(.*)index\.html$ /$1 [R=301,L]
 
+# Blog posts whose slugs were renamed to lowercase ASCII (the originals 403'd/404'd
+# live) or removed (an LLM echoed its META template as a real post).
+RewriteRule ^blog/url-slug-Format/?$ /blog/ [R=301,L]
+RewriteRule ^blog/journ(?:é|%C3%A9)e-fifa-marcel-dandjinou-messi-betting-tips-mozambique(-[a-z]{2})?/?$ /blog/journee-fifa-marcel-dandjinou-messi-betting-tips-mozambique$1/ [R=301,L,NE]
+RewriteRule ^blog/journ(?:é|%C3%A9)e-fifa-marcel-dandjinou-lionel-messi-betting-tips-zimbabwe(-[a-z]{2})?/?$ /blog/journee-fifa-marcel-dandjinou-lionel-messi-betting-tips-zimbabwe$1/ [R=301,L,NE]
+RewriteRule ^blog/journ(?:é|%C3%A9)e-fifa-marcel-dandjinou-messi-betting-tips-cameroon(-[a-z]{2})?/?$ /blog/journee-fifa-marcel-dandjinou-messi-betting-tips-cameroon$1/ [R=301,L,NE]
+RewriteRule ^blog/fifa-journ(?:é|%C3%A9)e-marcel-dandjinou-lionel-messi-betting-tips-uganda(-[a-z]{2})?/?$ /blog/fifa-journee-marcel-dandjinou-lionel-messi-betting-tips-uganda$1/ [R=301,L,NE]
+RewriteRule ^blog/jo(?:ã|%C3%A3)o-pedro-returns-to-brazil-squad-ancelottis-impact-on-nigeria-betting-tips(-[a-z]{2})?/?$ /blog/joao-pedro-returns-to-brazil-squad-ancelottis-impact-on-nigeria-betting-tips$1/ [R=301,L,NE]
+RewriteRule ^blog/f1-betting-preview-united-states-grand-Prix-2026/?$ /blog/f1-betting-preview-united-states-grand-prix-2026/ [R=301,L]
+
 # ── RAPIDWOMBAT WEBHOOK ───────────────────────────────────────────────────────
 # webhooks/rapidwombat.php authenticates with "Authorization: Bearer <token>",
 # which LiteSpeed/Apache strip before PHP unless copied into an env var. The

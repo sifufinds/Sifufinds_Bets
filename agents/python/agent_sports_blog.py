@@ -328,6 +328,11 @@ Write the article now. Base it on the REAL news provided above — do not invent
             return None
 
         meta = json.loads(_clean_json(meta_raw))
+        # LLMs occasionally echo the META template verbatim (a live
+        # "url-slug-Format" post shipped this way); never publish it.
+        if str(meta.get("slug", "")).strip().lower() == "url-slug-format":
+            print("  ✗ LLM echoed the META template instead of filling it in")
+            return None
 
         # Sanitise category: LLMs sometimes echo the enum notation "a|b|c" — take first token
         raw_cat = str(meta.get("category", category))

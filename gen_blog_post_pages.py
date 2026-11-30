@@ -8,7 +8,8 @@ Also generates 50+ new SEO-targeted posts and appends them to posts.json.
 """
 from __future__ import annotations
 
-import os, json, re, zlib, html
+import os, json, re, zlib, html, unicodedata
+import urllib.parse
 from datetime import datetime, timezone
 from urllib.parse import quote as urlquote
 from seo_meta import seo_title, seo_meta_description, strip_dangling_words  # noqa: E402
@@ -1004,10 +1005,51 @@ def resolve_title_collisions(posts: list, locale_translations: dict | None = Non
 
 
 def slugify(text: str) -> str:
+    text = unicodedata.normalize('NFKD', urllib.parse.unquote(text)).encode('ascii', 'ignore').decode('ascii')
     text = text.lower()
-    text = re.sub(r'[^\w\s-]', '', text)
+    text = re.sub(r'[^\w\s.-]', '', text)
     text = re.sub(r'[\s_-]+', '-', text)
-    return text.strip('-')
+    return text.strip('-.')
+
+
+_CANONICAL_SLUG_RE = re.compile(r'^[a-z0-9][a-z0-9.-]*$')
+
+
+def normalize_post_slugs(posts: list) -> dict:
+    """Rewrite slugs that don't survive the trip to Hostinger as a URL.
+
+    LLM writers sometimes return slugs with accents ('journée', 'joão'),
+    percent-escapes ('journ%C3%A9e') or capitals ('Grand-Prix'). Those
+    directories 404/403 on the live host even though they exist in the repo,
+    while sitemap-blog.xml still advertises them. Returns {old: new}.
+    """
+    existing = {p.get('slug') for p in posts}
+    renamed = {}
+    for post in posts:
+        slug = post.get('slug') or ''
+        if not slug or _CANONICAL_SLUG_RE.match(slug):
+            continue
+        base = slugify(slug) or slugify(post.get('title', '')) or 'post'
+        new_slug, n = base, 2
+        while new_slug in existing:
+            new_slug = f'{base}-{n}'
+            n += 1
+        print(f"  ⚠  non-canonical slug '{slug}' — renaming post {post.get('id', '?')} → '{new_slug}'")
+        post['slug'] = new_slug
+        existing.add(new_slug)
+        renamed[slug] = new_slug
+    if renamed:
+        for lg in LOCALES:
+            path = os.path.join(TRANSLATIONS_DIR, f'{lg}.json')
+            if not os.path.exists(path):
+                continue
+            with open(path, encoding='utf-8') as f:
+                tr = json.load(f)
+            if any(old in tr for old in renamed):
+                tr = {renamed.get(k, k): v for k, v in tr.items()}
+                with open(path, 'w', encoding='utf-8') as f:
+                    json.dump(tr, f, ensure_ascii=False, indent=2)
+    return renamed
 
 
 def _inline_md(text: str) -> str:
@@ -2358,6 +2400,11 @@ def main():
     # Load existing posts
     with open(POSTS_JSON, 'r', encoding='utf-8') as f:
         data = json.load(f)
+
+    if normalize_post_slugs(data.get('posts', [])):
+        with open(POSTS_JSON, 'w', encoding='utf-8') as f:
+            json.dump(data, f, ensure_ascii=False, indent=2)
+        print('  ✓  Normalised non-canonical slugs — posts.json updated')
 
     if dedupe_slugs(data.get('posts', [])):
         with open(POSTS_JSON, 'w', encoding='utf-8') as f:
