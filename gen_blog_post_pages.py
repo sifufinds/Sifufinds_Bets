@@ -2404,7 +2404,10 @@ def main():
     if normalize_post_slugs(data.get('posts', [])):
         with open(POSTS_JSON, 'w', encoding='utf-8') as f:
             json.dump(data, f, ensure_ascii=False, indent=2)
-        print('  ✓  Normalised non-canonical slugs — posts.json updated')
+        # blog/index.html reads window.POSTS_DATA before posts.json; keep it in step.
+        with open(os.path.join(BASE, 'blog', 'posts-data.js'), 'w', encoding='utf-8') as f:
+            f.write(f"window.POSTS_DATA={json.dumps(data, ensure_ascii=False)};\n")
+        print('  ✓  Normalised non-canonical slugs — posts.json + posts-data.js updated')
 
     if dedupe_slugs(data.get('posts', [])):
         with open(POSTS_JSON, 'w', encoding='utf-8') as f:
