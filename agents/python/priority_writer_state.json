@@ -2336,31 +2336,43 @@
     "Coupe CAF où suivre Maniema Union – Singida betting tips Uganda": {
       "slug": "follow-maniema-union-singida-caf-confederation-cup-uganda-betting-tips",
       "posted_at": "2026-11-29T21:41:48.159483+00:00"
+    },
+    "Coupe CAF où suivre Maniema Union – Singida betting tips Zambia": {
+      "slug": "maniema-union-singida-cfb-betting-tips-zambia",
+      "posted_at": "2026-11-30T01:40:55.226407+00:00"
+    },
+    "Coupe CAF où suivre Maniema Union – Singida betting tips Ethiopia": {
+      "slug": "coupe-caf-maniema-union-singida-live-streams-betting-tips-ethiopia",
+      "posted_at": "2026-11-30T01:41:16.215780+00:00"
+    },
+    "Coupe CAF où suivre Maniema Union – Singida betting tips Ivory Coast": {
+      "slug": "maniema-union-singida-betting-tips-ivory-coast",
+      "posted_at": "2026-11-30T01:41:30.778347+00:00"
     }
   },
   "last_run": {
-    "checked_at": "2026-11-29T23:42:20.099379+00:00",
+    "checked_at": "2026-11-30T01:41:34.210298+00:00",
     "candidates_available": 349,
     "attempted": 3,
-    "written": 0,
+    "written": 3,
     "attempts": [
       {
         "keyword": "Coupe CAF où suivre Maniema Union – Singida betting tips Zambia",
         "country": "Zambia",
-        "result": "failed",
-        "reason": "quality_gate: found a heading with 4+ '#' characters — FAQ questions must use exactly '### '; final line was 'Mobile‑money withdrawals are usually instant, while bank transfers can take up to two business days. Visa card payouts may require an additional processing day.', must be exactly '*18+ | Bet Responsibly | T&Cs Apply*'"
+        "result": "written",
+        "slug": "maniema-union-singida-cfb-betting-tips-zambia"
       },
       {
         "keyword": "Coupe CAF où suivre Maniema Union – Singida betting tips Ethiopia",
         "country": "Ethiopia",
-        "result": "failed",
-        "reason": "quality_gate: no '## FAQ' section heading found"
+        "result": "written",
+        "slug": "coupe-caf-maniema-union-singida-live-streams-betting-tips-ethiopia"
       },
       {
         "keyword": "Coupe CAF où suivre Maniema Union – Singida betting tips Ivory Coast",
         "country": "Ivory Coast",
-        "result": "failed",
-        "reason": "quality_gate: final line was 'Yes. All bonuses come with a wagering requirement of x5, and the minimum odds for the bet must be 1.40. Terms and conditions apply, and the offers are valid for 30 days.', must be exactly '*18+ | Bet Responsibly | T&Cs Apply*'"
+        "result": "written",
+        "slug": "maniema-union-singida-betting-tips-ivory-coast"
       }
     ]
   }
