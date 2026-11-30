@@ -6,7 +6,12 @@ name: Publish BTTS tips article (one-off, self-removing)
 # Instead this pulls the finished markdown from its published URL, wraps it in
 # the same {id, title, content, cover_image} payload the RapidWombat webhook
 # sends, and runs the repo's own importer plus every pre-deploy gate. Same
-# code path, same checks, no giant string. Deletes itself when done.
+# code path, same checks, no giant string.
+#
+# Run 1 failed at the import step with no readable log (job logs need admin
+# rights over the API), so this version captures the importer's stdout and
+# stderr into import-log.txt and commits it even when the import fails, which
+# is the only way to see the rejection reason from outside the runner.
 
 on:
   push:
@@ -53,16 +58,40 @@ jobs:
           PYEOF
 
       - name: Import the article
+        id: import
         working-directory: agents/python
-        run: python agent_rapidwombat_import.py --payload-file "$GITHUB_WORKSPACE/article.json"
+        run: |
+          set +e
+          python -u agent_rapidwombat_import.py \
+            --payload-file "$GITHUB_WORKSPACE/article.json" \
+            > "$GITHUB_WORKSPACE/import-log.txt" 2>&1
+          code=$?
+          cat "$GITHUB_WORKSPACE/import-log.txt"
+          echo "exit_code=$code" >> "$GITHUB_OUTPUT"
+          exit 0
+
+      - name: Commit the import log when the import failed
+        if: steps.import.outputs.exit_code != '0'
+        run: |
+          git config user.name "SifuFinds Agent"
+          git config user.email "agents@sifufinds.com"
+          git add -f import-log.txt
+          git commit -m "chore: capture BTTS import failure log"
+          for i in 1 2 3; do
+            if git push; then break; fi
+            git pull --rebase origin main
+          done
 
       - name: Regenerate blog pages
+        if: steps.import.outputs.exit_code == '0'
         run: python3 gen_blog_post_pages.py --force
 
       - name: Heal anything the gates would reject
+        if: steps.import.outputs.exit_code == '0'
         run: python3 scripts/heal_blog_gates.py
 
       - name: Pre-deploy gates
+        if: steps.import.outputs.exit_code == '0'
         run: |
           python3 scripts/validate_site.py
           python3 scripts/audit_titles.py
@@ -72,6 +101,7 @@ jobs:
           python3 scripts/check_country_count.py
 
       - name: Commit and push
+        if: steps.import.outputs.exit_code == '0'
         run: |
           git config user.name "SifuFinds Agent"
           git config user.email "agents@sifufinds.com"
@@ -88,6 +118,7 @@ jobs:
           exit 1
 
       - name: Remove this workflow
+        if: steps.import.outputs.exit_code == '0'
         run: |
           git rm -q .github/workflows/publish_btts.yml
           git commit -m "chore: remove one-off BTTS publish workflow"
