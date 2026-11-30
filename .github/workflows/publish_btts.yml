@@ -1,0 +1,94 @@
+name: Publish BTTS tips article (one-off, self-removing)
+
+# 2026-11-30. The repository-dispatch route cannot carry this article: the
+# gzip+base64 body is a 4.9 KB single-line string and it gets truncated in
+# transit, so the import rejects it with "client_payload must be valid JSON".
+# Instead this pulls the finished markdown from its published URL, wraps it in
+# the same {id, title, content, cover_image} payload the RapidWombat webhook
+# sends, and runs the repo's own importer plus every pre-deploy gate. Same
+# code path, same checks, no giant string. Deletes itself when done.
+
+on:
+  push:
+    paths:
+      - ".github/workflows/publish_btts.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install --quiet requests markdown pillow
+
+      - name: Build the import payload
+        run: |
+          python3 - <<'PYEOF'
+          import json, urllib.request
+          body = urllib.request.urlopen(
+              "https://cdn.marblism.com/QkKxZlL19cU.md", timeout=60
+          ).read().decode("utf-8")
+          assert len(body.split()) > 900, len(body.split())
+          payload = {
+              "id": "penny-btts-tips-2026",
+              "title": "BTTS Tips: How to Price Both Teams to Score",
+              "content": body,
+              "cover_image": "https://cdn.marblism.com/0MiqhFeiliR.webp",
+          }
+          with open("article.json", "w", encoding="utf-8") as f:
+              json.dump(payload, f, ensure_ascii=False)
+          print("words:", len(body.split()))
+          PYEOF
+
+      - name: Import the article
+        working-directory: agents/python
+        run: python agent_rapidwombat_import.py --payload-file "$GITHUB_WORKSPACE/article.json"
+
+      - name: Regenerate blog pages
+        run: python3 gen_blog_post_pages.py --force
+
+      - name: Heal anything the gates would reject
+        run: python3 scripts/heal_blog_gates.py
+
+      - name: Pre-deploy gates
+        run: |
+          python3 scripts/validate_site.py
+          python3 scripts/audit_titles.py
+          python3 scripts/check_indexability.py
+          python3 scripts/seo_check.py
+          python3 scripts/compliance_check.py
+          python3 scripts/check_country_count.py
+
+      - name: Commit and push
+        run: |
+          git config user.name "SifuFinds Agent"
+          git config user.email "agents@sifufinds.com"
+          git add blog/posts.json blog/posts-data.js blog/ assets/og/ 2>/dev/null || true
+          if git diff --cached --quiet; then
+            echo "Nothing to commit"
+            exit 0
+          fi
+          git commit -m "feat: publish /blog/btts-tips-how-to-price-both-teams-to-score/"
+          for i in 1 2 3 4 5; do
+            if git push; then echo "pushed on attempt $i"; exit 0; fi
+            git pull --rebase origin main
+          done
+          exit 1
+
+      - name: Remove this workflow
+        run: |
+          git rm -q .github/workflows/publish_btts.yml
+          git commit -m "chore: remove one-off BTTS publish workflow"
+          git push
