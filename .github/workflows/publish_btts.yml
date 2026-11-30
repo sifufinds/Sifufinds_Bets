@@ -1,17 +1,17 @@
 name: Publish BTTS tips article (one-off, self-removing)
 
-# 2026-11-30. The repository-dispatch route cannot carry this article: the
-# gzip+base64 body is a 4.9 KB single-line string and it gets truncated in
-# transit, so the import rejects it with "client_payload must be valid JSON".
-# Instead this pulls the finished markdown from its published URL, wraps it in
-# the same {id, title, content, cover_image} payload the RapidWombat webhook
-# sends, and runs the repo's own importer plus every pre-deploy gate. Same
-# code path, same checks, no giant string.
+# 2026-11-30. Publishing this article through a repository dispatch does not
+# work: the gzip+base64 body is a single 4.9 KB line and it gets truncated in
+# transit, so the importer rejects it as invalid JSON. This workflow pulls the
+# finished markdown from its URL instead and runs the repo's own importer, so
+# the article still goes through the same slug, category, tag, feature-image
+# and gate logic as every other post.
 #
-# Run 1 failed at the import step with no readable log (job logs need admin
-# rights over the API), so this version captures the importer's stdout and
-# stderr into import-log.txt and commits it even when the import fails, which
-# is the only way to see the rejection reason from outside the runner.
+# Run 1 failed with ModuleNotFoundError: dotenv. The importer pulls in
+# agent_sports_blog -> llm, which needs the full agents/python/requirements.txt,
+# not the three packages this workflow originally installed. Run 2 wrote the
+# traceback to import-log.txt, which is how that was found. This version
+# installs the real requirements plus the fonts feature images need.
 
 on:
   push:
@@ -35,8 +35,19 @@ jobs:
         with:
           python-version: "3.11"
 
+      - name: Cache pip dependencies
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/pip
+          key: ${{ runner.os }}-pip-${{ hashFiles('agents/python/requirements.txt') }}
+          restore-keys: |
+            ${{ runner.os }}-pip-
+
       - name: Install dependencies
-        run: pip install --quiet requests markdown pillow
+        run: pip install -r agents/python/requirements.txt
+
+      - name: Install fonts for feature-image generation
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq fonts-dejavu-core fonts-noto-color-emoji
 
       - name: Build the import payload
         run: |
@@ -58,40 +69,16 @@ jobs:
           PYEOF
 
       - name: Import the article
-        id: import
         working-directory: agents/python
-        run: |
-          set +e
-          python -u agent_rapidwombat_import.py \
-            --payload-file "$GITHUB_WORKSPACE/article.json" \
-            > "$GITHUB_WORKSPACE/import-log.txt" 2>&1
-          code=$?
-          cat "$GITHUB_WORKSPACE/import-log.txt"
-          echo "exit_code=$code" >> "$GITHUB_OUTPUT"
-          exit 0
-
-      - name: Commit the import log when the import failed
-        if: steps.import.outputs.exit_code != '0'
-        run: |
-          git config user.name "SifuFinds Agent"
-          git config user.email "agents@sifufinds.com"
-          git add -f import-log.txt
-          git commit -m "chore: capture BTTS import failure log"
-          for i in 1 2 3; do
-            if git push; then break; fi
-            git pull --rebase origin main
-          done
+        run: python -u agent_rapidwombat_import.py --payload-file "$GITHUB_WORKSPACE/article.json"
 
       - name: Regenerate blog pages
-        if: steps.import.outputs.exit_code == '0'
         run: python3 gen_blog_post_pages.py --force
 
       - name: Heal anything the gates would reject
-        if: steps.import.outputs.exit_code == '0'
         run: python3 scripts/heal_blog_gates.py
 
       - name: Pre-deploy gates
-        if: steps.import.outputs.exit_code == '0'
         run: |
           python3 scripts/validate_site.py
           python3 scripts/audit_titles.py
@@ -101,10 +88,10 @@ jobs:
           python3 scripts/check_country_count.py
 
       - name: Commit and push
-        if: steps.import.outputs.exit_code == '0'
         run: |
           git config user.name "SifuFinds Agent"
           git config user.email "agents@sifufinds.com"
+          git rm -q --ignore-unmatch import-log.txt
           git add blog/posts.json blog/posts-data.js blog/ assets/og/ 2>/dev/null || true
           if git diff --cached --quiet; then
             echo "Nothing to commit"
@@ -118,7 +105,6 @@ jobs:
           exit 1
 
       - name: Remove this workflow
-        if: steps.import.outputs.exit_code == '0'
         run: |
           git rm -q .github/workflows/publish_btts.yml
           git commit -m "chore: remove one-off BTTS publish workflow"
