@@ -47,7 +47,7 @@ from agent_priority_writer import _country_block, _bookmaker_block, _COUNTRY_COD
 from utils.title_content_match import check_africa_framing
 from agent_sports_blog import (
     CATEGORIES, _extract, _clean_json, load_posts, save_posts,
-    announce_to_facebook, discard_feature_image,
+    announce_to_facebook, discard_feature_image, canonical_slug,
 )
 
 sys.path.insert(0, str(Path(__file__).parent.parent.parent / "scripts"))
@@ -262,7 +262,7 @@ Write the article now, following every rule in the system prompt exactly."""
             "id": f"post-{datetime.now(timezone.utc).strftime('%Y%m%d%H%M%S')}-trending-{code.lower()}",
             "category": "betting",
             "title": meta.get("title", ""),
-            "slug": meta.get("slug", ""),
+            "slug": canonical_slug(meta.get("slug", ""), meta.get("title", "")),
             "excerpt": meta.get("excerpt", ""),
             "body": blog_body.strip(),
             "author": cat_meta["author"],

@@ -16,8 +16,11 @@ import argparse
 import json
 import os
 import random
+import re
 import sys
 import time
+import unicodedata
+import urllib.parse
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Optional
@@ -344,7 +347,7 @@ Write the article now. Base it on the REAL news provided above — do not invent
             "id": f"post-{datetime.now(timezone.utc).strftime('%Y%m%d%H%M%S')}-{random.randint(100, 999)}",
             "category": clean_cat,
             "title": meta.get("title", ""),
-            "slug": meta.get("slug", ""),
+            "slug": canonical_slug(meta.get("slug", ""), meta.get("title", "")),
             "excerpt": meta.get("excerpt", ""),
             "body": blog_body.strip(),
             "author": cat_meta["author"],
@@ -431,6 +434,18 @@ def _extract(text: str, start: str, end: str, end_required: bool = True) -> str:
             return text[s:].strip()
     except ValueError:
         return ""
+
+
+def canonical_slug(slug: str, title: str = "") -> str:
+    """Lowercase-ASCII slug, so the URL announced on social is the one that ships.
+
+    gen_blog_post_pages.normalize_post_slugs() renames anything else after the
+    fact (accents, %-escapes and capitals 404/403 on Hostinger)."""
+    def _norm(t: str) -> str:
+        t = unicodedata.normalize("NFKD", urllib.parse.unquote(t)).encode("ascii", "ignore").decode("ascii").lower()
+        t = re.sub(r"[^\w\s.-]", "", t)
+        return re.sub(r"[\s_-]+", "-", t).strip("-.")
+    return _norm(slug or "") or _norm(title or "")
 
 
 def _clean_json(s: str) -> str:

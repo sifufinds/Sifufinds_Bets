@@ -42,7 +42,7 @@ from agent_fact_checker import check_post as fact_check_post
 from agent_content_priority import EVERGREEN_CONTENT_TYPES
 from utils.title_content_match import check_africa_framing
 from agent_sports_blog import (
-    CATEGORIES, _extract, _clean_json, load_posts, save_posts, announce_to_facebook,
+    CATEGORIES, _extract, _clean_json, load_posts, save_posts, announce_to_facebook, canonical_slug,
 )
 
 sys.path.insert(0, str(Path(__file__).parent.parent.parent / "scripts"))
@@ -355,7 +355,7 @@ Write the guide now, following every rule in the system prompt exactly."""
             "id": f"post-{datetime.now(timezone.utc).strftime('%Y%m%d%H%M%S')}-{item['guide_angle']}",
             "category": category,
             "title": meta.get("title", ""),
-            "slug": meta.get("slug", ""),
+            "slug": canonical_slug(meta.get("slug", ""), meta.get("title", "")),
             "excerpt": meta.get("excerpt", ""),
             "body": blog_body.strip(),
             "author": cat_meta["author"],
