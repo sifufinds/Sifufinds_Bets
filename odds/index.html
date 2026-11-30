@@ -646,7 +646,6 @@
 <!-- SUBNAV (mobile only — desktop uses sidebar) -->
 <div class="snav"><div class="snav-in">
   <button class="snl on" data-lg="all" onclick="lgFilt(this)">All Sports</button>
-  <button class="snl" data-lg="world" onclick="lgFilt(this)">🌍 World Cup 2026</button>
   <button class="snl" data-lg="cafl" onclick="lgFilt(this)">⚽ CAF CL</button>
   <button class="snl" data-lg="afcon" onclick="lgFilt(this)">📋 AFCON</button>
   <button class="snl" data-lg="local" onclick="lgFilt(this)">🏟️ Local Football</button>
@@ -689,13 +688,11 @@
 
         <!-- International -->
         <div class="fsb-lbl">International</div>
-        <button class="fsb-pop" onclick="fsbFilt('world',this)">🌍 World Cup 2026</button>
         <button class="fsb-pop" onclick="fsbFilt('ucl',this)">⭐ UEFA Champions League</button>
         <button class="fsb-pop" onclick="fsbFilt('cafl',this)">🏆 CAF Champions League</button>
         <button class="fsb-pop" onclick="fsbFilt('afcon',this)">📋 AFCON</button>
         <button class="fsb-pop" onclick="fsbFilt('ucl',this)">UEFA Europa League</button>
         <button class="fsb-pop" onclick="fsbFilt('cafl',this)">CAF Confederation Cup</button>
-        <button class="fsb-pop" onclick="fsbFilt('world',this)">Copa America</button>
 
         <!-- Africa -->
         <div class="fsb-lbl">Africa</div>
@@ -1324,7 +1321,6 @@ const ESPN_ENDPOINTS=[
   {url:`${ESPN_BASE}/soccer/ita.1/scoreboard`,key:'seriea',label:'Serie A'},
   {url:`${ESPN_BASE}/soccer/fra.1/scoreboard`,key:'ligue1',label:'Ligue 1'},
   {url:`${ESPN_BASE}/soccer/uefa.champions/scoreboard`,key:'ucl',label:'UEFA Champions League'},
-  {url:`${ESPN_BASE}/soccer/fifa.world/scoreboard`,key:'world',label:'World Cup 2026'},
   {url:`${ESPN_BASE}/basketball/nba/scoreboard`,key:'basketball',label:'NBA'},
   {url:`${ESPN_BASE}/baseball/mlb/scoreboard`,key:'baseball',label:'MLB'},
   {url:`${ESPN_BASE}/tennis/tennis_atp/scoreboard`,key:'tennis',label:'Tennis · ATP'},
@@ -1335,7 +1331,6 @@ const ESPN_ENDPOINTS=[
 
 const LG_TABS=[
   {key:'all',label:'All Sports'},
-  {key:'world',label:'🌍 World Cup 2026'},
   {key:'cafl',label:'⚽ CAF CL'},
   {key:'afcon',label:'📋 AFCON'},
   {key:'local',label:'🏟️ Local Football'},
@@ -1394,7 +1389,7 @@ function mapEspnEvent(ev,key,label){
     else if(d.toDateString()===tmr.toDateString())time=`Tomorrow ${t}`;
     else time=d.toLocaleDateString('en-GB',{day:'numeric',month:'short'})+' '+t;
   }
-  return{league:label,key,live:isLive,complete:isComplete,home:homeName,away:awayName,hScore:isLive||isComplete?home.score:null,aScore:isLive||isComplete?away.score:null,time,h:0,d:0,a:0,hBk:'',dBk:'',aBk:''};
+  return{league:label,key,live:isLive,complete:isComplete,home:homeName,away:awayName,hScore:isLive||isComplete?home.score:null,aScore:isLive||isComplete?away.score:null,time,startMs:d.getTime(),h:0,d:0,a:0,hBk:'',dBk:'',aBk:''};
 }
 
 function mapSdbMatch(m,key,leagueName){
@@ -1503,8 +1498,8 @@ function mergeWithEspn(jsonMatches,espnMatches){
   espnMatches.forEach(m=>{espnMap[m.home+'|'+m.away]=m;});
   return jsonMatches.map(m=>{
     const e=espnMap[m.home+'|'+m.away];
-    if(e&&e.live)return{...m,live:true,hScore:e.hScore,aScore:e.aScore,time:e.time};
-    if(e&&e.complete&&!m.complete)return{...m,complete:true,hScore:e.hScore,aScore:e.aScore,time:'FT'};
+    if(e&&e.live)return{...m,live:true,hScore:e.hScore,aScore:e.aScore,time:e.time,startMs:e.startMs};
+    if(e&&e.complete&&!m.complete)return{...m,complete:true,live:false,hScore:e.hScore,aScore:e.aScore,time:'FT',startMs:e.startMs};
     return m;
   });
 }
@@ -1627,7 +1622,7 @@ function odcCard(m){
   const timeHtml=m.live
     ?`<div class="op-live-ind"><span class="lpulse" style="width:5px;height:5px"></span>LIVE</div><div class="op-time-num">${m.hScore??''}–${m.aScore??''}</div>`
     :m.complete
-      ?`<div class="op-time-num" style="color:#4ade80">FT</div><div class="op-score-line">${m.hScore??''}–${m.aScore??''}</div>`
+      ?`<div class="op-time-num" style="color:#4ade80">FINISHED</div><div class="op-score-line">${m.hScore??''}–${m.aScore??''}</div>`
       :(()=>{
           const raw=m.time||'TBD';
           const isTomorrow=/tomorrow/i.test(raw);
@@ -1696,12 +1691,34 @@ function _buildMatchGroups(matches){
   }).join('');
 }
 
+// Finished matches stay visible (marked FINISHED) for a short window, then are removed.
+const FINISHED_SHOW_MS=10*60000;      // how long a finished match stays on screen
+const FINISHED_RECENT_MS=3.5*3600000; // a match first seen already-finished is only shown if it kicked off this recently
+const LIVE_MAX_MS=7*3600000;          // a "live" match older than this is stale data
+const _finishedSeen=new Map();
+const _liveSeen=new Set();
+const _mKey=m=>`${m.key}|${m.home}|${m.away}`;
+
 function _upcomingFrom(matches){
-  return [...matches].filter(m=>{
-    if(m.live)return true;
-    if(m.complete)return false;
+  const now=Date.now();
+  return matches.filter(m=>{
+    if(m.key==='world')return false; // World Cup 2026 is over — never show stale international fixtures
+    const k=_mKey(m);
+    if(m.live){
+      if(m.startMs&&now-m.startMs>LIVE_MAX_MS)return false;
+      _liveSeen.add(k);
+      return true;
+    }
+    if(m.complete){
+      if(!_finishedSeen.has(k)){
+        if(_liveSeen.has(k)||(m.startMs&&now-m.startMs<FINISHED_RECENT_MS))_finishedSeen.set(k,now);
+        else return false;
+      }
+      return now-_finishedSeen.get(k)<FINISHED_SHOW_MS;
+    }
+    if(m.startMs)return now<=m.startMs+90*60000;
     return!_isPastKo(m.time||'',90);
-  }).sort((a,b)=>(a.live&&!b.live)?-1:(!a.live&&b.live)?1:0);
+  }).sort((a,b)=>(a.live&&!b.live)?-1:(!a.live&&b.live)?1:((a.startMs||0)-(b.startMs||0)));
 }
 
 function fsbResetAll(){
