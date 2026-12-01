@@ -493,6 +493,7 @@ def check_security(f: Fetcher, rep: Report):
                     "Use 301 in .htaccess")
         elif len(hops) > 2:
             rep.add("seo", "low", "Host variant redirect chain longer than 2 hops", variant, f"chain: {hops}")
+    f.seen.add(SITE)  # TLS probe re-checks SITE-level alerts even though it bypasses the fetcher
     try:
         ctx = ssl.create_default_context()
         with socket.create_connection((HOST, 443), timeout=15) as sock:
