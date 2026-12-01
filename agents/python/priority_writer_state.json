@@ -2408,31 +2408,39 @@
     "Sawe's sub-two-hour marathon wins moment year betting tips Zambia": {
       "slug": "sawe-sub-two-hour-marathon-wins-betting-tips-zambia",
       "posted_at": "2026-12-01T06:44:40.499440+00:00"
+    },
+    "Sawe's sub-two-hour marathon wins moment year betting tips Egypt": {
+      "slug": "sawe-sub-two-hour-marathon-betting-tips-egypt",
+      "posted_at": "2026-12-01T10:41:58.445122+00:00"
+    },
+    "Sawe's sub-two-hour marathon wins moment year betting tips Uganda": {
+      "slug": "sawe-sub-two-hour-marathon-betting-tips-uganda",
+      "posted_at": "2026-12-01T10:42:18.938470+00:00"
     }
   },
   "last_run": {
-    "checked_at": "2026-12-01T06:44:48.111453+00:00",
-    "candidates_available": 341,
+    "checked_at": "2026-12-01T10:44:02.985637+00:00",
+    "candidates_available": 340,
     "attempted": 3,
-    "written": 1,
+    "written": 2,
     "attempts": [
       {
         "keyword": "Sawe's sub-two-hour marathon wins moment year betting tips Egypt",
         "country": "Egypt",
-        "result": "failed",
-        "reason": "quality_gate: final line was 'Vodafone Cash Egypt processes deposits instantly on 1xBet and Melbet, making it the quickest option for most Egyptian bettors.', must be exactly '*18+ | Bet Responsibly | T&Cs Apply*'"
+        "result": "written",
+        "slug": "sawe-sub-two-hour-marathon-betting-tips-egypt"
       },
       {
         "keyword": "Sawe's sub-two-hour marathon wins moment year betting tips Uganda",
         "country": "Uganda",
-        "result": "failed",
-        "reason": "quality_gate: final line was 'If you receive a 200% match, you must wager the total bonus amount five times at minimum odds of 1.40 within 30 days. For a USh 10,000 bonus, that means a total of USh 50,000 in qualifying bets.', must be exactly '*18+ | Bet Responsibly | T&Cs Apply*'"
+        "result": "written",
+        "slug": "sawe-sub-two-hour-marathon-betting-tips-uganda"
       },
       {
-        "keyword": "Sawe's sub-two-hour marathon wins moment year betting tips Zambia",
-        "country": "Zambia",
-        "result": "written",
-        "slug": "sawe-sub-two-hour-marathon-wins-betting-tips-zambia"
+        "keyword": "Sawe's sub-two-hour marathon wins moment year betting tips Ethiopia",
+        "country": "Ethiopia",
+        "result": "failed",
+        "reason": "json_parse_error: Extra data: line 9 column 1 (char 433)"
       }
     ]
   }
