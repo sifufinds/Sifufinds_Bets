@@ -1,281 +1,50 @@
 {
-  "updated": "2026-12-01T06:27:05.756916+00:00",
+  "updated": "2026-12-01T10:32:41.364644+00:00",
   "source": "predictz.com, forebet.com",
-  "count": 93,
+  "count": 99,
   "scrape_log": [
     {
       "page": "main",
       "status": "ok",
-      "ts": "2026-12-01T06:27:05.756916+00:00"
+      "ts": "2026-12-01T10:32:41.364644+00:00"
     },
     {
       "page": "btts",
       "status": "ok",
-      "ts": "2026-12-01T06:27:05.756916+00:00"
+      "ts": "2026-12-01T10:32:41.364644+00:00"
     },
     {
       "page": "ou25",
       "status": "ok",
-      "ts": "2026-12-01T06:27:05.756916+00:00"
+      "ts": "2026-12-01T10:32:41.364644+00:00"
     },
     {
       "page": "bw",
       "status": "ok",
-      "ts": "2026-12-01T06:27:05.756916+00:00"
+      "ts": "2026-12-01T10:32:41.364644+00:00"
     },
     {
       "page": "score",
       "status": "ok",
-      "ts": "2026-12-01T06:27:05.756916+00:00"
+      "ts": "2026-12-01T10:32:41.364644+00:00"
     },
     {
       "page": "forebet_1x2",
       "status": "ok",
-      "ts": "2026-12-01T06:27:05.756916+00:00"
+      "ts": "2026-12-01T10:32:41.364644+00:00"
     },
     {
       "page": "forebet_btts",
       "status": "ok",
-      "ts": "2026-12-01T06:27:05.756916+00:00"
+      "ts": "2026-12-01T10:32:41.364644+00:00"
     },
     {
       "page": "forebet_ou",
       "status": "ok",
-      "ts": "2026-12-01T06:27:05.756916+00:00"
+      "ts": "2026-12-01T10:32:41.364644+00:00"
     }
   ],
   "predictions": [
-    {
-      "id": "fb_2565591",
-      "home": "Atletico La Paz",
-      "away": "Monarcas Morelia",
-      "competition": "Mexico Liga MX Div 2",
-      "comp_slug": "mx",
-      "ko_display": "Today",
-      "ko_utc": "2026-11-28T22:00:00+00:00",
-      "match_winner": "2",
-      "match_winner_label": "2 1-3",
-      "wdw": "2",
-      "home_odds": "",
-      "draw_odds": "",
-      "away_odds": "",
-      "btts": "",
-      "btts_win": "",
-      "over25": "",
-      "correct_score": "1-3",
-      "source": "forebet.com",
-      "scraped_at": "2026-12-01T06:27:08.748748+00:00"
-    },
-    {
-      "id": "fb_2566295",
-      "home": "Birkenhead United",
-      "away": "Miramar",
-      "competition": "Nz2 League",
-      "comp_slug": "nz",
-      "ko_display": "Today",
-      "ko_utc": "2026-11-28T22:00:00+00:00",
-      "match_winner": "2",
-      "match_winner_label": "2 2-3",
-      "wdw": "2",
-      "home_odds": "",
-      "draw_odds": "",
-      "away_odds": "",
-      "btts": "",
-      "btts_win": "",
-      "over25": "",
-      "correct_score": "2-3",
-      "source": "forebet.com",
-      "scraped_at": "2026-12-01T06:27:08.748748+00:00"
-    },
-    {
-      "id": "fb_2565848",
-      "home": "Club América",
-      "away": "CF Monterrey",
-      "competition": "Mexico Liga MX",
-      "comp_slug": "mx",
-      "ko_display": "Today",
-      "ko_utc": "2026-11-28T22:10:00+00:00",
-      "match_winner": "X",
-      "match_winner_label": "X 1-1",
-      "wdw": "X",
-      "home_odds": "",
-      "draw_odds": "",
-      "away_odds": "",
-      "btts": "",
-      "btts_win": "",
-      "over25": "",
-      "correct_score": "1-1",
-      "source": "forebet.com",
-      "scraped_at": "2026-12-01T06:27:08.748748+00:00"
-    },
-    {
-      "id": "fb_2565667",
-      "home": "Portland Timbers",
-      "away": "FC Dallas",
-      "competition": "USA MLS",
-      "comp_slug": "us",
-      "ko_display": "Today",
-      "ko_utc": "2026-11-28T22:45:00+00:00",
-      "match_winner": "2",
-      "match_winner_label": "2 2-3",
-      "wdw": "2",
-      "home_odds": "",
-      "draw_odds": "",
-      "away_odds": "",
-      "btts": "",
-      "btts_win": "",
-      "over25": "",
-      "correct_score": "2-3",
-      "source": "forebet.com",
-      "scraped_at": "2026-12-01T06:27:08.748748+00:00"
-    },
-    {
-      "id": "fb_2524725",
-      "home": "Briobecca Urayasu",
-      "away": "TIAMO Hirakata",
-      "competition": "Japan J1 League Div 4",
-      "comp_slug": "jp",
-      "ko_display": "Today",
-      "ko_utc": "2026-11-28T23:00:00+00:00",
-      "match_winner": "2",
-      "match_winner_label": "2 1-3",
-      "wdw": "2",
-      "home_odds": "",
-      "draw_odds": "",
-      "away_odds": "",
-      "btts": "",
-      "btts_win": "",
-      "over25": "",
-      "correct_score": "1-3",
-      "source": "forebet.com",
-      "scraped_at": "2026-12-01T06:27:08.748748+00:00"
-    },
-    {
-      "id": "fb_2497059",
-      "home": "Roasso Kumamoto",
-      "away": "FC Osaka",
-      "competition": "Japan J1 League Div 3",
-      "comp_slug": "jp",
-      "ko_display": "Today",
-      "ko_utc": "2026-11-28T23:00:00+00:00",
-      "match_winner": "2",
-      "match_winner_label": "2 1-2",
-      "wdw": "2",
-      "home_odds": "",
-      "draw_odds": "",
-      "away_odds": "",
-      "btts": "",
-      "btts_win": "",
-      "over25": "",
-      "correct_score": "1-2",
-      "source": "forebet.com",
-      "scraped_at": "2026-12-01T06:27:08.748748+00:00"
-    },
-    {
-      "id": "fb_2494059",
-      "home": "Vanraure Hachinohe",
-      "away": "Fujieda MYFC",
-      "competition": "Japan J1 League Div 2",
-      "comp_slug": "jp",
-      "ko_display": "Today",
-      "ko_utc": "2026-11-28T23:00:00+00:00",
-      "match_winner": "2",
-      "match_winner_label": "2 0-2",
-      "wdw": "2",
-      "home_odds": "",
-      "draw_odds": "",
-      "away_odds": "",
-      "btts": "",
-      "btts_win": "",
-      "over25": "",
-      "correct_score": "0-2",
-      "source": "forebet.com",
-      "scraped_at": "2026-12-01T06:27:08.748748+00:00"
-    },
-    {
-      "id": "fb_2493652",
-      "home": "Yokohama Marinos",
-      "away": "FC Tokyo",
-      "competition": "Japan J1 League",
-      "comp_slug": "jp",
-      "ko_display": "Today",
-      "ko_utc": "2026-11-29T00:00:00+00:00",
-      "match_winner": "2",
-      "match_winner_label": "2 2-3",
-      "wdw": "2",
-      "home_odds": "",
-      "draw_odds": "",
-      "away_odds": "",
-      "btts": "",
-      "btts_win": "",
-      "over25": "",
-      "correct_score": "2-3",
-      "source": "forebet.com",
-      "scraped_at": "2026-12-01T06:27:08.748748+00:00"
-    },
-    {
-      "id": "fb_2566372",
-      "home": "Palmeiras U20",
-      "away": "Corinthians U20",
-      "competition": "Brazil Serie A",
-      "comp_slug": "br",
-      "ko_display": "Today",
-      "ko_utc": "2026-11-30T18:00:00+00:00",
-      "match_winner": "1",
-      "match_winner_label": "1 2-0",
-      "wdw": "1",
-      "home_odds": "",
-      "draw_odds": "",
-      "away_odds": "",
-      "btts": "BTTS No",
-      "btts_win": "",
-      "over25": "",
-      "correct_score": "2-0",
-      "source": "forebet.com",
-      "scraped_at": "2026-12-01T06:27:08.748748+00:00"
-    },
-    {
-      "id": "fb_2562432",
-      "home": "River Plate",
-      "away": "La Fama",
-      "competition": "Aw1 League",
-      "comp_slug": "aw",
-      "ko_display": "Today",
-      "ko_utc": "2026-11-30T19:30:00+00:00",
-      "match_winner": "2",
-      "match_winner_label": "2 1-2",
-      "wdw": "2",
-      "home_odds": "",
-      "draw_odds": "",
-      "away_odds": "",
-      "btts": "BTTS Yes",
-      "btts_win": "",
-      "over25": "",
-      "correct_score": "1-2",
-      "source": "forebet.com",
-      "scraped_at": "2026-12-01T06:27:08.748748+00:00"
-    },
-    {
-      "id": "fb_2550191",
-      "home": "Arnett Gardens",
-      "away": "Chapelton",
-      "competition": "Jm League",
-      "comp_slug": "jm",
-      "ko_display": "Today",
-      "ko_utc": "2026-11-30T20:00:00+00:00",
-      "match_winner": "1",
-      "match_winner_label": "1 3-0",
-      "wdw": "1",
-      "home_odds": "",
-      "draw_odds": "",
-      "away_odds": "",
-      "btts": "BTTS No",
-      "btts_win": "",
-      "over25": "",
-      "correct_score": "3-0",
-      "source": "forebet.com",
-      "scraped_at": "2026-12-01T06:27:08.748748+00:00"
-    },
     {
       "id": "fb_2566558",
       "home": "Bangladesh Police",
@@ -295,7 +64,7 @@
       "over25": "",
       "correct_score": "3-3",
       "source": "forebet.com",
-      "scraped_at": "2026-12-01T06:27:08.748748+00:00"
+      "scraped_at": "2026-12-01T10:32:43.320754+00:00"
     },
     {
       "id": "fb_2566559",
@@ -316,7 +85,7 @@
       "over25": "",
       "correct_score": "3-0",
       "source": "forebet.com",
-      "scraped_at": "2026-12-01T06:27:08.748748+00:00"
+      "scraped_at": "2026-12-01T10:32:43.320754+00:00"
     },
     {
       "id": "fb_2548197",
@@ -337,7 +106,7 @@
       "over25": "",
       "correct_score": "0-2",
       "source": "forebet.com",
-      "scraped_at": "2026-12-01T06:27:08.748748+00:00"
+      "scraped_at": "2026-12-01T10:32:43.320754+00:00"
     },
     {
       "id": "fb_2566557",
@@ -358,7 +127,7 @@
       "over25": "",
       "correct_score": "4-0",
       "source": "forebet.com",
-      "scraped_at": "2026-12-01T06:27:08.748748+00:00"
+      "scraped_at": "2026-12-01T10:32:43.320754+00:00"
     },
     {
       "id": "fb_2566560",
@@ -379,7 +148,7 @@
       "over25": "",
       "correct_score": "3-1",
       "source": "forebet.com",
-      "scraped_at": "2026-12-01T06:27:08.748748+00:00"
+      "scraped_at": "2026-12-01T10:32:43.320754+00:00"
     },
     {
       "id": "fb_2566477",
@@ -400,7 +169,7 @@
       "over25": "",
       "correct_score": "3-0",
       "source": "forebet.com",
-      "scraped_at": "2026-12-01T06:27:08.748748+00:00"
+      "scraped_at": "2026-12-01T10:32:43.320754+00:00"
     },
     {
       "id": "fb_2566568",
@@ -421,7 +190,7 @@
       "over25": "",
       "correct_score": "0-1",
       "source": "forebet.com",
-      "scraped_at": "2026-12-01T06:27:08.748748+00:00"
+      "scraped_at": "2026-12-01T10:32:43.320754+00:00"
     },
     {
       "id": "fb_2549712",
@@ -442,7 +211,7 @@
       "over25": "",
       "correct_score": "2-1",
       "source": "forebet.com",
-      "scraped_at": "2026-12-01T06:27:08.748748+00:00"
+      "scraped_at": "2026-12-01T10:32:43.320754+00:00"
     },
     {
       "id": "fb_2566561",
@@ -463,7 +232,7 @@
       "over25": "",
       "correct_score": "3-0",
       "source": "forebet.com",
-      "scraped_at": "2026-12-01T06:27:08.748748+00:00"
+      "scraped_at": "2026-12-01T10:32:43.320754+00:00"
     },
     {
       "id": "fb_2566530",
@@ -484,7 +253,7 @@
       "over25": "",
       "correct_score": "1-2",
       "source": "forebet.com",
-      "scraped_at": "2026-12-01T06:27:08.748748+00:00"
+      "scraped_at": "2026-12-01T10:32:43.320754+00:00"
     },
     {
       "id": "fb_2549711",
@@ -505,7 +274,7 @@
       "over25": "",
       "correct_score": "2-2",
       "source": "forebet.com",
-      "scraped_at": "2026-12-01T06:27:08.748748+00:00"
+      "scraped_at": "2026-12-01T10:32:43.320754+00:00"
     },
     {
       "id": "fb_2549713",
@@ -526,7 +295,7 @@
       "over25": "",
       "correct_score": "3-0",
       "source": "forebet.com",
-      "scraped_at": "2026-12-01T06:27:08.748748+00:00"
+      "scraped_at": "2026-12-01T10:32:43.320754+00:00"
     },
     {
       "id": "fb_2566531",
@@ -547,7 +316,7 @@
       "over25": "",
       "correct_score": "2-2",
       "source": "forebet.com",
-      "scraped_at": "2026-12-01T06:27:08.748748+00:00"
+      "scraped_at": "2026-12-01T10:32:43.320754+00:00"
     },
     {
       "id": "fb_2562979",
@@ -568,7 +337,7 @@
       "over25": "",
       "correct_score": "1-0",
       "source": "forebet.com",
-      "scraped_at": "2026-12-01T06:27:08.748748+00:00"
+      "scraped_at": "2026-12-01T10:32:43.320754+00:00"
     },
     {
       "id": "fb_2504982",
@@ -589,7 +358,7 @@
       "over25": "",
       "correct_score": "2-0",
       "source": "forebet.com",
-      "scraped_at": "2026-12-01T06:27:08.748748+00:00"
+      "scraped_at": "2026-12-01T10:32:43.320754+00:00"
     },
     {
       "id": "fb_2565777",
@@ -610,7 +379,7 @@
       "over25": "",
       "correct_score": "0-1",
       "source": "forebet.com",
-      "scraped_at": "2026-12-01T06:27:08.748748+00:00"
+      "scraped_at": "2026-12-01T10:32:43.320754+00:00"
     },
     {
       "id": "fb_2474810",
@@ -631,7 +400,7 @@
       "over25": "",
       "correct_score": "1-1",
       "source": "forebet.com",
-      "scraped_at": "2026-12-01T06:27:08.748748+00:00"
+      "scraped_at": "2026-12-01T10:32:43.320754+00:00"
     },
     {
       "id": "fb_2504989",
@@ -652,7 +421,7 @@
       "over25": "",
       "correct_score": "1-2",
       "source": "forebet.com",
-      "scraped_at": "2026-12-01T06:27:08.748748+00:00"
+      "scraped_at": "2026-12-01T10:32:43.320754+00:00"
     },
     {
       "id": "fb_2548199",
@@ -673,7 +442,7 @@
       "over25": "",
       "correct_score": "2-0",
       "source": "forebet.com",
-      "scraped_at": "2026-12-01T06:27:08.748748+00:00"
+      "scraped_at": "2026-12-01T10:32:43.320754+00:00"
     },
     {
       "id": "fb_2504987",
@@ -694,7 +463,7 @@
       "over25": "",
       "correct_score": "1-1",
       "source": "forebet.com",
-      "scraped_at": "2026-12-01T06:27:08.748748+00:00"
+      "scraped_at": "2026-12-01T10:32:43.320754+00:00"
     },
     {
       "id": "fb_2566463",
@@ -715,7 +484,7 @@
       "over25": "",
       "correct_score": "1-0",
       "source": "forebet.com",
-      "scraped_at": "2026-12-01T06:27:08.748748+00:00"
+      "scraped_at": "2026-12-01T10:32:43.320754+00:00"
     },
     {
       "id": "fb_2548200",
@@ -736,7 +505,7 @@
       "over25": "",
       "correct_score": "2-0",
       "source": "forebet.com",
-      "scraped_at": "2026-12-01T06:27:08.748748+00:00"
+      "scraped_at": "2026-12-01T10:32:43.320754+00:00"
     },
     {
       "id": "fb_2566408",
@@ -757,7 +526,7 @@
       "over25": "",
       "correct_score": "1-0",
       "source": "forebet.com",
-      "scraped_at": "2026-12-01T06:27:08.748748+00:00"
+      "scraped_at": "2026-12-01T10:32:43.320754+00:00"
     },
     {
       "id": "fb_2566409",
@@ -778,7 +547,7 @@
       "over25": "",
       "correct_score": "1-1",
       "source": "forebet.com",
-      "scraped_at": "2026-12-01T06:27:08.748748+00:00"
+      "scraped_at": "2026-12-01T10:32:43.320754+00:00"
     },
     {
       "id": "fb_2566534",
@@ -799,7 +568,7 @@
       "over25": "",
       "correct_score": "2-2",
       "source": "forebet.com",
-      "scraped_at": "2026-12-01T06:27:08.748748+00:00"
+      "scraped_at": "2026-12-01T10:32:43.320754+00:00"
     },
     {
       "id": "fb_2474814",
@@ -820,7 +589,7 @@
       "over25": "",
       "correct_score": "1-1",
       "source": "forebet.com",
-      "scraped_at": "2026-12-01T06:27:08.748748+00:00"
+      "scraped_at": "2026-12-01T10:32:43.320754+00:00"
     },
     {
       "id": "fb_2481948",
@@ -841,7 +610,7 @@
       "over25": "",
       "correct_score": "1-1",
       "source": "forebet.com",
-      "scraped_at": "2026-12-01T06:27:08.748748+00:00"
+      "scraped_at": "2026-12-01T10:32:43.320754+00:00"
     },
     {
       "id": "fb_2566569",
@@ -862,7 +631,7 @@
       "over25": "",
       "correct_score": "3-1",
       "source": "forebet.com",
-      "scraped_at": "2026-12-01T06:27:08.748748+00:00"
+      "scraped_at": "2026-12-01T10:32:43.320754+00:00"
     },
     {
       "id": "fb_2549715",
@@ -883,7 +652,7 @@
       "over25": "",
       "correct_score": "3-1",
       "source": "forebet.com",
-      "scraped_at": "2026-12-01T06:27:08.748748+00:00"
+      "scraped_at": "2026-12-01T10:32:43.320754+00:00"
     },
     {
       "id": "fb_2549714",
@@ -904,7 +673,7 @@
       "over25": "",
       "correct_score": "1-1",
       "source": "forebet.com",
-      "scraped_at": "2026-12-01T06:27:08.748748+00:00"
+      "scraped_at": "2026-12-01T10:32:43.320754+00:00"
     },
     {
       "id": "fb_2549716",
@@ -925,7 +694,7 @@
       "over25": "",
       "correct_score": "3-0",
       "source": "forebet.com",
-      "scraped_at": "2026-12-01T06:27:08.748748+00:00"
+      "scraped_at": "2026-12-01T10:32:43.320754+00:00"
     },
     {
       "id": "fb_2513352",
@@ -946,7 +715,7 @@
       "over25": "",
       "correct_score": "1-3",
       "source": "forebet.com",
-      "scraped_at": "2026-12-01T06:27:08.748748+00:00"
+      "scraped_at": "2026-12-01T10:32:43.320754+00:00"
     },
     {
       "id": "fb_2513351",
@@ -967,7 +736,7 @@
       "over25": "",
       "correct_score": "0-1",
       "source": "forebet.com",
-      "scraped_at": "2026-12-01T06:27:08.748748+00:00"
+      "scraped_at": "2026-12-01T10:32:43.320754+00:00"
     },
     {
       "id": "fb_2513348",
@@ -988,7 +757,49 @@
       "over25": "",
       "correct_score": "1-1",
       "source": "forebet.com",
-      "scraped_at": "2026-12-01T06:27:08.748748+00:00"
+      "scraped_at": "2026-12-01T10:32:43.320754+00:00"
+    },
+    {
+      "id": "fb_2562980",
+      "home": "Chanmari",
+      "away": "Mohammedan SC",
+      "competition": "In1 League",
+      "comp_slug": "in",
+      "ko_display": "Today",
+      "ko_utc": "2026-12-01T08:00:00+00:00",
+      "match_winner": "1",
+      "match_winner_label": "1 2-1",
+      "wdw": "1",
+      "home_odds": "",
+      "draw_odds": "",
+      "away_odds": "",
+      "btts": "",
+      "btts_win": "",
+      "over25": "",
+      "correct_score": "2-1",
+      "source": "forebet.com",
+      "scraped_at": "2026-12-01T10:32:43.320754+00:00"
+    },
+    {
+      "id": "fb_2525463",
+      "home": "Olympique Akbou",
+      "away": "CR Témouchent",
+      "competition": "Algeria Ligue 1",
+      "comp_slug": "dz",
+      "ko_display": "Today",
+      "ko_utc": "2026-12-01T08:00:00+00:00",
+      "match_winner": "X",
+      "match_winner_label": "X 1-1",
+      "wdw": "X",
+      "home_odds": "",
+      "draw_odds": "",
+      "away_odds": "",
+      "btts": "",
+      "btts_win": "",
+      "over25": "",
+      "correct_score": "1-1",
+      "source": "forebet.com",
+      "scraped_at": "2026-12-01T10:32:43.320754+00:00"
     },
     {
       "id": "1214561",
@@ -1009,7 +820,7 @@
       "over25": "",
       "correct_score": "",
       "source": "predictz.com",
-      "scraped_at": "2026-12-01T06:27:08.746700+00:00"
+      "scraped_at": "2026-12-01T10:32:43.318579+00:00"
     },
     {
       "id": "1201160",
@@ -1030,7 +841,49 @@
       "over25": "",
       "correct_score": "",
       "source": "predictz.com",
-      "scraped_at": "2026-12-01T06:27:08.746090+00:00"
+      "scraped_at": "2026-12-01T10:32:43.317449+00:00"
+    },
+    {
+      "id": "1226423",
+      "home": "Albacete",
+      "away": "Las Palmas",
+      "competition": "Spain Copa Del Rey",
+      "comp_slug": "spain/copa-del-rey",
+      "ko_display": "Today",
+      "ko_utc": null,
+      "match_winner": "Draw",
+      "match_winner_label": "Draw 1-1",
+      "wdw": "X",
+      "home_odds": "",
+      "draw_odds": "",
+      "away_odds": "",
+      "btts": "",
+      "btts_win": "",
+      "over25": "",
+      "correct_score": "",
+      "source": "predictz.com",
+      "scraped_at": "2026-12-01T10:32:43.318121+00:00"
+    },
+    {
+      "id": "1226420",
+      "home": "Antequera",
+      "away": "Levante",
+      "competition": "Spain Copa Del Rey",
+      "comp_slug": "spain/copa-del-rey",
+      "ko_display": "Today",
+      "ko_utc": null,
+      "match_winner": "Away",
+      "match_winner_label": "Away 1-2",
+      "wdw": "2",
+      "home_odds": "",
+      "draw_odds": "",
+      "away_odds": "",
+      "btts": "",
+      "btts_win": "",
+      "over25": "",
+      "correct_score": "",
+      "source": "predictz.com",
+      "scraped_at": "2026-12-01T10:32:43.318019+00:00"
     },
     {
       "id": "1226182",
@@ -1051,7 +904,7 @@
       "over25": "",
       "correct_score": "",
       "source": "predictz.com",
-      "scraped_at": "2026-12-01T06:27:08.746839+00:00"
+      "scraped_at": "2026-12-01T10:32:43.318823+00:00"
     },
     {
       "id": "1221305",
@@ -1072,7 +925,7 @@
       "over25": "",
       "correct_score": "",
       "source": "predictz.com",
-      "scraped_at": "2026-12-01T06:27:08.747032+00:00"
+      "scraped_at": "2026-12-01T10:32:43.319018+00:00"
     },
     {
       "id": "1199664",
@@ -1093,7 +946,7 @@
       "over25": "",
       "correct_score": "",
       "source": "predictz.com",
-      "scraped_at": "2026-12-01T06:27:08.746627+00:00"
+      "scraped_at": "2026-12-01T10:32:43.317991+00:00"
     },
     {
       "id": "1201158",
@@ -1114,7 +967,7 @@
       "over25": "",
       "correct_score": "",
       "source": "predictz.com",
-      "scraped_at": "2026-12-01T06:27:08.746125+00:00"
+      "scraped_at": "2026-12-01T10:32:43.317484+00:00"
     },
     {
       "id": "1200599",
@@ -1135,7 +988,28 @@
       "over25": "",
       "correct_score": "",
       "source": "predictz.com",
-      "scraped_at": "2026-12-01T06:27:08.745696+00:00"
+      "scraped_at": "2026-12-01T10:32:43.317053+00:00"
+    },
+    {
+      "id": "1225246",
+      "home": "Bayern Munich",
+      "away": "Hertha Berlin",
+      "competition": "Germany DFB Pokal",
+      "comp_slug": "germany/dfb-pokal",
+      "ko_display": "Today",
+      "ko_utc": null,
+      "match_winner": "Home",
+      "match_winner_label": "Home 2-0",
+      "wdw": "1",
+      "home_odds": "",
+      "draw_odds": "",
+      "away_odds": "",
+      "btts": "",
+      "btts_win": "",
+      "over25": "",
+      "correct_score": "",
+      "source": "predictz.com",
+      "scraped_at": "2026-12-01T10:32:43.318433+00:00"
     },
     {
       "id": "1225275",
@@ -1156,7 +1030,7 @@
       "over25": "",
       "correct_score": "",
       "source": "predictz.com",
-      "scraped_at": "2026-12-01T06:27:08.746986+00:00"
+      "scraped_at": "2026-12-01T10:32:43.318974+00:00"
     },
     {
       "id": "1200603",
@@ -1177,7 +1051,28 @@
       "over25": "",
       "correct_score": "",
       "source": "predictz.com",
-      "scraped_at": "2026-12-01T06:27:08.745732+00:00"
+      "scraped_at": "2026-12-01T10:32:43.317089+00:00"
+    },
+    {
+      "id": "1225251",
+      "home": "Borussia Monchengladbach",
+      "away": "Darmstadt",
+      "competition": "Germany DFB Pokal",
+      "comp_slug": "germany/dfb-pokal",
+      "ko_display": "Today",
+      "ko_utc": null,
+      "match_winner": "Home",
+      "match_winner_label": "Home 2-0",
+      "wdw": "1",
+      "home_odds": "",
+      "draw_odds": "",
+      "away_odds": "",
+      "btts": "",
+      "btts_win": "",
+      "over25": "",
+      "correct_score": "",
+      "source": "predictz.com",
+      "scraped_at": "2026-12-01T10:32:43.318468+00:00"
     },
     {
       "id": "1200598",
@@ -1198,7 +1093,7 @@
       "over25": "",
       "correct_score": "",
       "source": "predictz.com",
-      "scraped_at": "2026-12-01T06:27:08.745770+00:00"
+      "scraped_at": "2026-12-01T10:32:43.317127+00:00"
     },
     {
       "id": "1200608",
@@ -1219,7 +1114,7 @@
       "over25": "",
       "correct_score": "",
       "source": "predictz.com",
-      "scraped_at": "2026-12-01T06:27:08.745805+00:00"
+      "scraped_at": "2026-12-01T10:32:43.317163+00:00"
     },
     {
       "id": "1224482",
@@ -1240,7 +1135,28 @@
       "over25": "",
       "correct_score": "",
       "source": "predictz.com",
-      "scraped_at": "2026-12-01T06:27:08.746733+00:00"
+      "scraped_at": "2026-12-01T10:32:43.318720+00:00"
+    },
+    {
+      "id": "1226427",
+      "home": "CE Europa",
+      "away": "Rayo Vallecano",
+      "competition": "Spain Copa Del Rey",
+      "comp_slug": "spain/copa-del-rey",
+      "ko_display": "Today",
+      "ko_utc": null,
+      "match_winner": "Away",
+      "match_winner_label": "Away 1-2",
+      "wdw": "2",
+      "home_odds": "",
+      "draw_odds": "",
+      "away_odds": "",
+      "btts": "",
+      "btts_win": "",
+      "over25": "",
+      "correct_score": "",
+      "source": "predictz.com",
+      "scraped_at": "2026-12-01T10:32:43.318188+00:00"
     },
     {
       "id": "1200602",
@@ -1261,7 +1177,7 @@
       "over25": "",
       "correct_score": "",
       "source": "predictz.com",
-      "scraped_at": "2026-12-01T06:27:08.745841+00:00"
+      "scraped_at": "2026-12-01T10:32:43.317198+00:00"
     },
     {
       "id": "1225437",
@@ -1282,7 +1198,7 @@
       "over25": "",
       "correct_score": "",
       "source": "predictz.com",
-      "scraped_at": "2026-12-01T06:27:08.746933+00:00"
+      "scraped_at": "2026-12-01T10:32:43.318924+00:00"
     },
     {
       "id": "1201156",
@@ -1303,7 +1219,7 @@
       "over25": "",
       "correct_score": "",
       "source": "predictz.com",
-      "scraped_at": "2026-12-01T06:27:08.746159+00:00"
+      "scraped_at": "2026-12-01T10:32:43.317519+00:00"
     },
     {
       "id": "1201155",
@@ -1324,7 +1240,7 @@
       "over25": "",
       "correct_score": "",
       "source": "predictz.com",
-      "scraped_at": "2026-12-01T06:27:08.746194+00:00"
+      "scraped_at": "2026-12-01T10:32:43.317554+00:00"
     },
     {
       "id": "1196871",
@@ -1345,7 +1261,7 @@
       "over25": "",
       "correct_score": "",
       "source": "predictz.com",
-      "scraped_at": "2026-12-01T06:27:08.745599+00:00"
+      "scraped_at": "2026-12-01T10:32:43.316959+00:00"
     },
     {
       "id": "1201161",
@@ -1366,7 +1282,7 @@
       "over25": "",
       "correct_score": "",
       "source": "predictz.com",
-      "scraped_at": "2026-12-01T06:27:08.746229+00:00"
+      "scraped_at": "2026-12-01T10:32:43.317606+00:00"
     },
     {
       "id": "1176866",
@@ -1387,7 +1303,7 @@
       "over25": "",
       "correct_score": "",
       "source": "predictz.com",
-      "scraped_at": "2026-12-01T06:27:08.746870+00:00"
+      "scraped_at": "2026-12-01T10:32:43.318857+00:00"
     },
     {
       "id": "1195873",
@@ -1408,7 +1324,49 @@
       "over25": "",
       "correct_score": "",
       "source": "predictz.com",
-      "scraped_at": "2026-12-01T06:27:08.746566+00:00"
+      "scraped_at": "2026-12-01T10:32:43.317931+00:00"
+    },
+    {
+      "id": "1226426",
+      "home": "Extremadura",
+      "away": "Real Betis",
+      "competition": "Spain Copa Del Rey",
+      "comp_slug": "spain/copa-del-rey",
+      "ko_display": "Today",
+      "ko_utc": null,
+      "match_winner": "Away",
+      "match_winner_label": "Away 1-3",
+      "wdw": "2",
+      "home_odds": "",
+      "draw_odds": "",
+      "away_odds": "",
+      "btts": "",
+      "btts_win": "",
+      "over25": "",
+      "correct_score": "",
+      "source": "predictz.com",
+      "scraped_at": "2026-12-01T10:32:43.318222+00:00"
+    },
+    {
+      "id": "1226425",
+      "home": "FC Cartagena",
+      "away": "Elche",
+      "competition": "Spain Copa Del Rey",
+      "comp_slug": "spain/copa-del-rey",
+      "ko_display": "Today",
+      "ko_utc": null,
+      "match_winner": "Away",
+      "match_winner_label": "Away 1-2",
+      "wdw": "2",
+      "home_odds": "",
+      "draw_odds": "",
+      "away_odds": "",
+      "btts": "",
+      "btts_win": "",
+      "over25": "",
+      "correct_score": "",
+      "source": "predictz.com",
+      "scraped_at": "2026-12-01T10:32:43.318257+00:00"
     },
     {
       "id": "1201151",
@@ -1429,7 +1387,28 @@
       "over25": "",
       "correct_score": "",
       "source": "predictz.com",
-      "scraped_at": "2026-12-01T06:27:08.746265+00:00"
+      "scraped_at": "2026-12-01T10:32:43.317643+00:00"
+    },
+    {
+      "id": "1226428",
+      "home": "Gimnastica Torrelavega",
+      "away": "Alaves",
+      "competition": "Spain Copa Del Rey",
+      "comp_slug": "spain/copa-del-rey",
+      "ko_display": "Today",
+      "ko_utc": null,
+      "match_winner": "Away",
+      "match_winner_label": "Away 1-3",
+      "wdw": "2",
+      "home_odds": "",
+      "draw_odds": "",
+      "away_odds": "",
+      "btts": "",
+      "btts_win": "",
+      "over25": "",
+      "correct_score": "",
+      "source": "predictz.com",
+      "scraped_at": "2026-12-01T10:32:43.318289+00:00"
     },
     {
       "id": "1201150",
@@ -1450,7 +1429,7 @@
       "over25": "",
       "correct_score": "",
       "source": "predictz.com",
-      "scraped_at": "2026-12-01T06:27:08.746300+00:00"
+      "scraped_at": "2026-12-01T10:32:43.317678+00:00"
     },
     {
       "id": "1210434",
@@ -1471,7 +1450,28 @@
       "over25": "",
       "correct_score": "",
       "source": "predictz.com",
-      "scraped_at": "2026-12-01T06:27:08.746475+00:00"
+      "scraped_at": "2026-12-01T10:32:43.317850+00:00"
+    },
+    {
+      "id": "1225249",
+      "home": "Holstein Kiel",
+      "away": "FC Koln",
+      "competition": "Germany DFB Pokal",
+      "comp_slug": "germany/dfb-pokal",
+      "ko_display": "Today",
+      "ko_utc": null,
+      "match_winner": "Away",
+      "match_winner_label": "Away 1-2",
+      "wdw": "2",
+      "home_odds": "",
+      "draw_odds": "",
+      "away_odds": "",
+      "btts": "",
+      "btts_win": "",
+      "over25": "",
+      "correct_score": "",
+      "source": "predictz.com",
+      "scraped_at": "2026-12-01T10:32:43.318358+00:00"
     },
     {
       "id": "1200601",
@@ -1492,7 +1492,49 @@
       "over25": "",
       "correct_score": "",
       "source": "predictz.com",
-      "scraped_at": "2026-12-01T06:27:08.745876+00:00"
+      "scraped_at": "2026-12-01T10:32:43.317235+00:00"
+    },
+    {
+      "id": "1226422",
+      "home": "Huesca",
+      "away": "Girona",
+      "competition": "Spain Copa Del Rey",
+      "comp_slug": "spain/copa-del-rey",
+      "ko_display": "Today",
+      "ko_utc": null,
+      "match_winner": "Draw",
+      "match_winner_label": "Draw 1-1",
+      "wdw": "X",
+      "home_odds": "",
+      "draw_odds": "",
+      "away_odds": "",
+      "btts": "",
+      "btts_win": "",
+      "over25": "",
+      "correct_score": "",
+      "source": "predictz.com",
+      "scraped_at": "2026-12-01T10:32:43.318087+00:00"
+    },
+    {
+      "id": "1222946",
+      "home": "Inter Milan",
+      "away": "Genoa",
+      "competition": "Coppa Italia",
+      "comp_slug": "italy/coppa-italia",
+      "ko_display": "Today",
+      "ko_utc": null,
+      "match_winner": "Home",
+      "match_winner_label": "Home 2-1",
+      "wdw": "1",
+      "home_odds": "",
+      "draw_odds": "",
+      "away_odds": "",
+      "btts": "",
+      "btts_win": "",
+      "over25": "",
+      "correct_score": "",
+      "source": "predictz.com",
+      "scraped_at": "2026-12-01T10:32:43.318503+00:00"
     },
     {
       "id": "1225290",
@@ -1513,7 +1555,7 @@
       "over25": "",
       "correct_score": "",
       "source": "predictz.com",
-      "scraped_at": "2026-12-01T06:27:08.747006+00:00"
+      "scraped_at": "2026-12-01T10:32:43.318993+00:00"
     },
     {
       "id": "1221306",
@@ -1534,7 +1576,7 @@
       "over25": "",
       "correct_score": "",
       "source": "predictz.com",
-      "scraped_at": "2026-12-01T06:27:08.747056+00:00"
+      "scraped_at": "2026-12-01T10:32:43.319043+00:00"
     },
     {
       "id": "1200606",
@@ -1555,7 +1597,7 @@
       "over25": "",
       "correct_score": "",
       "source": "predictz.com",
-      "scraped_at": "2026-12-01T06:27:08.745654+00:00"
+      "scraped_at": "2026-12-01T10:32:43.317016+00:00"
     },
     {
       "id": "1167359",
@@ -1576,7 +1618,7 @@
       "over25": "",
       "correct_score": "",
       "source": "predictz.com",
-      "scraped_at": "2026-12-01T06:27:08.747080+00:00"
+      "scraped_at": "2026-12-01T10:32:43.319067+00:00"
     },
     {
       "id": "1200604",
@@ -1597,7 +1639,7 @@
       "over25": "",
       "correct_score": "",
       "source": "predictz.com",
-      "scraped_at": "2026-12-01T06:27:08.745911+00:00"
+      "scraped_at": "2026-12-01T10:32:43.317269+00:00"
     },
     {
       "id": "1210428",
@@ -1618,7 +1660,7 @@
       "over25": "",
       "correct_score": "",
       "source": "predictz.com",
-      "scraped_at": "2026-12-01T06:27:08.746500+00:00"
+      "scraped_at": "2026-12-01T10:32:43.317881+00:00"
     },
     {
       "id": "1195861",
@@ -1639,7 +1681,7 @@
       "over25": "",
       "correct_score": "",
       "source": "predictz.com",
-      "scraped_at": "2026-12-01T06:27:08.746599+00:00"
+      "scraped_at": "2026-12-01T10:32:43.317964+00:00"
     },
     {
       "id": "1201159",
@@ -1660,7 +1702,7 @@
       "over25": "",
       "correct_score": "",
       "source": "predictz.com",
-      "scraped_at": "2026-12-01T06:27:08.746335+00:00"
+      "scraped_at": "2026-12-01T10:32:43.317712+00:00"
     },
     {
       "id": "1201153",
@@ -1681,7 +1723,7 @@
       "over25": "",
       "correct_score": "",
       "source": "predictz.com",
-      "scraped_at": "2026-12-01T06:27:08.746372+00:00"
+      "scraped_at": "2026-12-01T10:32:43.317750+00:00"
     },
     {
       "id": "1200600",
@@ -1702,7 +1744,28 @@
       "over25": "",
       "correct_score": "",
       "source": "predictz.com",
-      "scraped_at": "2026-12-01T06:27:08.745946+00:00"
+      "scraped_at": "2026-12-01T10:32:43.317305+00:00"
+    },
+    {
+      "id": "1226429",
+      "home": "Numancia",
+      "away": "Athletic Bilbao",
+      "competition": "Spain Copa Del Rey",
+      "comp_slug": "spain/copa-del-rey",
+      "ko_display": "Today",
+      "ko_utc": null,
+      "match_winner": "Away",
+      "match_winner_label": "Away 0-3",
+      "wdw": "2",
+      "home_odds": "",
+      "draw_odds": "",
+      "away_odds": "",
+      "btts": "",
+      "btts_win": "",
+      "over25": "",
+      "correct_score": "",
+      "source": "predictz.com",
+      "scraped_at": "2026-12-01T10:32:43.318322+00:00"
     },
     {
       "id": "1201154",
@@ -1723,7 +1786,7 @@
       "over25": "",
       "correct_score": "",
       "source": "predictz.com",
-      "scraped_at": "2026-12-01T06:27:08.746407+00:00"
+      "scraped_at": "2026-12-01T10:32:43.317785+00:00"
     },
     {
       "id": "1225289",
@@ -1744,7 +1807,7 @@
       "over25": "",
       "correct_score": "",
       "source": "predictz.com",
-      "scraped_at": "2026-12-01T06:27:08.746959+00:00"
+      "scraped_at": "2026-12-01T10:32:43.318949+00:00"
     },
     {
       "id": "1200607",
@@ -1765,7 +1828,7 @@
       "over25": "",
       "correct_score": "",
       "source": "predictz.com",
-      "scraped_at": "2026-12-01T06:27:08.745982+00:00"
+      "scraped_at": "2026-12-01T10:32:43.317342+00:00"
     },
     {
       "id": "1200605",
@@ -1786,7 +1849,28 @@
       "over25": "",
       "correct_score": "",
       "source": "predictz.com",
-      "scraped_at": "2026-12-01T06:27:08.746018+00:00"
+      "scraped_at": "2026-12-01T10:32:43.317378+00:00"
+    },
+    {
+      "id": "1226424",
+      "home": "Ponferradina",
+      "away": "FC Andorra",
+      "competition": "Spain Copa Del Rey",
+      "comp_slug": "spain/copa-del-rey",
+      "ko_display": "Today",
+      "ko_utc": null,
+      "match_winner": "Draw",
+      "match_winner_label": "Draw 1-1",
+      "wdw": "X",
+      "home_odds": "",
+      "draw_odds": "",
+      "away_odds": "",
+      "btts": "",
+      "btts_win": "",
+      "over25": "",
+      "correct_score": "",
+      "source": "predictz.com",
+      "scraped_at": "2026-12-01T10:32:43.318157+00:00"
     },
     {
       "id": "1226191",
@@ -1807,7 +1891,7 @@
       "over25": "",
       "correct_score": "",
       "source": "predictz.com",
-      "scraped_at": "2026-12-01T06:27:08.746655+00:00"
+      "scraped_at": "2026-12-01T10:32:43.318536+00:00"
     },
     {
       "id": "1200609",
@@ -1828,7 +1912,7 @@
       "over25": "",
       "correct_score": "",
       "source": "predictz.com",
-      "scraped_at": "2026-12-01T06:27:08.746052+00:00"
+      "scraped_at": "2026-12-01T10:32:43.317412+00:00"
     },
     {
       "id": "1225192",
@@ -1849,7 +1933,7 @@
       "over25": "",
       "correct_score": "",
       "source": "predictz.com",
-      "scraped_at": "2026-12-01T06:27:08.746914+00:00"
+      "scraped_at": "2026-12-01T10:32:43.318904+00:00"
     },
     {
       "id": "1224484",
@@ -1870,7 +1954,7 @@
       "over25": "",
       "correct_score": "",
       "source": "predictz.com",
-      "scraped_at": "2026-12-01T06:27:08.746805+00:00"
+      "scraped_at": "2026-12-01T10:32:43.318788+00:00"
     },
     {
       "id": "1224483",
@@ -1891,7 +1975,28 @@
       "over25": "",
       "correct_score": "",
       "source": "predictz.com",
-      "scraped_at": "2026-12-01T06:27:08.746773+00:00"
+      "scraped_at": "2026-12-01T10:32:43.318756+00:00"
+    },
+    {
+      "id": "1226421",
+      "home": "Reus FC Reddis",
+      "away": "Racing Santander",
+      "competition": "Spain Copa Del Rey",
+      "comp_slug": "spain/copa-del-rey",
+      "ko_display": "Today",
+      "ko_utc": null,
+      "match_winner": "Away",
+      "match_winner_label": "Away 1-3",
+      "wdw": "2",
+      "home_odds": "",
+      "draw_odds": "",
+      "away_odds": "",
+      "btts": "",
+      "btts_win": "",
+      "over25": "",
+      "correct_score": "",
+      "source": "predictz.com",
+      "scraped_at": "2026-12-01T10:32:43.318051+00:00"
     },
     {
       "id": "1176868",
@@ -1912,7 +2017,7 @@
       "over25": "",
       "correct_score": "",
       "source": "predictz.com",
-      "scraped_at": "2026-12-01T06:27:08.746889+00:00"
+      "scraped_at": "2026-12-01T10:32:43.318879+00:00"
     },
     {
       "id": "1210403",
@@ -1933,7 +2038,7 @@
       "over25": "",
       "correct_score": "",
       "source": "predictz.com",
-      "scraped_at": "2026-12-01T06:27:08.746535+00:00"
+      "scraped_at": "2026-12-01T10:32:43.317902+00:00"
     },
     {
       "id": "1221304",
@@ -1954,7 +2059,28 @@
       "over25": "",
       "correct_score": "",
       "source": "predictz.com",
-      "scraped_at": "2026-12-01T06:27:08.747116+00:00"
+      "scraped_at": "2026-12-01T10:32:43.319102+00:00"
+    },
+    {
+      "id": "1225248",
+      "home": "VfB Stuttgart",
+      "away": "Dynamo Dresden",
+      "competition": "Germany DFB Pokal",
+      "comp_slug": "germany/dfb-pokal",
+      "ko_display": "Today",
+      "ko_utc": null,
+      "match_winner": "Home",
+      "match_winner_label": "Home 3-1",
+      "wdw": "1",
+      "home_odds": "",
+      "draw_odds": "",
+      "away_odds": "",
+      "btts": "",
+      "btts_win": "",
+      "over25": "",
+      "correct_score": "",
+      "source": "predictz.com",
+      "scraped_at": "2026-12-01T10:32:43.318394+00:00"
     },
     {
       "id": "1201157",
@@ -1975,7 +2101,7 @@
       "over25": "",
       "correct_score": "",
       "source": "predictz.com",
-      "scraped_at": "2026-12-01T06:27:08.746442+00:00"
+      "scraped_at": "2026-12-01T10:32:43.317817+00:00"
     },
     {
       "id": "1226194",
@@ -1996,7 +2122,7 @@
       "over25": "",
       "correct_score": "",
       "source": "predictz.com",
-      "scraped_at": "2026-12-01T06:27:08.746676+00:00"
+      "scraped_at": "2026-12-01T10:32:43.318557+00:00"
     }
   ]
 }
