@@ -102,6 +102,7 @@ class Fetcher:
         self.lock = threading.Lock()
         self.last = 0.0
         self.count = 0
+        self.seen: set[str] = set()
 
     def _wait(self):
         with self.lock:
@@ -114,6 +115,7 @@ class Fetcher:
 
     def get(self, url: str, method: str = "GET", redirects: bool = False, retries: int = 3):
         err = None
+        self.seen.add(url)
         for attempt in range(retries + 1):
             self._wait()
             try:
@@ -200,6 +202,11 @@ def sitemap_urls(f: Fetcher, rep: Report) -> list[str]:
     return urls
 
 
+def was_rechecked(issue: dict, fetched: set) -> bool:
+    u = issue.get("url") or ""
+    return not u.startswith("http") or u in fetched
+
+
 def pick_urls(all_urls: list[str], mode: str, sample: int) -> list[str]:
     core = [SITE + p for p in ALWAYS_CHECK]
     if mode == "full" or len(all_urls) <= sample:
@@ -221,7 +228,7 @@ def pick_urls(all_urls: list[str], mode: str, sample: int) -> list[str]:
 def check_page(f: Fetcher, url: str) -> dict:
     r, err = f.get(url)
     res = {"url": url, "error": err}
-    if not r:
+    if r is None:
         return res
     hops = []
     cur = r
@@ -375,7 +382,12 @@ def check_links(f: Fetcher, pages: list[dict], checked: set, rep: Report, limit:
             pu = urlparse(l)
             if pu.netloc in (HOST, f"www.{HOST}") and l not in checked and not pu.query:
                 targets.setdefault(l, p["url"])
-    targets = dict(list(sorted(targets.items()))[:limit])
+    ordered = sorted(targets.items())
+    if len(ordered) > limit:
+        # rotate the window daily so every target gets checked over successive runs
+        start = (dt.date.today().toordinal() * limit) % len(ordered)
+        ordered = (ordered[start:] + ordered[:start])[:limit]
+    targets = dict(ordered)
     rep.metrics["internal_links_checked"] = len(targets)
 
     def one(item):
@@ -388,9 +400,9 @@ def check_links(f: Fetcher, pages: list[dict], checked: set, rep: Report, limit:
             if r is None or r.status_code not in (301, 302, 303, 307, 308):
                 break
             nxt = urljoin(cur, r.headers.get("Location", ""))
+            cur = nxt
             if urlparse(nxt).netloc.lower() not in (HOST, "www." + HOST):
                 break
-            cur = nxt
         return l, src, (r.status_code if r is not None else None), err, cur
 
     with cf.ThreadPoolExecutor(4) as ex:
@@ -609,7 +621,8 @@ def check_local_state(rep: Report):
         body = p.get("content") or p.get("body") or ""
         if body and len(body.split()) < 600:
             thin += 1
-        d = str(p.get("updated") or p.get("dateModified") or p.get("date") or "")
+        d = str(p.get("updated_at") or p.get("updated") or p.get("dateModified")
+                or p.get("published_at") or p.get("date") or "")
         if d and d[:10] < cut:
             stale += 1
     kw = load_json(ROOT / "agents/python/keyword_opportunities.json", [])
@@ -701,16 +714,14 @@ def main():
                         "runtime_s": round(time.monotonic() - t0)})
     data = {"date": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"), "mode": a.mode,
             "severity_counts": counts, "metrics": rep.metrics, "issues": rep.issues,
-            "new_issue_ids": None, "resolved": []}
+            "new_issue_ids": None, "resolved": [], "checked_urls": sorted(f.seen)}
     if a.baseline and a.baseline.exists():
         base = load_json(a.baseline, {})
         old = {i["id"]: i for i in base.get("issues", [])}
         cur = {i["id"] for i in rep.issues}
         data["new_issue_ids"] = [i for i in cur if i not in old]
-        checked = set(urls)
-        # an old issue only counts as resolved if its page was re-checked this run
-        data["resolved"] = [o for k, o in old.items() if k not in cur and (not o["url"] or o["url"] in checked
-                            or o["area"] in ("security", "affiliate", "ai_search", "visibility", "content"))]
+        # an old issue only counts as resolved if its URL was re-fetched this run
+        data["resolved"] = [o for k, o in old.items() if k not in cur and was_rechecked(o, f.seen)]
     a.out.write_text(json.dumps(data, indent=2), encoding="utf-8")
     a.md.write_text(to_markdown(data), encoding="utf-8")
     print(f"pages={len(urls)} requests={f.count} runtime={rep.metrics['runtime_s']}s severities={counts}")

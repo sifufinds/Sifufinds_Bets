@@ -69,8 +69,15 @@ def main():
             all_issues.setdefault(i["id"], i)
     open_now = {i["id"]: i for i in last["issues"]}
     discovered = [i for k, i in all_issues.items() if k not in seen_first]
-    resolved = [i for k, i in all_issues.items() if k not in open_now and i["area"] in
-                ("security", "affiliate", "ai_search", "indexing", "technical")]
+    rechecked = set(last.get("checked_urls", []))
+
+    def verified(i):
+        u = i.get("url") or ""
+        return not u.startswith("http") or u in rechecked
+
+    gone = [i for k, i in all_issues.items() if k not in open_now]
+    resolved = [i for i in gone if verified(i)]
+    unverified = [i for i in gone if not verified(i) and i["severity"] in ("critical", "high")]
 
     lines += [f"Daily runs this week: {len(runs)} ({first['_file']} → {last['_file']})", "",
               "## Open issues by severity", "", "| Severity | Start of week | Now |", "|---|---|---|"]
@@ -110,8 +117,9 @@ def main():
         lines += [a.fixes.read_text(encoding="utf-8").strip(), ""]
     fixes = git_fixes(a.days)
     lines += ["Fix commits on Sifufinds_Bets main:", ""] + ([f"- {f}" for f in fixes] or ["- none"]) + [""]
-    attention = [i for i in open_now.values() if i["severity"] in ("critical", "high")]
-    lines += ["## Needs attention", ""] + table(attention, 60)
+    attention = [i for i in open_now.values() if i["severity"] in ("critical", "high")] + unverified
+    lines += ["## Needs attention", "", "(includes earlier high/critical issues whose URL was not re-checked since)", ""]
+    lines += table(attention, 60)
     content = last.get("metrics", {}).get("content", {})
     if content.get("top_keyword_opportunities"):
         lines += ["## Content opportunities (from keyword research queue)", ""]
