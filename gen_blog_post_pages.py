@@ -2320,7 +2320,13 @@ def _load_htaccess_redirect_targets() -> set[str]:
     return targets
 
 
-_INTERNAL_LINK_RE = re.compile(r'\[([^\]]+)\]\(https://sifufinds\.com/([^)#?]+)\)')
+_INTERNAL_LINK_RE = re.compile(r'(?<!!)\[([^\]]+)\]\((?:https://sifufinds\.com)?/([^)#?\s]+)\)')
+
+
+# "[text]([url](url))" -> "[text](url)"; "[Source](**3h ago**)" -> "Source" (the
+# writer sometimes puts a timestamp where the URL belongs, rendering href="<strong>").
+_NESTED_LINK_RE = re.compile(r'\[([^\]]+)\]\(\[[^\]]*\]\(([^)\s]+)\)\)')
+_NON_URL_LINK_RE = re.compile(r'(?<!!)\[([^\]]+)\]\((?![a-z][a-z0-9+.-]*:|/|\.|#)[^)]*[\s*<>][^)]*\)', re.I)
 
 
 def sanitize_internal_links(posts: list) -> bool:
@@ -2345,15 +2351,18 @@ def sanitize_internal_links(posts: list) -> bool:
         target = f'https://sifufinds.com/{path}'
         index_file = os.path.join(BASE, path, 'index.html')
         html_file = os.path.join(BASE, path + '.html')
-        if os.path.exists(index_file) or os.path.exists(html_file) or target in redirect_targets:
+        if (os.path.exists(index_file) or os.path.exists(html_file) or os.path.isfile(os.path.join(BASE, path))
+                or target in redirect_targets):
             return match.group(0)
         return text
 
     for post in posts:
         body = post.get('body', '')
-        if 'sifufinds.com/' not in body:
+        if 'sifufinds.com/' not in body and '](' not in body:
             continue
-        new_body = _INTERNAL_LINK_RE.sub(resolve, body)
+        new_body = _NESTED_LINK_RE.sub(r'[\1](\2)', body)
+        new_body = _NON_URL_LINK_RE.sub(r'\1', new_body)
+        new_body = _INTERNAL_LINK_RE.sub(resolve, new_body)
         if new_body != body:
             post['body'] = new_body
             changed = True

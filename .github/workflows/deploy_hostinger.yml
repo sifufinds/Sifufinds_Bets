@@ -284,7 +284,7 @@ jobs:
 
           # Build file list — skip missing optional files gracefully
           FILES=()
-          for f in index.html analytics.html robots.txt ai.txt llms.txt favicon.ico manifest.json 99f774fee94b3f7a1cd2ade69cdcefb6.txt; do
+          for f in index.html analytics.html robots.txt ai.txt llms.txt llms-full.txt favicon.ico manifest.json 99f774fee94b3f7a1cd2ade69cdcefb6.txt; do
             [ -f "$f" ] && FILES+=("$f")
           done
           for f in sitemap*.xml; do
