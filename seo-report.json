@@ -1,5 +1,5 @@
 {
-  "date": "2026-11-30",
+  "date": "2026-12-02",
   "total": 143,
   "by_severity": {
     "CRITICAL": 0,
@@ -863,8 +863,8 @@
     {
       "severity": "INFO",
       "check": "formulaic_opener",
-      "page": "52 posts",
-      "detail": "52 posts still open with a banned formulaic phrase (see CLAUDE.md Voice & Language Rules) \u2014 queued in agent_content_backfill.py's rewrite pipeline, not auto-fixable here"
+      "page": "51 posts",
+      "detail": "51 posts still open with a banned formulaic phrase (see CLAUDE.md Voice & Language Rules) \u2014 queued in agent_content_backfill.py's rewrite pipeline, not auto-fixable here"
     }
   ]
 }
