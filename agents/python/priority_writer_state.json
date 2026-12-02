@@ -2424,31 +2424,39 @@
     "Sundowns get CAF award approval from Chukwu I betting tips South Africa": {
       "slug": "sundowns-caf-award-betting-tips-south-africa",
       "posted_at": "2026-12-02T07:42:37.063133+00:00"
+    },
+    "FKF fires Harambee Stars coach Benni McCarthy betting tips Kenya": {
+      "slug": "fkf-fires-benni-mccarthy-betting-tips-kenya",
+      "posted_at": "2026-12-02T09:40:57.158480+00:00"
+    },
+    "Ligue des champions CAF Anthony Mligo forfait pour betting tips Tanzania": {
+      "slug": "caf-cl-betting-tips-tanzania-anthony-mligo-absence",
+      "posted_at": "2026-12-02T09:41:12.260284+00:00"
     }
   },
   "last_run": {
-    "checked_at": "2026-12-02T07:42:41.688169+00:00",
-    "candidates_available": 347,
+    "checked_at": "2026-12-02T09:41:14.873425+00:00",
+    "candidates_available": 346,
     "attempted": 3,
-    "written": 1,
+    "written": 2,
     "attempts": [
       {
         "keyword": "AFCON 2027 Hosts Kenya Sack Head Coach Benni betting tips Nigeria",
         "country": "Nigeria",
         "result": "failed",
-        "reason": "quality_gate: final line was 'Look for odds drift on Kenya’s win market, BTTS and Over 2.5 goals after the sack. New caretaker appointments often lead to more attacking intent, raising the likelihood of both teams scoring and higher total‑goal lines.', must be exactly '*18+ | Bet Responsibly | T&Cs Apply*'"
+        "reason": "quality_gate: final line was 'Visa and Mastercard withdrawals are processed quickly and are protected by card‑issuer fraud safeguards, making them a safe choice for most bettors.', must be exactly '*18+ | Bet Responsibly | T&Cs Apply*'"
       },
       {
         "keyword": "FKF fires Harambee Stars coach Benni McCarthy betting tips Kenya",
         "country": "Kenya",
-        "result": "failed",
-        "reason": "quality_gate: final line was 'Yes. SportPesa, 22Bet, 1xBet and HelaBet all accept Airtel Money and will credit the bonus once the deposit clears.', must be exactly '*18+ | Bet Responsibly | T&Cs Apply*'"
+        "result": "written",
+        "slug": "fkf-fires-benni-mccarthy-betting-tips-kenya"
       },
       {
-        "keyword": "Sundowns get CAF award approval from Chukwu I betting tips South Africa",
-        "country": "South Africa",
+        "keyword": "Ligue des champions CAF Anthony Mligo forfait pour betting tips Tanzania",
+        "country": "Tanzania",
         "result": "written",
-        "slug": "sundowns-caf-award-betting-tips-south-africa"
+        "slug": "caf-cl-betting-tips-tanzania-anthony-mligo-absence"
       }
     ]
   }
