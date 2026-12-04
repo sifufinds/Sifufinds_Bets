@@ -1,13 +1,31 @@
 {
   "date": "2026-12-04",
-  "total": 143,
+  "total": 146,
   "by_severity": {
     "CRITICAL": 0,
-    "HIGH": 0,
+    "HIGH": 3,
     "MEDIUM": 142,
     "INFO": 1
   },
   "issues": [
+    {
+      "severity": "HIGH",
+      "check": "title_length",
+      "page": "ethiopia-betting-tips-after-ghana-black-challenge-appeal",
+      "detail": "Title 79 chars (max 60): 'Ethiopia Betting Tips & Bookmaker Comparison After Ghana Black Challen'"
+    },
+    {
+      "severity": "HIGH",
+      "check": "title_length",
+      "page": "rdc-player-collapse-senegal-betting-tips",
+      "detail": "Title 65 chars (max 60): 'RDC Player Collapse & Senegal Betting Tips: Safe Bookmakers Guide'"
+    },
+    {
+      "severity": "HIGH",
+      "check": "meta_desc_length",
+      "page": "rdc-player-collapse-senegal-betting-tips",
+      "detail": "Excerpt 171 chars (max 155)"
+    },
     {
       "severity": "MEDIUM",
       "check": "potential_duplicate",
