@@ -2492,31 +2492,39 @@
     "RDC un joueur s’écroule en plein match et betting tips Cameroon": {
       "slug": "rdc-player-collapse-cameroon-betting-tips",
       "posted_at": "2026-12-04T18:53:05.346033+00:00"
+    },
+    "Ghana Black Challenge Appeal Disability Sports Stadium After betting tips Ethiopia": {
+      "slug": "ethiopia-betting-tips-after-ghana-black-challenge-appeal",
+      "posted_at": "2026-12-04T20:52:16.111477+00:00"
+    },
+    "RDC un joueur s’écroule en plein match et betting tips Senegal": {
+      "slug": "rdc-player-collapse-senegal-betting-tips",
+      "posted_at": "2026-12-04T20:52:45.895870+00:00"
     }
   },
   "last_run": {
-    "checked_at": "2026-12-04T18:53:09.173008+00:00",
-    "candidates_available": 346,
+    "checked_at": "2026-12-04T20:53:22.139114+00:00",
+    "candidates_available": 344,
     "attempted": 3,
     "written": 2,
     "attempts": [
       {
         "keyword": "Ghana Black Challenge Appeal Disability Sports Stadium After betting tips Ethiopia",
         "country": "Ethiopia",
+        "result": "written",
+        "slug": "ethiopia-betting-tips-after-ghana-black-challenge-appeal"
+      },
+      {
+        "keyword": "RDC un joueur s’écroule en plein match et betting tips Senegal",
+        "country": "Senegal",
+        "result": "written",
+        "slug": "rdc-player-collapse-senegal-betting-tips"
+      },
+      {
+        "keyword": "RDC un joueur s’écroule en plein match et betting tips Zimbabwe",
+        "country": "Zimbabwe",
         "result": "failed",
-        "reason": "quality_gate: final line was 'Yes. All three highlighted bookmakers allow withdrawals in local currency via Bank Transfer, Visa or Mastercard once the wagering requirement is satisfied.', must be exactly '*18+ | Bet Responsibly | T&Cs Apply*'"
-      },
-      {
-        "keyword": "Ghana Black Challenge Appeal Disability Sports Stadium After betting tips Ivory Coast",
-        "country": "Ivory Coast",
-        "result": "written",
-        "slug": "ghana-black-challenge-appeal-ivory-coast-betting-guide"
-      },
-      {
-        "keyword": "RDC un joueur s’écroule en plein match et betting tips Cameroon",
-        "country": "Cameroon",
-        "result": "written",
-        "slug": "rdc-player-collapse-cameroon-betting-tips"
+        "reason": "quality_gate: final line was 'No, FairPari does not support crypto deposits. Only EcoCash, OneMoney, Visa, and Mastercard are accepted.', must be exactly '*18+ | Bet Responsibly | T&Cs Apply*'"
       }
     ]
   }
