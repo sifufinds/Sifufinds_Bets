@@ -2500,31 +2500,39 @@
     "RDC un joueur s’écroule en plein match et betting tips Senegal": {
       "slug": "rdc-player-collapse-senegal-betting-tips",
       "posted_at": "2026-12-04T20:52:45.895870+00:00"
+    },
+    "RDC un joueur s’écroule en plein match et betting tips Zimbabwe": {
+      "slug": "rdc-player-collapse-betting-tips-zimbabwe",
+      "posted_at": "2026-12-05T00:51:35.386210+00:00"
+    },
+    "RDC un joueur s’écroule en plein match et betting tips Mozambique": {
+      "slug": "rdc-player-collapse-betting-tips-mozambique",
+      "posted_at": "2026-12-05T00:52:07.659481+00:00"
     }
   },
   "last_run": {
-    "checked_at": "2026-12-04T20:53:22.139114+00:00",
-    "candidates_available": 344,
+    "checked_at": "2026-12-05T00:52:49.324489+00:00",
+    "candidates_available": 342,
     "attempted": 3,
     "written": 2,
     "attempts": [
       {
-        "keyword": "Ghana Black Challenge Appeal Disability Sports Stadium After betting tips Ethiopia",
-        "country": "Ethiopia",
-        "result": "written",
-        "slug": "ethiopia-betting-tips-after-ghana-black-challenge-appeal"
-      },
-      {
-        "keyword": "RDC un joueur s’écroule en plein match et betting tips Senegal",
-        "country": "Senegal",
-        "result": "written",
-        "slug": "rdc-player-collapse-senegal-betting-tips"
-      },
-      {
         "keyword": "RDC un joueur s’écroule en plein match et betting tips Zimbabwe",
         "country": "Zimbabwe",
+        "result": "written",
+        "slug": "rdc-player-collapse-betting-tips-zimbabwe"
+      },
+      {
+        "keyword": "RDC un joueur s’écroule en plein match et betting tips Mozambique",
+        "country": "Mozambique",
+        "result": "written",
+        "slug": "rdc-player-collapse-betting-tips-mozambique"
+      },
+      {
+        "keyword": "CAF Awards 2026 Le palmarès complet de la betting tips Uganda",
+        "country": "Uganda",
         "result": "failed",
-        "reason": "quality_gate: final line was 'No, FairPari does not support crypto deposits. Only EcoCash, OneMoney, Visa, and Mastercard are accepted.', must be exactly '*18+ | Bet Responsibly | T&Cs Apply*'"
+        "reason": "quality_gate: found a heading with 4+ '#' characters — FAQ questions must use exactly '### '; final line was 'The 1xBet Uganda 200% first deposit bonus requires a 5x wager. You must bet the bonus amount five times at minimum odds of 1.40. This wagering must be completed within 30 days of receiving the bonus. Failure to meet these requirements within the timeframe will result in the bonus being forfeited.', must be exactly '*18+ | Bet Responsibly | T&Cs Apply*'"
       }
     ]
   }
