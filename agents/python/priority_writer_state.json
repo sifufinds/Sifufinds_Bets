@@ -2560,31 +2560,39 @@
     "Coupe CAF où suivre Red Arrows – Maniema betting tips Ethiopia": {
       "slug": "red-arrows-maniema-union-betting-tips-ethiopia",
       "posted_at": "2026-12-05T20:20:10.783400+00:00"
+    },
+    "Coupe CAF où suivre Red Arrows – Maniema betting tips Cameroon": {
+      "slug": "red-arrows-maniema-union-betting-tips-cameroon",
+      "posted_at": "2026-12-05T22:20:15.690900+00:00"
+    },
+    "Coupe CAF où suivre Red Arrows – Maniema betting tips Senegal": {
+      "slug": "coupe-caf-red-arrows-maniema-betting-tips-senegal-stream-top-offers",
+      "posted_at": "2026-12-05T22:20:33.525249+00:00"
     }
   },
   "last_run": {
-    "checked_at": "2026-12-05T20:21:21.184015+00:00",
-    "candidates_available": 333,
+    "checked_at": "2026-12-05T22:20:37.564694+00:00",
+    "candidates_available": 332,
     "attempted": 3,
-    "written": 1,
+    "written": 2,
     "attempts": [
-      {
-        "keyword": "Coupe CAF où suivre Red Arrows – Maniema betting tips Ethiopia",
-        "country": "Ethiopia",
-        "result": "written",
-        "slug": "red-arrows-maniema-union-betting-tips-ethiopia"
-      },
       {
         "keyword": "Coupe CAF où suivre Red Arrows – Maniema betting tips Ivory Coast",
         "country": "Ivory Coast",
         "result": "failed",
-        "reason": "quality_gate: final line was 'The remaining balance will be available for withdrawal.', must be exactly '*18+ | Bet Responsibly | T&Cs Apply*'"
+        "reason": "quality_gate: only 931 words (minimum 1000)"
       },
       {
         "keyword": "Coupe CAF où suivre Red Arrows – Maniema betting tips Cameroon",
         "country": "Cameroon",
-        "result": "failed",
-        "reason": "json_parse_error: Extra data: line 9 column 1 (char 479)"
+        "result": "written",
+        "slug": "red-arrows-maniema-union-betting-tips-cameroon"
+      },
+      {
+        "keyword": "Coupe CAF où suivre Red Arrows – Maniema betting tips Senegal",
+        "country": "Senegal",
+        "result": "written",
+        "slug": "coupe-caf-red-arrows-maniema-betting-tips-senegal-stream-top-offers"
       }
     ]
   }
