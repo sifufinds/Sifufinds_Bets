@@ -2508,31 +2508,35 @@
     "RDC un joueur s’écroule en plein match et betting tips Mozambique": {
       "slug": "rdc-player-collapse-betting-tips-mozambique",
       "posted_at": "2026-12-05T00:52:07.659481+00:00"
+    },
+    "CAF Awards 2026 Le palmarès complet de la betting tips Zambia": {
+      "slug": "caf-awards-2026-betting-tips-zambia",
+      "posted_at": "2026-12-05T02:52:05.420580+00:00"
     }
   },
   "last_run": {
-    "checked_at": "2026-12-05T00:52:49.324489+00:00",
-    "candidates_available": 342,
+    "checked_at": "2026-12-05T02:52:18.833225+00:00",
+    "candidates_available": 340,
     "attempted": 3,
-    "written": 2,
+    "written": 1,
     "attempts": [
-      {
-        "keyword": "RDC un joueur s’écroule en plein match et betting tips Zimbabwe",
-        "country": "Zimbabwe",
-        "result": "written",
-        "slug": "rdc-player-collapse-betting-tips-zimbabwe"
-      },
-      {
-        "keyword": "RDC un joueur s’écroule en plein match et betting tips Mozambique",
-        "country": "Mozambique",
-        "result": "written",
-        "slug": "rdc-player-collapse-betting-tips-mozambique"
-      },
       {
         "keyword": "CAF Awards 2026 Le palmarès complet de la betting tips Uganda",
         "country": "Uganda",
         "result": "failed",
-        "reason": "quality_gate: found a heading with 4+ '#' characters — FAQ questions must use exactly '### '; final line was 'The 1xBet Uganda 200% first deposit bonus requires a 5x wager. You must bet the bonus amount five times at minimum odds of 1.40. This wagering must be completed within 30 days of receiving the bonus. Failure to meet these requirements within the timeframe will result in the bonus being forfeited.', must be exactly '*18+ | Bet Responsibly | T&Cs Apply*'"
+        "reason": "quality_gate: no '## FAQ' section heading found; fewer than 3 '### ' FAQ question headings found; final line was 'If you want a quick comparison of the top offers, visit Sifufinds for an up‑to‑date table of bonuses, deposit limits and payment options across Uganda’s betting market.', must be exactly '*18+ | Bet Responsibly | T&Cs Apply*'"
+      },
+      {
+        "keyword": "CAF Awards 2026 Le palmarès complet de la betting tips Zambia",
+        "country": "Zambia",
+        "result": "written",
+        "slug": "caf-awards-2026-betting-tips-zambia"
+      },
+      {
+        "keyword": "CAF Awards 2026 Le palmarès complet de la betting tips Ethiopia",
+        "country": "Ethiopia",
+        "result": "failed",
+        "reason": "quality_gate: final line was 'Most operators enforce daily or monthly limits. If you hit a limit, you cannot add more funds until the limit resets. You can request a temporary increase by contacting customer support.', must be exactly '*18+ | Bet Responsibly | T&Cs Apply*'"
       }
     ]
   }
