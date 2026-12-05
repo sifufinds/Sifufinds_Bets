@@ -2512,31 +2512,39 @@
     "CAF Awards 2026 Le palmarès complet de la betting tips Zambia": {
       "slug": "caf-awards-2026-betting-tips-zambia",
       "posted_at": "2026-12-05T02:52:05.420580+00:00"
+    },
+    "CAF Awards 2026 Le palmarès complet de la betting tips Uganda": {
+      "slug": "caf-awards-2026-palmares-complet-betting-tips-uganda",
+      "posted_at": "2026-12-05T04:51:46.161504+00:00"
+    },
+    "CAF Awards 2026 Le palmarès complet de la betting tips Ethiopia": {
+      "slug": "caf-awards-2026-betting-tips-ethiopia",
+      "posted_at": "2026-12-05T04:52:34.783179+00:00"
     }
   },
   "last_run": {
-    "checked_at": "2026-12-05T02:52:18.833225+00:00",
-    "candidates_available": 340,
+    "checked_at": "2026-12-05T04:53:16.783277+00:00",
+    "candidates_available": 339,
     "attempted": 3,
-    "written": 1,
+    "written": 2,
     "attempts": [
       {
         "keyword": "CAF Awards 2026 Le palmarès complet de la betting tips Uganda",
         "country": "Uganda",
-        "result": "failed",
-        "reason": "quality_gate: no '## FAQ' section heading found; fewer than 3 '### ' FAQ question headings found; final line was 'If you want a quick comparison of the top offers, visit Sifufinds for an up‑to‑date table of bonuses, deposit limits and payment options across Uganda’s betting market.', must be exactly '*18+ | Bet Responsibly | T&Cs Apply*'"
-      },
-      {
-        "keyword": "CAF Awards 2026 Le palmarès complet de la betting tips Zambia",
-        "country": "Zambia",
         "result": "written",
-        "slug": "caf-awards-2026-betting-tips-zambia"
+        "slug": "caf-awards-2026-palmares-complet-betting-tips-uganda"
       },
       {
         "keyword": "CAF Awards 2026 Le palmarès complet de la betting tips Ethiopia",
         "country": "Ethiopia",
+        "result": "written",
+        "slug": "caf-awards-2026-betting-tips-ethiopia"
+      },
+      {
+        "keyword": "CAF Awards 2026 Le palmarès complet de la betting tips Ivory Coast",
+        "country": "Ivory Coast",
         "result": "failed",
-        "reason": "quality_gate: final line was 'Most operators enforce daily or monthly limits. If you hit a limit, you cannot add more funds until the limit resets. You can request a temporary increase by contacting customer support.', must be exactly '*18+ | Bet Responsibly | T&Cs Apply*'"
+        "reason": "json_parse_error: Extra data: line 9 column 1 (char 493)"
       }
     ]
   }
