@@ -1,73 +1,13 @@
 {
   "date": "2026-12-05",
-  "total": 153,
+  "total": 143,
   "by_severity": {
     "CRITICAL": 0,
-    "HIGH": 10,
+    "HIGH": 0,
     "MEDIUM": 142,
     "INFO": 1
   },
   "issues": [
-    {
-      "severity": "HIGH",
-      "check": "title_length",
-      "page": "coupe-caf-red-arrows-maniema-betting-tips-maroc",
-      "detail": "Title 62 chars (max 60): 'Coupe CAF o\u00f9 suivre Red Arrows \u2013 Maniema betting tips au Maroc'"
-    },
-    {
-      "severity": "HIGH",
-      "check": "title_length",
-      "page": "red-arrows-vs-maniema-where-to-watch-zambia-betting-tips",
-      "detail": "Title 69 chars (max 60): 'Where to Watch Red Arrows vs Maniema: Zambia Betting Tips & Best Odds'"
-    },
-    {
-      "severity": "HIGH",
-      "check": "title_length",
-      "page": "coupe-caf-red-arrows-maniema-egypt-betting-tips",
-      "detail": "Title 73 chars (max 60): 'Coupe CAF: Where to Watch Red Arrows vs Maniema & Best Egypt Betting T'"
-    },
-    {
-      "severity": "HIGH",
-      "check": "title_length",
-      "page": "red-arrows-maniema-betting-tips-tanzania",
-      "detail": "Title 61 chars (max 60): 'Red Arrows vs Maniema: Where to Watch & Tanzania Betting Tips'"
-    },
-    {
-      "severity": "HIGH",
-      "check": "title_length",
-      "page": "sundowns-goals-catch-betting-tips-south-africa",
-      "detail": "Title 70 chars (max 60): 'Sundowns sniff towards massive \u2018goals catch\u2019 betting tips South Africa'"
-    },
-    {
-      "severity": "HIGH",
-      "check": "meta_desc_length",
-      "page": "red-arrows-maniema-union-betting-tips-uganda",
-      "detail": "Excerpt 161 chars (max 155)"
-    },
-    {
-      "severity": "HIGH",
-      "check": "meta_desc_length",
-      "page": "red-arrows-vs-maniema-where-to-watch-zambia-betting-tips",
-      "detail": "Excerpt 166 chars (max 155)"
-    },
-    {
-      "severity": "HIGH",
-      "check": "meta_desc_length",
-      "page": "coupe-caf-red-arrows-maniema-egypt-betting-tips",
-      "detail": "Excerpt 180 chars (max 155)"
-    },
-    {
-      "severity": "HIGH",
-      "check": "meta_desc_length",
-      "page": "red-arrows-maniema-betting-tips-tanzania",
-      "detail": "Excerpt 164 chars (max 155)"
-    },
-    {
-      "severity": "HIGH",
-      "check": "meta_desc_length",
-      "page": "sundowns-goals-catch-betting-tips-south-africa",
-      "detail": "Excerpt 187 chars (max 155)"
-    },
     {
       "severity": "MEDIUM",
       "check": "potential_duplicate",
