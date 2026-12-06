@@ -2592,31 +2592,35 @@
     "CAF Awards 2026 Le palmarès complet de la betting tips Senegal": {
       "slug": "caf-awards-2026-betting-tips-senegal",
       "posted_at": "2026-12-06T03:11:31.892496+00:00"
+    },
+    "CAF Awards 2026 Le palmarès complet de la betting tips Mozambique": {
+      "slug": "caf-awards-2026-betting-tips-mozambique",
+      "posted_at": "2026-12-06T05:11:10.955735+00:00"
     }
   },
   "last_run": {
-    "checked_at": "2026-12-06T03:11:36.477690+00:00",
-    "candidates_available": 327,
+    "checked_at": "2026-12-06T05:11:39.757951+00:00",
+    "candidates_available": 324,
     "attempted": 3,
-    "written": 3,
+    "written": 1,
     "attempts": [
       {
-        "keyword": "CAF Awards 2026 Le palmarès complet de la betting tips Ivory Coast",
-        "country": "Ivory Coast",
-        "result": "written",
-        "slug": "caf-awards-2026-palmares-complet-betting-tips-ivory-coast"
+        "keyword": "CAF Awards 2026 Le palmarès complet de la betting tips Zimbabwe",
+        "country": "Zimbabwe",
+        "result": "failed",
+        "reason": "quality_gate: final line was 'All the featured sportsbooks provide fully responsive mobile sites and native Android/iOS apps, allowing you to place live bets during the ceremony.', must be exactly '*18+ | Bet Responsibly | T&Cs Apply*'"
       },
       {
-        "keyword": "CAF Awards 2026 Le palmarès complet de la betting tips Cameroon",
-        "country": "Cameroon",
+        "keyword": "CAF Awards 2026 Le palmarès complet de la betting tips Mozambique",
+        "country": "Mozambique",
         "result": "written",
-        "slug": "caf-awards-2026-betting-tips-cameroon"
+        "slug": "caf-awards-2026-betting-tips-mozambique"
       },
       {
-        "keyword": "CAF Awards 2026 Le palmarès complet de la betting tips Senegal",
-        "country": "Senegal",
-        "result": "written",
-        "slug": "caf-awards-2026-betting-tips-senegal"
+        "keyword": "Ligue des champions CAF Anthony Mligo forfait pour betting tips Uganda",
+        "country": "Uganda",
+        "result": "failed",
+        "reason": "quality_gate: final line was 'Withdrawal times vary by method. Card withdrawals typically take 1–2 business days. MTN MoMo and Airtel Money transfers are instant, but the bookmaker may hold the funds until the wagering conditions are satisfied.', must be exactly '*18+ | Bet Responsibly | T&Cs Apply*'"
       }
     ]
   }
