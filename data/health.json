@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-06T03:44:30.641721+00:00",
+  "checked_at": "2026-12-06T12:25:24.417686+00:00",
   "healthy": false,
   "pages": {
     "Home": true,
@@ -12,7 +12,8 @@
     "live.json": true
   },
   "fixes_applied": [
+    "refreshed stale live.json (500 min old)",
     "patched missing football keys: afcon, cafl, local, world"
   ],
-  "fix_count": 1
+  "fix_count": 2
 }
