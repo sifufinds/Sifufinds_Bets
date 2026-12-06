@@ -906,7 +906,7 @@
     }
   },
   "last_run": {
-    "checked_at": "2026-12-06T13:34:25.175265+00:00",
+    "checked_at": "2026-12-06T15:16:14.179712+00:00",
     "candidates_available": 392,
     "attempted": 3,
     "written": 0,
@@ -915,13 +915,19 @@
         "keyword": "NPFL Kano derby tensions overshadow Matchday 16 betting tips Nigeria",
         "country": "Nigeria",
         "result": "failed",
-        "reason": "fact_check: Barau FC enter Matchday 16 on an eight-match unbeaten run in the league, while Kano Pillars carry a seven-match unbeaten streak into the derby. Both sides sit in the upper reaches of the table, with narrow margins separating the leading pack in Nigeria.; Check live prices on the SifuFinds odds page instead of guessing where the market moves before kick-off.; Compare match winner, double chance, and goal markets across 1xBet Nigeria and Melbet Nigeria using the live board on SifuFinds.; 1xBet Nigeria also supports PalmPay and USSD alongside cards, while 22Bet Nigeria is another NLRC-licensed option using OPay and bank transfers."
+        "reason": "fact_check: 1xBet Nigeria | 300 % | ₦1,200,000 | x5 on accumulators at 1.40+ | 1.40 | OPay, PalmPay, Bank Transfer, Visa, Mastercard, MTN MoMo; 22Bet Nigeria | 100 % | ₦207,500 | x5 on accumulators at 1.40+ | 1.40 | OPay, Bank Transfer, Visa, Mastercard, MTN MoMo; Melbet Nigeria | 200 % | ₦480,000 | x5 on accumulators at 1.40+ | 1.40 | OPay, Bank Transfer, Visa, Mastercard, MTN MoMo; Paripesa Nigeria | 200 % | ₦200,000 | x5 on accumulators at 1.40+ | 1.40 | OPay, PalmPay, Bank Transfer, Visa, Mastercard; Linebet Nigeria | 100 % | ₦180,000 | x5 on accumulators at 1.40+ | 1.40 | OPay, PalmPay, Bank Transfer, Visa, Mastercard, MTN MoMo; 1xBet Nigeria offers a 300 % first-deposit bonus up to ₦1,200,000; 22Bet’s 100 % match up to ₦207,500; 1xBet’s 300 % bonus requires a 5× stake on accumulators at a minimum of 1.40"
       },
       {
         "keyword": "Plenty stake Mashemeji derby betting tips Kenya",
         "country": "Kenya",
         "result": "failed",
-        "reason": "AIProvidersExhausted"
+        "reason": "json_parse_error: Extra data: line 9 column 1 (char 436)"
+      },
+      {
+        "keyword": "Black Queens thrash Papua New Guinea 7-0 reach betting tips Ghana",
+        "country": "Ghana",
+        "result": "failed",
+        "reason": "quality_gate: final line was 'SifuFinds is your one‑stop platform to compare live odds from Sportybet, Betway, 22Bet, 1xBet and others. Check the current market before you place a stake and enjoy the game responsibly. *18+ | Bet Responsibly | T&Cs Apply*', must be exactly '*18+ | Bet Responsibly | T&Cs Apply*'"
       }
     ]
   }

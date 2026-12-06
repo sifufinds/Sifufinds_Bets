@@ -2608,11 +2608,15 @@
     "Black Queens thrash Papua New Guinea 7-0 reach betting tips Ghana": {
       "slug": "black-queens-vs-papua-new-guinea-betting-tips-ghana",
       "posted_at": "2026-12-06T13:15:41.269748+00:00"
+    },
+    "Plenty stake Mashemeji derby betting tips Kenya": {
+      "slug": "mashemeji-derby-betting-tips-kenya",
+      "posted_at": "2026-12-06T15:13:19.628616+00:00"
     }
   },
   "last_run": {
-    "checked_at": "2026-12-06T13:15:45.920452+00:00",
-    "candidates_available": 325,
+    "checked_at": "2026-12-06T15:13:39.026029+00:00",
+    "candidates_available": 324,
     "attempted": 3,
     "written": 1,
     "attempts": [
@@ -2620,19 +2624,19 @@
         "keyword": "NPFL Kano derby tensions overshadow Matchday 16 betting tips Nigeria",
         "country": "Nigeria",
         "result": "failed",
-        "reason": "quality_gate: final line was 'A double‑chance market (home or draw, away or draw) reduces risk by covering two possible outcomes. It is especially useful when player suspensions create uncertainty.', must be exactly '*18+ | Bet Responsibly | T&Cs Apply*'"
+        "reason": "quality_gate: final line was 'All promotions listed require a minimum odds of 1.40 for the stake to count toward the five‑times rollover condition.', must be exactly '*18+ | Bet Responsibly | T&Cs Apply*'"
       },
       {
         "keyword": "Plenty stake Mashemeji derby betting tips Kenya",
         "country": "Kenya",
-        "result": "failed",
-        "reason": "quality_gate: final line was 'WinWinBet operates under a Curaçao licence reported by third‑party reviews and is not independently verified by the BCLB. While many players use the site, the lack of a local licence means it carries higher regulatory risk compared with BCLB‑licensed operators.', must be exactly '*18+ | Bet Responsibly | T&Cs Apply*'"
+        "result": "written",
+        "slug": "mashemeji-derby-betting-tips-kenya"
       },
       {
-        "keyword": "Black Queens thrash Papua New Guinea 7-0 reach betting tips Ghana",
-        "country": "Ghana",
-        "result": "written",
-        "slug": "black-queens-vs-papua-new-guinea-betting-tips-ghana"
+        "keyword": "Chiefs survive Carling final scare betting tips South Africa",
+        "country": "South Africa",
+        "result": "failed",
+        "reason": "quality_gate: found a heading with 4+ '#' characters — FAQ questions must use exactly '### '; final line was 'Curaçao licences are recognised internationally but do not fall under South African provincial regulation. They are legal to operate, yet they lack the local oversight that NGB‑licensed bookmakers have. Choose based on your comfort with the regulatory environment.', must be exactly '*18+ | Bet Responsibly | T&Cs Apply*'"
       }
     ]
   }
