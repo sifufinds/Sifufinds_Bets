@@ -2361,6 +2361,31 @@ def sanitize_internal_links(posts: list) -> bool:
     return changed
 
 
+def sanitize_translation_links(locale_translations: dict) -> bool:
+    """Run sanitize_internal_links() over every locale's translated bodies.
+
+    The translator (agent_translate.py) can invent an internal markdown link
+    that the English source never had (2026-12-07: a French post linked to a
+    non-existent /blog/bettingclosed-... page and blocked every deploy, since
+    sanitize_internal_links() only ever looked at posts.json). Bodies are
+    sanitised in place and each changed locale file is written back in its
+    existing format (indent=2, ensure_ascii=False, no trailing newline).
+    """
+    changed_any = False
+    for lg, entries in locale_translations.items():
+        wrapped = [{'slug': f'{slug} [{lg}]', 'body': e.get('body', '')}
+                   for slug, e in entries.items()]
+        if not sanitize_internal_links(wrapped):
+            continue
+        for (slug, entry), w in zip(entries.items(), wrapped):
+            entry['body'] = w['body']
+        with open(os.path.join(TRANSLATIONS_DIR, f'{lg}.json'), 'w', encoding='utf-8') as f:
+            json.dump(entries, f, ensure_ascii=False, indent=2)
+        print(f'  ✓  Stripped broken internal links — translations/{lg}.json updated')
+        changed_any = True
+    return changed_any
+
+
 def dedupe_slugs(posts: list) -> bool:
     """Ensure every post has a unique slug.
 
@@ -2461,6 +2486,7 @@ def main():
     force = '--force' in sys.argv
 
     locale_translations = {lg: load_translations(lg) for lg in LOCALES}
+    sanitize_translation_links(locale_translations)
     resolve_title_collisions(data['posts'], locale_translations)
 
     for post in data['posts']:
