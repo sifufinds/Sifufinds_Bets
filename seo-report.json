@@ -1,13 +1,19 @@
 {
-  "date": "2026-12-06",
-  "total": 143,
+  "date": "2026-12-07",
+  "total": 144,
   "by_severity": {
     "CRITICAL": 0,
     "HIGH": 0,
-    "MEDIUM": 142,
+    "MEDIUM": 143,
     "INFO": 1
   },
   "issues": [
+    {
+      "severity": "MEDIUM",
+      "check": "potential_duplicate",
+      "page": "black-bulls-vs-usm-alger-caf-betting-tips-ethiopia",
+      "detail": "High title overlap (5 meaningful tokens) with 'coupe-caf-black-bulls-usm-alger-betting-tips-uganda' \u2014 consider noindex"
+    },
     {
       "severity": "MEDIUM",
       "check": "potential_duplicate",
