@@ -1,13 +1,67 @@
 {
   "date": "2026-12-07",
-  "total": 144,
+  "total": 153,
   "by_severity": {
     "CRITICAL": 0,
-    "HIGH": 0,
+    "HIGH": 9,
     "MEDIUM": 143,
     "INFO": 1
   },
   "issues": [
+    {
+      "severity": "HIGH",
+      "check": "title_length",
+      "page": "gor-mahia-collect-sh12-3-million-kenya-betting-tips",
+      "detail": "Title 72 chars (max 60): 'Gor Mahia collect Sh12.3 million \u2013 best Kenyan betting sites & gate ti'"
+    },
+    {
+      "severity": "HIGH",
+      "check": "title_length",
+      "page": "downs-tactician-milestone-betway-prem-betting-tips-south-africa",
+      "detail": "Title 65 chars (max 60): 'Downs Tactician Milestone & Betway Prem Betting Tips South Africa'"
+    },
+    {
+      "severity": "HIGH",
+      "check": "title_length",
+      "page": "guinness-biggest-ever-matchday-win-football-fans-betting-tips-nigeria",
+      "detail": "Title 85 chars (max 60): 'Why Guinness Biggest\u2011Ever Matchday Was a Win for Football Fans \u2013 Betti'"
+    },
+    {
+      "severity": "HIGH",
+      "check": "title_length",
+      "page": "ronaldo-1000th-goal-betting-tips-al-nassr-ghana",
+      "detail": "Title 66 chars (max 60): 'Ronaldo 1000th Goal Betting Tips: Al-Nassr Odds & Ghana Bookmakers'"
+    },
+    {
+      "severity": "HIGH",
+      "check": "meta_desc_length",
+      "page": "gor-mahia-collect-sh12-3-million-kenya-betting-tips",
+      "detail": "Excerpt 163 chars (max 155)"
+    },
+    {
+      "severity": "HIGH",
+      "check": "meta_desc_length",
+      "page": "downs-tactician-milestone-betway-prem-betting-tips-south-africa",
+      "detail": "Excerpt 158 chars (max 155)"
+    },
+    {
+      "severity": "HIGH",
+      "check": "meta_desc_length",
+      "page": "coupe-du-monde-u17-duel-entre-le-mali-betting-tips-tanzania",
+      "detail": "Excerpt 222 chars (max 155)"
+    },
+    {
+      "severity": "HIGH",
+      "check": "meta_desc_length",
+      "page": "guinness-biggest-ever-matchday-win-football-fans-betting-tips-nigeria",
+      "detail": "Excerpt 183 chars (max 155)"
+    },
+    {
+      "severity": "HIGH",
+      "check": "meta_desc_length",
+      "page": "ronaldo-1000th-goal-betting-tips-al-nassr-ghana",
+      "detail": "Excerpt 176 chars (max 155)"
+    },
     {
       "severity": "MEDIUM",
       "check": "potential_duplicate",
