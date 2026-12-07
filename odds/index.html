@@ -1504,22 +1504,52 @@ function mergeWithEspn(jsonMatches,espnMatches){
   });
 }
 
-async function fetchEspnData(){
+// ESPN's default scoreboard returns one matchday (often one that already finished), and it rejects
+// multi-day ranges, so a quiet day left the page empty. Fetch today plus the next few days one date
+// at a time; the future days change slowly so they are cached instead of re-fetched every 15s.
+const ESPN_MAX_PER_LEAGUE=15;
+const ESPN_FUTURE_DAYS=[1,2,3];
+const ESPN_FUTURE_TTL_MS=10*60000;
+let _espnFuture=[];
+let _espnFutureAt=0;
+
+const _espnYmd=ms=>new Date(ms).toISOString().slice(0,10).replace(/-/g,'');
+
+async function _espnBatch(query){
   const results=await Promise.allSettled(
     ESPN_ENDPOINTS.map(({url,key,label})=>
-      fetch(url).then(r=>r.json()).then(data=>({data,key,label}))
+      fetch(query?`${url}?${query}`:url)
+        .then(r=>{if(!r.ok)throw new Error('espn '+r.status);return r.json();})
+        .then(data=>({data,key,label}))
     )
   );
   const matches=[];
   results.forEach(r=>{
     if(r.status!=='fulfilled')return;
     const{data,key,label}=r.value;
-    (data.events||[]).slice(0,6).forEach(ev=>{
+    (data.events||[]).slice(0,ESPN_MAX_PER_LEAGUE).forEach(ev=>{
       const m=mapEspnEvent(ev,key,label);
       if(m)matches.push(m);
     });
   });
-  _apiMatches=matches;
+  return matches;
+}
+
+async function fetchEspnData(){
+  const today=await _espnBatch('');
+  if(Date.now()-_espnFutureAt>ESPN_FUTURE_TTL_MS){
+    const now=Date.now();
+    const batches=await Promise.all(ESPN_FUTURE_DAYS.map(n=>_espnBatch('dates='+_espnYmd(now+n*86400000))));
+    _espnFuture=batches.flat();
+    _espnFutureAt=now;
+  }
+  const seen=new Set();
+  _apiMatches=[...today,..._espnFuture].filter(m=>{
+    const k=_mKey(m);
+    if(seen.has(k))return false;
+    seen.add(k);
+    return true;
+  });
   updateStatus();
   renderOdds();
 }
