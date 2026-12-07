@@ -162,7 +162,7 @@ def render_bookmaker_page(facts: dict) -> str:
   gtag('config', 'G-0B51MX2ZKE');
 </script>
 <meta charset="UTF-8">
-<link rel="preload" href="../../assets/shared.js?v=42" as="script">
+<link rel="preload" href="../../assets/shared.js?v=43" as="script">
 <link rel="preconnect" href="https://ipapi.co">
 <link rel="preconnect" href="https://www.google-analytics.com">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -228,8 +228,8 @@ def render_bookmaker_page(facts: dict) -> str:
 }}
 </script>
 
-<link rel="preload" href="../../assets/shared.css?v=14" as="style">
-<link rel="stylesheet" href="../../assets/shared.css?v=14">
+<link rel="preload" href="../../assets/shared.css?v=15" as="style">
+<link rel="stylesheet" href="../../assets/shared.css?v=15">
 <style>
 .bkr-hero{{background:linear-gradient(135deg,{grad_a} 0%,{grad_b} 100%);color:#fff;padding:28px 0}}
 .bkr-hero h1{{font-size:clamp(20px,3.5vw,30px);font-weight:900;margin-bottom:8px;letter-spacing:-.5px}}
@@ -398,7 +398,7 @@ def render_bookmaker_page(facts: dict) -> str:
 
 <div class="page-modal-bg" id="page-modal"><div class="page-modal"><button class="page-modal-close" onclick="closePage()">×</button><div class="pm" id="page-content"></div></div></div>
 
-<script src="../../assets/shared.js?v=42"></script>
+<script src="../../assets/shared.js?v=43"></script>
 <script>
 const SITE={{home:'../../',tips:'../../tips/',casino:'../../casino/',odds:'../../odds/',countries:'../../countries/'}};
 const _BK_CTY='{iso2}';
@@ -444,7 +444,7 @@ def render_discontinued_page(slug: str, name: str, evidence: str) -> str:
 <meta name="description" content="{name} appears to no longer be operating. SifuFinds has removed it from active bookmaker comparisons. See our current bookmaker reviews instead.">
 <meta name="robots" content="noindex, follow">
 <link rel="canonical" href="https://sifufinds.com/bookmakers/{slug}/">
-<link rel="stylesheet" href="../../assets/shared.css?v=14">
+<link rel="stylesheet" href="../../assets/shared.css?v=15">
 <link rel="icon" type="image/x-icon" href="/favicon.ico?v=3">
 </head>
 <body>

@@ -1245,6 +1245,82 @@ function renderBrandsBar(){
 }
 document.addEventListener('DOMContentLoaded',renderBrandsBar);
 
+// ── Paid ad placements (site-wide) ──────────────────────────────────────────
+// Reads data/ad_placements.json (path derived from this script's own URL so it
+// works at any page depth). Slots: "page_banner" (every page, under the Featured
+// bar), "blog_inline" and "blog_sidebar" (blog posts, via <div data-ad-slot>).
+// An ad may list "slots" (default ["page_banner"]), "countries" ([] = all) and
+// "pages" (path prefixes; "/" = homepage only). Every ad is labelled "Sponsored";
+// entries without sponsored:true, an https url or a live start/end window are skipped.
+const _AD_SCRIPT_SRC=document.currentScript?document.currentScript.src:null;
+const _AD_JSON_URL=_AD_SCRIPT_SRC?new URL('../data/ad_placements.json',_AD_SCRIPT_SRC).href:null;
+function _adOnPage(a){
+  if(!a.pages||!a.pages.length)return true;
+  const path=location.pathname.replace(/index\.html$/,'');
+  return a.pages.some(p=>p==='/'?path==='/':path.indexOf(p)===0);
+}
+function _adActive(a,cty,slot){
+  if(!a||a.sponsored!==true||!/^https:\/\//i.test(a.url||'')||!a.ends_at)return false;
+  const now=Date.now();
+  if(a.starts_at&&Date.parse(a.starts_at)>now)return false;
+  if(Date.parse(a.ends_at)<=now)return false;
+  if(!(a.slots&&a.slots.length?a.slots:['page_banner']).includes(slot))return false;
+  if(a.countries&&a.countries.length&&!a.countries.includes(cty))return false;
+  return _adOnPage(a);
+}
+function _esc(t){return String(t==null?'':t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function _adColor(c,d){return /^#[0-9a-f]{3,8}$/i.test(c||'')?c:d;}
+function _heroNode(a){
+  const el=document.createElement('aside');
+  el.className='sf-ad sf-ad-hero';
+  el.setAttribute('aria-label','Sponsored advertisement');
+  el.style.background=`linear-gradient(120deg,${_adColor(a.bg,'#0A2A6B')} 0%,${_adColor(a.bg2,'#0A3D91')} 55%,${_adColor(a.bg3,'#1456c9')} 100%)`;
+  const logoSrc=a.logo_key&&typeof logoUrl==='function'?logoUrl('',a.logo_key):'';
+  const logo=logoSrc?`<img class="sf-hero-logo" src="${_esc(logoSrc)}" alt="${_esc(a.advertiser)}" width="44" height="44" onerror="this.style.display='none'">`:`<span class="sf-hero-logo-txt">${_esc(a.advertiser)}</span>`;
+  const age=a.age_restricted===false?'':'<span class="sf-hero-18">18+ · BeGambleAware.org · Gamble responsibly · T&amp;Cs apply</span>';
+  el.innerHTML=`<span class="sf-ad-lbl sf-hero-lbl">Sponsored</span>
+  <div class="sf-hero-copy">${logo}<strong class="sf-hero-title">${_esc(a.hero_title||a.headline)}</strong>${a.hero_sub?`<span class="sf-hero-sub">${_esc(a.hero_sub)}</span>`:''}<a class="sf-hero-cta" href="${_esc(a.url)}" target="_blank" rel="noopener noreferrer sponsored">${_esc(a.cta||'Learn more')}</a>${age}</div>
+  <div class="sf-hero-art" aria-hidden="true"><span class="sf-hero-big">${_esc(a.hero_big||'')}</span><span class="sf-hero-biglbl">${_esc(a.hero_big_label||'BONUS')}</span><span class="sf-hero-ball">⚽</span></div>`;
+  return el;
+}
+function _adNode(a,slot){
+  if(slot==='hero_banner')return _heroNode(a);
+  const el=document.createElement('aside');
+  el.className='sf-ad sf-ad-'+slot;
+  el.setAttribute('aria-label','Sponsored advertisement');
+  el.style.background=_adColor(a.bg,'#12263f');el.style.color=_adColor(a.tc,'#fff');
+  const age=(a.age_restricted===false||a.house)?'':'<span class="sf-ad-18">18+ · BeGambleAware.org · Gamble responsibly</span>';
+  const logo=a.logo_abbr?`<span class="sf-ad-logo" aria-hidden="true">${_esc(a.logo_abbr)}</span>`:'';
+  el.innerHTML=`${logo}<span class="sf-ad-main"><span class="sf-ad-top"><span class="sf-ad-lbl">${a.house?'Advertise':'Sponsored'}</span><strong>${_esc(a.advertiser)}</strong></span><span class="sf-ad-txt">${_esc(a.headline)}</span>${age}</span><a class="sf-ad-cta" href="${_esc(a.url)}" target="_blank" rel="noopener${a.house?'':' noreferrer sponsored'}">${_esc(a.cta||'Learn more')} →</a>`;
+  return el;
+}
+function renderAds(){
+  if(!_AD_JSON_URL)return;
+  fetch(_AD_JSON_URL).then(r=>r.ok?r.json():null).then(d=>{
+    const cty=getCurrentCountry(),all=(d&&d.placements)||[];
+    // House ad: shown only while no paid ad is active for a slot. Not a paid
+    // placement, so it is labelled "Advertise" (not "Sponsored") and has no 18+ line.
+    const house={advertiser:'Your brand here.',headline:'Reach African bettors on SifuFinds.',cta:'Advertise with us',url:new URL('../advertise/',_AD_SCRIPT_SRC).href,bg:'#12263f',tc:'#fff',house:true};
+    const pick=slot=>{const l=all.filter(a=>_adActive(a,cty,slot));return l.length?l[Math.floor(Math.random()*l.length)]:house;};
+    const heroAd=all.filter(a=>_adActive(a,cty,'hero_banner'));
+    const hero=heroAd.length?heroAd[Math.floor(Math.random()*heroAd.length)]:null;
+    const banner=hero||pick('page_banner');
+    if(banner&&!document.getElementById('sf-ad-banner')){
+      const el=_adNode(banner,hero?'hero_banner':'page_banner');el.id='sf-ad-banner';
+      // Directly under the header: after the Featured bar if the page has one,
+      // otherwise after the page's top <nav>/<header>, otherwise at the top of <body>.
+      const anchor=document.getElementById('hbrands')||document.querySelector('body > header, body > nav, nav');
+      if(anchor&&anchor.parentNode)anchor.parentNode.insertBefore(el,anchor.nextSibling);
+      else document.body.insertBefore(el,document.body.firstChild);
+    }
+    document.querySelectorAll('[data-ad-slot]').forEach(box=>{
+      const slot=box.getAttribute('data-ad-slot'),a=pick(slot);
+      if(a)box.appendChild(_adNode(a,slot));
+    });
+  }).catch(()=>{});
+}
+document.addEventListener('DOMContentLoaded',renderAds);
+
 // Mobile hamburger nav
 document.addEventListener('DOMContentLoaded',function(){
   const mnavIn=document.querySelector('.mnav-in');

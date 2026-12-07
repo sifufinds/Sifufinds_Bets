@@ -2080,8 +2080,8 @@ def build_post_page(post: dict, locale: str = 'en', translations: dict | None = 
 }}{faq_schema}]
 </script>
 
-<link rel="preload" href="../../assets/shared.css?v=14" as="style">
-<link rel="stylesheet" href="../../assets/shared.css?v=14">
+<link rel="preload" href="../../assets/shared.css?v=15" as="style">
+<link rel="stylesheet" href="../../assets/shared.css?v=15">
 <style>
 .post-hero{{position:relative;overflow:hidden;background:linear-gradient(135deg,#0a3d1e 0%,#1a6b35 100%);color:#fff;padding:32px 0}}
 .post-hero-img{{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.4}}
@@ -2204,13 +2204,14 @@ def build_post_page(post: dict, locale: str = 'en', translations: dict | None = 
         <meta itemprop="headline" content="{title}">
         <meta itemprop="datePublished" content="{pub_iso}">
         {body_html}
+        <div class="sf-ad-slot" data-ad-slot="blog_inline"></div>
         {banners_html}
         {resources_html}
         {related_html}
       </article>
       {share_bar_html}
     </div>
-    <div></div>
+    <div class="sf-ad-slot-side" data-ad-slot="blog_sidebar"></div>
   </div>
 
   <div class="cbox2" style="margin-top:24px">
@@ -2232,7 +2233,7 @@ def build_post_page(post: dict, locale: str = 'en', translations: dict | None = 
 
 <div class="page-modal-bg" id="page-modal"><div class="page-modal"><button class="page-modal-close" onclick="closePage()">×</button><div class="pm" id="page-content"></div></div></div>
 
-<script src="../../assets/shared.js?v=42"></script>
+<script src="../../assets/shared.js?v=43"></script>
 <script>
 const SITE={{home:'../../',tips:'../../tips/',casino:'../../casino/',odds:'../../odds/',countries:'../../countries/'}};
 function copyPostLink(btn,url){{
