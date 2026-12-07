@@ -2648,31 +2648,39 @@
     "Coupe CAF où suivre Black Bulls – USM betting tips Senegal": {
       "slug": "black-bulls-vs-usm-alger-betting-tips-senegal",
       "posted_at": "2026-12-06T23:50:57.770162+00:00"
+    },
+    "Coupe CAF où suivre Black Bulls – USM betting tips Zimbabwe": {
+      "slug": "black-bulls-usm-alger-caf-cup-betting-tips-zimbabwe",
+      "posted_at": "2026-12-07T01:47:25.774551+00:00"
+    },
+    "Coupe CAF où suivre Black Bulls – USM betting tips Mozambique": {
+      "slug": "black-bulls-usm-alger-caf-cup-betting-tips-mozambique",
+      "posted_at": "2026-12-07T01:47:44.893249+00:00"
     }
   },
   "last_run": {
-    "checked_at": "2026-12-06T23:51:02.457815+00:00",
-    "candidates_available": 317,
+    "checked_at": "2026-12-07T01:48:43.851703+00:00",
+    "candidates_available": 314,
     "attempted": 3,
-    "written": 3,
+    "written": 2,
     "attempts": [
       {
-        "keyword": "Coupe CAF où suivre Black Bulls – USM betting tips Ivory Coast",
-        "country": "Ivory Coast",
+        "keyword": "Coupe CAF où suivre Black Bulls – USM betting tips Zimbabwe",
+        "country": "Zimbabwe",
         "result": "written",
-        "slug": "coupe-caf-black-bulls-usm-betting-tips-ivory-coast"
+        "slug": "black-bulls-usm-alger-caf-cup-betting-tips-zimbabwe"
       },
       {
-        "keyword": "Coupe CAF où suivre Black Bulls – USM betting tips Cameroon",
-        "country": "Cameroon",
+        "keyword": "Coupe CAF où suivre Black Bulls – USM betting tips Mozambique",
+        "country": "Mozambique",
         "result": "written",
-        "slug": "black-bulls-usm-betting-tips-cameroon"
+        "slug": "black-bulls-usm-alger-caf-cup-betting-tips-mozambique"
       },
       {
-        "keyword": "Coupe CAF où suivre Black Bulls – USM betting tips Senegal",
+        "keyword": "best betting sites Senegal 2026",
         "country": "Senegal",
-        "result": "written",
-        "slug": "black-bulls-vs-usm-alger-betting-tips-senegal"
+        "result": "failed",
+        "reason": "json_parse_error: Extra data: line 9 column 1 (char 435)"
       }
     ]
   }
