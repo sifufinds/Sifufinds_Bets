@@ -1976,3 +1976,7 @@ While following up on the blog-pipeline work above (checking whether the 3-5 pos
 - **Fact**: ESPN's site API now answers HTTP 400 to `?dates=YYYYMMDD-YYYYMMDD` ranges (verified 2026-12-07). Single-day `?dates=YYYYMMDD` works.
 - **Fix**: fetch the default scoreboard every 15s plus single-day requests for today+1..+3, cached for 10 min (`ESPN_FUTURE_DAYS`, `ESPN_FUTURE_TTL_MS`), deduped by `_mKey`. Verified in Node against live ESPN: 64 fetched, 56 shown, no past-kickoff matches kept.
 - **Rule**: don't use ESPN date ranges; never rely on the default scoreboard alone for "upcoming".
+
+## 2026-12-07 — Sitemap lastmod was still "today" everywhere (follow-up to 2026-11-28)
+- **Errors to Never Repeat**: hashing raw file bytes for lastmod meant every cache-bust (`?v=N`), freshness-date refresh or copyright-year edit re-stamped ~3,000 pages as modified, so the manifest seeded in CI was 3,151/3,210 entries "today". `gen_sitemap.py` now hashes a normalised copy (strips `?v=N`, ISO dates, "Month YYYY", © year) under scheme tag `n1:`; entries from an older scheme are re-seeded, never treated as changed. Bump `HASH_SCHEME` whenever `_normalise()` changes.
+- `.github/workflows/seo_sitemap.yml` still contains the old `sed` that rewrites `<lastmod>YYYY-MM-DD</lastmod>` in `sitemap.xml` (the gh/OAuth token has no `workflow` scope, so it could not be edited). The index now writes lastmods as full datetimes (`…T00:00:00+00:00`, valid W3C) which that sed pattern cannot match. Proper fix is still `workflow-sitemap-fix.patch` from someone with workflow scope.
