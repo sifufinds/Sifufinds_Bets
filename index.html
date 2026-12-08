@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<!-- sifufinds.com – Best Betting Bonuses in Africa -->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script>
+// GEO HOMEPAGE ROUTING — see CLAUDE.md STANDING RULE. Sends visitors with a confidently
+// detected supported country straight to that country's page (e.g. Kenya ->
+// /best-betting-in-kenya/) instead of this generic page.
+// Bypass with ?cty=XX (an old shared link still honours this) or ?intl=1 (force this page).
+// changeCountry() (assets/shared.js) no longer writes ?cty= into the URL itself — the
+// pick is carried via localStorage, so this just falls through to the manual/fresh
+// check below and redirects to the real per-country page instead.
+// 2026-08-09: routes to /best-betting-in-<slug>/ — the general "Best Betting Sites"
+// page, distinct from the bonus-focused /best-bonus-in-<slug>/ page (see the
+// gen_best_betting_pages.py docstring for why the two are separate).
+// 2026-08-11 (technical SEO audit fix): an unmatched country or a failed/timed-out
+// IP lookup used to fall back to redirecting to Nigeria anyway, so this script
+// redirected away from '/' unconditionally for every visitor that reached it,
+// including Googlebot's JS-render wave — contradicting this page's own
+// <link rel="canonical" href="https://sifufinds.com/"> and letting Google collapse
+// the homepage's distinct title/meta/JSON-LD into the Nigeria page's. Fixed to only
+// redirect on a confident match; everyone else renders this generic homepage in
+// place, exactly like waitForCountry() (assets/shared.js) already does on every
+// other page — it never navigates away, it only defaults BOOKS rendering to NG on
+// the current page. No user-agent branching was added (that would be a sneaky
+// redirect / cloaking pattern Google explicitly prohibits) — the fix applies
+// identically to bots and humans.
+(function(){
+  var qs=new URLSearchParams(location.search);
+  if(qs.has('cty')||qs.has('intl'))return;
+  var MAP={NG:'nigeria',KE:'kenya',GH:'ghana',ZA:'south-africa',TZ:'tanzania',UG:'uganda',ZM:'zambia',ET:'ethiopia',CI:'ivory-coast',CM:'cameroon',SN:'senegal',RW:'rwanda',ZW:'zimbabwe',MW:'malawi',MZ:'mozambique',AO:'angola',CD:'dr-congo',BW:'botswana',NA:'namibia',EG:'egypt',MA:'morocco',SL:'sierra-leone',LR:'liberia',BJ:'benin',BF:'burkina-faso',GM:'gambia',TG:'togo',CG:'congo-brazzaville'};
+  // A manual pick (dropdown/quick-switch via assets/shared.js changeCountry, or an old
+  // shared ?cty= link via syncCountryUI) never expires. An auto-detected country is
+  // only trusted for this long before we re-check the IP, so a VPN'd visitor's
+  // apparent country gets reflected instead of staying pinned to whatever was first
+  // detected. Keep in sync with _CTY_TTL_MS in assets/shared.js.
+  var CTY_TTL_MS=30*60*1000;
+  function go(code){location.replace('/best-betting-in-'+MAP[code]+'/');}
+  function stamp(code){
+    localStorage.setItem('sf_cty',code);
+    localStorage.setItem('sf_cty_ts',String(Date.now()));
+  }
+  var manual=localStorage.getItem('sf_cty_manual');
+  var saved=localStorage.getItem('sf_cty');
+  var ts=+localStorage.getItem('sf_cty_ts')||0;
+  var fresh=(Date.now()-ts)<CTY_TTL_MS;
+  // MAP[saved] guards against a stale 'NG' fallback stamp written by the old
+  // version of this script before every unmatched code was a genuine match.
+  // sf_cty_geo marks a country that was genuinely IP-detected (set only on a MAP match
+  // below). Without it, shared.js's own 'NG' fallback stamp for a non-African visitor
+  // would look like a fresh detection and pin them to Nigeria instead of rotating.
+  var geoReal=localStorage.getItem('sf_cty_geo')===saved;
+  if(saved&&MAP[saved]&&(manual||(fresh&&geoReal))){go(saved);return;}
+  var req=fetch('https://ipapi.co/json/').then(function(r){return r.json();});
+  var timeout=new Promise(function(res){setTimeout(function(){res(null);},2000);});
+  Promise.race([req,timeout]).then(function(d){
+    var code=(d&&d.country_code||'').toUpperCase();
+    if(MAP[code]){stamp(code);localStorage.setItem('sf_cty_geo',code);go(code);return;}
+    // 2026-11-13 (user request): a successfully detected NON-African visitor (e.g. UK)
+    // is sent to a different random country page on every visit, never sticky, never
+    // the same one twice in a row. A failed/timed-out lookup (code '') still renders
+    // this generic page in place rather than guessing.
+    if(code){
+      var keys=Object.keys(MAP),last=localStorage.getItem('sf_cty_rot')||'';
+      var pool=keys.filter(function(k){return k!==last;});
+      var pick=pool[Math.floor(Math.random()*pool.length)];
+      localStorage.setItem('sf_cty_rot',pick);
+      go(pick);
+    }
+  }).catch(function(){/* no redirect — render this generic homepage as-is */});
+})();
+</script>
+<link rel="preload" href="assets/shared.js?v=43" as="script">
+<link rel="preload" href="assets/shared.css?v=15" as="style">
+<!-- Critical-path connections -->
+<link rel="preconnect" href="https://www.googletagmanager.com" crossorigin>
+<link rel="preconnect" href="https://www.google-analytics.com" crossorigin>
+<link rel="preconnect" href="https://ipapi.co" crossorigin>
+<!-- Secondary connections — dns-prefetch is enough -->
+<link rel="dns-prefetch" href="https://gc.zgo.at">
+<link rel="dns-prefetch" href="https://connect.facebook.net">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- Google tag (gtag.js) -->
+<script>/* GTM loads after load+3s or first interaction: it cost ~300ms main-thread and delayed LCP by seconds on mobile. */(function(){var d=0,go=function(){if(d)return;d=1;var s=document.createElement("script");s.async=1;s.src="https://www.googletagmanager.com/gtag/js?id=G-0B51MX2ZKE";document.head.appendChild(s)};["pointerdown","keydown","scroll","touchstart"].forEach(function(e){addEventListener(e,go,{once:true,passive:true})});addEventListener("load",function(){setTimeout(go,3000)})})();</script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied'});try{if(localStorage.getItem('sf_consent')==='granted')gtag('consent','update',{analytics_storage:'granted'})}catch(e){}
+  gtag('js', new Date());
+  gtag('config', 'G-0B51MX2ZKE');
+</script>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-59D4C86D');</script>
+<!-- End Google Tag Manager -->
+<title>Best Betting Sites in Africa 2026 | SifuFinds</title>
+<meta name="description" content="Africa's #1 betting comparison: ranked by licensing, odds, payout speed & bonuses across 33 countries. Verified bookmaker reviews updated daily.">
+<meta name="keywords" content="best betting sites Africa, best bookmakers Nigeria, Kenya betting sites, South Africa sports betting, licensed betting sites Africa, betting bonuses Africa, AFCON betting, M-Pesa betting, betting comparison Africa">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+<meta name="author" content="Sifu Kai">
+<link rel="canonical" href="https://sifufinds.com/">
+<link rel="alternate" hreflang="en" href="https://sifufinds.com/">
+<link rel="alternate" hreflang="x-default" href="https://sifufinds.com/">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SifuFinds">
+<meta property="og:title" content="SifuFinds · Best Betting Sites in Africa 2026">
+<meta property="og:description" content="Africa's #1 independent betting comparison site. Ranked by licensing, odds quality, payout speed and bonuses across 33 African countries. Updated daily.">
+<meta property="og:url" content="https://sifufinds.com/">
+<meta property="og:image" content="https://sifufinds.com/assets/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="SifuFinds — Africa's Best Betting Sites">
+<meta property="og:locale" content="en_GB">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@sifufinds">
+<meta name="twitter:title" content="SifuFinds · Best Betting Sites in Africa 2026">
+<meta name="twitter:description" content="Ranked by licensing, odds quality, payout speed and bonuses across 33 African countries. Updated daily.">
+<meta name="twitter:image" content="https://sifufinds.com/assets/og-image.png">
+
+<!-- Social verification -->
+<meta name="pinterest-rich-pin" content="true">
+<!-- Geo & Language -->
+<meta name="geo.region" content="NG">
+<meta name="geo.placename" content="Nigeria">
+<meta name="language" content="English">
+<meta name="coverage" content="Africa">
+<meta name="distribution" content="global">
+<meta name="rating" content="general">
+
+<!-- Structured Data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://sifufinds.com/#website",
+      "name": "SifuFinds",
+      "alternateName": "Sifu Finds Betting",
+      "url": "https://sifufinds.com",
+      "description": "Africa's #1 independent betting comparison platform — verified bonuses, live odds, free tips and bookmaker reviews across 33 African countries.",
+      "inLanguage": "en-GB",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": "https://sifufinds.com/blog/?q={search_term_string}",
+        "query-input": "required name=search_term_string"
+      }
+    },
+    {
+      "@type": ["Organization", "OnlineBusiness"],
+      "@id": "https://sifufinds.com/#organization",
+      "name": "SifuFinds",
+      "url": "https://sifufinds.com",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://sifufinds.com/assets/android-chrome-192x192.png",
+        "width": 192,
+        "height": 192
+      },
+      "image": "https://sifufinds.com/assets/og-image.png",
+      "description": "Africa's leading independent betting comparison platform, providing verified bonus information, live odds, free tips, and country-specific bookmaker reviews across 33 African countries.",
+      "foundingDate": "2024",
+      "areaServed": [
+        {"@type": "Country", "name": "Nigeria"},
+        {"@type": "Country", "name": "Kenya"},
+        {"@type": "Country", "name": "Ghana"},
+        {"@type": "Country", "name": "South Africa"},
+        {"@type": "Country", "name": "Tanzania"},
+        {"@type": "Country", "name": "Uganda"},
+        {"@type": "Country", "name": "Zambia"},
+        {"@type": "Country", "name": "Ethiopia"},
+        {"@type": "Country", "name": "Ivory Coast"},
+        {"@type": "Country", "name": "Cameroon"},
+        {"@type": "Country", "name": "Senegal"},
+        {"@type": "Country", "name": "Rwanda"},
+        {"@type": "Country", "name": "Zimbabwe"},
+        {"@type": "Country", "name": "Malawi"},
+        {"@type": "Country", "name": "Mozambique"},
+        {"@type": "Country", "name": "Angola"},
+        {"@type": "Country", "name": "DR Congo"},
+        {"@type": "Country", "name": "Botswana"},
+        {"@type": "Country", "name": "Namibia"},
+        {"@type": "Country", "name": "Egypt"},
+        {"@type": "Country", "name": "Morocco"},
+        {"@type": "Country", "name": "Sierra Leone"},
+        {"@type": "Country", "name": "Liberia"},
+        {"@type": "Country", "name": "Benin"},
+        {"@type": "Country", "name": "Burkina Faso"},
+        {"@type": "Country", "name": "Gambia"},
+        {"@type": "Country", "name": "Togo"},
+        {"@type": "Country", "name": "Congo-Brazzaville"},
+        {"@type": "Country", "name": "Algeria"},
+        {"@type": "Country", "name": "Libya"},
+        {"@type": "Country", "name": "Mauritania"},
+        {"@type": "Country", "name": "Somalia"},
+        {"@type": "Country", "name": "Tunisia"}
+      ],
+      "knowsAbout": ["Sports Betting", "Online Casino", "Betting Bonuses", "African Football", "AFCON", "CAF Champions League", "iGaming Africa", "World Cup 2026 Betting"],
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "customer support",
+        "email": "info@sifufinds.com",
+        "availableLanguage": "English"
+      },
+      "sameAs": [
+        "https://t.me/sifufinds",
+        "https://x.com/sifufinds",
+        "https://twitter.com/sifufinds",
+        "https://www.facebook.com/profile.php?id=61590829110182",
+        "https://www.instagram.com/sifufinds",
+        "https://www.youtube.com/@SifuFinds",
+        "https://www.linkedin.com/company/sifufinds"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Are the betting bonuses on SifuFinds verified?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. All bonuses listed on SifuFinds are independently verified and updated daily. We only list bookmakers licensed by the relevant African regulatory authorities, including the NLRC (Nigeria), BCLB (Kenya), GCA (Ghana) and WCGRB (South Africa)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which African countries does SifuFinds cover?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "SifuFinds covers 33 African countries: Nigeria, Kenya, Ghana, South Africa, Tanzania, Uganda, Zambia, Ethiopia, Ivory Coast, Cameroon, Senegal, Rwanda, Zimbabwe, Malawi, Mozambique, Angola, DR Congo, Botswana, Namibia, Egypt, Morocco, Sierra Leone, Liberia, Benin, Burkina Faso, Gambia, Togo, Congo-Brazzaville, Algeria, Libya, Mauritania, Somalia and Tunisia."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is online sports betting legal in Africa?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sports betting is legal and regulated in most African countries. Each country has its own licensing authority — for example, the NLRC in Nigeria, BCLB in Kenya, GCA in Ghana, and the WCGRB in South Africa. All bookmakers listed on SifuFinds hold valid licences for their operating markets."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What payment methods can I use to bet in Africa?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The most popular payment methods for betting in Africa include M-Pesa (Kenya, Tanzania, DRC, Mozambique), MTN MoMo (Ghana, Uganda, Zambia, Rwanda, Cameroon), OPay and PalmPay (Nigeria), Airtel Money (multiple countries), and EFT/bank transfer (South Africa)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I claim a no-deposit bonus?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Register an account at a qualifying bookmaker, complete any required identity verification (usually phone number or ID), and the bonus is credited automatically — no payment required. Always read the T&Cs for wagering requirements before withdrawing winnings."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which bookmaker has the highest bonus in Nigeria?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "1xBet Nigeria currently offers the highest welcome bonus at up to ₦1,200,000 (300% first deposit). Melbet Nigeria offers up to ₦480,000. Use the 'Highest Bonus' sort on SifuFinds to see the current leader."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<!-- Speakable schema: tells Google Assistant / AI Overviews which sections to voice -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": "https://sifufinds.com/#webpage",
+  "url": "https://sifufinds.com/",
+  "name": "Best Betting Sites in Africa 2026 | SifuFinds",
+  "description": "Africa's #1 betting comparison: ranked by licensing, odds, payout speed & bonuses across 33 countries. Verified bookmaker reviews updated daily.",
+  "inLanguage": "en-GB",
+  "isPartOf": {"@id": "https://sifufinds.com/#website"},
+  "about": {"@id": "https://sifufinds.com/#organization"},
+  "datePublished": "2024-01-01",
+  "dateModified": "2026-12-07",
+  "speakable": {
+    "@type": "SpeakableSpecification",
+    "cssSelector": ["h1", "h2", ".hero-headline", ".hero-sub"]
+  },
+  "breadcrumb": {
+    "@type": "BreadcrumbList",
+    "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://sifufinds.com/"}]
+  }
+}
+</script>
+
+<link rel="stylesheet" href="assets/shared.css?v=15">
+<link rel="icon" type="image/x-icon" href="/favicon.ico?v=3">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png?v=3">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png?v=2">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png?v=3">
+<link rel="manifest" href="/manifest.json">
+<style>
+.sad{position:fixed;top:50%;transform:translateY(-50%);width:132px;background:#fff;border-radius:10px;box-shadow:0 4px 24px rgba(0,0,0,.16);overflow:hidden;z-index:98;display:none;flex-direction:column;border:1px solid #e0e0e0}
+@media(min-width:1520px){
+  .sad{display:flex}
+  .sad-l{left:max(6px,calc((100vw - 1200px)/2 - 146px))}
+  .sad-r{right:max(6px,calc((100vw - 1200px)/2 - 146px))}
+}
+.sad-hd{height:58px;display:flex;align-items:center;justify-content:center;padding:9px}
+.sad-logo{max-height:36px;max-width:108px;object-fit:contain;background:#fff;border-radius:4px;padding:2px}
+.sad-bd{padding:9px 8px;display:flex;flex-direction:column;gap:5px;text-align:center}
+.sad-ttl{font-size:9px;font-weight:700;color:#e67e22;text-transform:uppercase;letter-spacing:.5px}
+.sad-off{font-size:11px;color:#111;line-height:1.3;font-weight:600}
+.sad-sub{font-size:10px;color:#444;font-weight:700}
+.sad-cta{display:block;color:#fff;font-size:10.5px;font-weight:800;padding:7px 4px;border-radius:6px;text-align:center;text-decoration:none;margin-top:2px;transition:opacity .15s}
+.sad-cta:hover{opacity:.86}
+.sad-dis{font-size:8px;color:#bbb;text-align:center}
+.sad-x{position:absolute;top:4px;right:4px;background:rgba(0,0,0,.32);border:none;color:#fff;font-size:11px;width:15px;height:15px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;line-height:1;z-index:2}
+.sad-x:hover{background:rgba(0,0,0,.55)}
+.sad-hd--ttb,.sad-cta--ttb{background:#CC0000}
+.sad-hd--pp,.sad-cta--pp{background:#1b6b35}
+
+/* CWV: content-visibility for below-fold sections */
+.sec-bg~.sec-bg,.cbox2,.footer-bar,[class*="section"]:not(:first-of-type){
+  content-visibility:auto;
+  contain-intrinsic-size:0 500px;
+}
+
+/* How We Rank grid */
+.rank-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin:12px 0}
+.rank-card{background:#f8f8f8;border-radius:8px;padding:14px;border:1px solid #eee}
+.rank-card h3{font-size:13px;font-weight:800;color:#111;margin-bottom:5px}
+.rank-card p{font-size:12.5px;color:#555;line-height:1.6;margin:0}
+</style>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-59D4C86D" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+
+<!-- SIDEBAR AD LEFT: TicTacBets -->
+<div class="sad sad-l" id="sadL">
+  <div class="sad-hd sad-hd--ttb">
+    <img src="assets/logos/tictacbets.png?v=2" alt="TicTacBets" class="sad-logo" width="120" height="40" loading="lazy">
+  </div>
+  <div class="sad-bd">
+    <div class="sad-ttl">🔥 No Deposit</div>
+    <div class="sad-off">25 Free Spins<br>on Registration</div>
+    <div class="sad-sub">+ 100% up to R5,000</div>
+    <a href="https://trackrt.tictacbets.co.za/o/zdY0CA?site_id=1023" target="_blank" rel="noopener sponsored" class="sad-cta sad-cta--ttb">Claim Spins →</a>
+    <div class="sad-dis">18+ · Ad · T&Cs Apply</div>
+  </div>
+  <button class="sad-x" onclick="this.closest('.sad').style.display='none'" aria-label="Close ad">×</button>
+</div>
+
+<!-- SIDEBAR AD RIGHT: Paripesa -->
+<div class="sad sad-r" id="sadR">
+  <div class="sad-hd sad-hd--pp">
+    <img src="assets/logos/paripesa_hq.png" alt="Paripesa" class="sad-logo" width="120" height="40" loading="lazy">
+  </div>
+  <div class="sad-bd">
+    <div class="sad-ttl">🎁 Welcome Offer</div>
+    <div class="sad-off">200% Bonus<br>First Deposit</div>
+    <div class="sad-sub">Up to ₦200,000</div>
+    <a href="https://combodef.com/L?tag=d_2350859m_45569c_&site=2350859&ad=45569" target="_blank" rel="noopener sponsored" class="sad-cta sad-cta--pp">Claim Bonus →</a>
+    <div class="sad-dis">18+ · Ad · T&Cs Apply</div>
+  </div>
+  <button class="sad-x" onclick="this.closest('.sad').style.display='none'" aria-label="Close ad">×</button>
+</div>
+
+<!-- TOP BAR -->
+<div class="tbar">
+  <div class="tbar-l">
+    <button onclick="goHome()">🏠 Home</button>
+    <a href="countries/">🌍 Africa</a>
+    <a href="responsible/">Responsible Gambling</a>
+    <button onclick="openPage('about')">18+ Only</button>
+  </div>
+  <div class="tbar-r">
+    <span class="csel-lbl">Your Country:</span>
+    <select class="csel" id="ctySel" onchange="changeCountry(this.value)">
+      <option value="NG">🇳🇬 Nigeria · ₦ NGN</option>
+      <option value="KE">🇰🇪 Kenya · KSh KES</option>
+      <option value="GH">🇬🇭 Ghana · GH₵ GHS</option>
+      <option value="ZA">🇿🇦 South Africa · R ZAR</option>
+      <option value="TZ">🇹🇿 Tanzania · TSh TZS</option>
+      <option value="UG">🇺🇬 Uganda · USh UGX</option>
+      <option value="ZM">🇿🇲 Zambia · ZK ZMW</option>
+      <option value="ET">🇪🇹 Ethiopia · Br ETB</option>
+      <option value="CI">🇨🇮 Ivory Coast · CFA XOF</option>
+      <option value="CM">🇨🇲 Cameroon · CFA XAF</option>
+      <option value="SN">🇸🇳 Senegal · CFA XOF</option>
+      <option value="RW">🇷🇼 Rwanda · RWF</option>
+      <option value="ZW">🇿🇼 Zimbabwe · USD</option>
+      <option value="MW">🇲🇼 Malawi · MWK</option>
+      <option value="MZ">🇲🇿 Mozambique · MZN</option>
+      <option value="AO">🇦🇴 Angola · AOA</option>
+      <option value="CD">🇨🇩 DR Congo · CDF</option>
+      <option value="BW">🇧🇼 Botswana · BWP</option>
+      <option value="NA">🇳🇦 Namibia · NAD</option>
+      <option value="EG">🇪🇬 Egypt · EGP</option>
+      <option value="MA">🇲🇦 Morocco · MAD</option>
+      <option value="SL">🇸🇱 Sierra Leone · Le SLL</option>
+      <option value="LR">🇱🇷 Liberia · $ LRD</option>
+    </select>
+  </div>
+</div>
+
+<!-- MAIN NAV -->
+<nav class="mnav">
+  <div class="mnav-in">
+    <a class="logo" href="/">
+      <img src="assets/icon.png" width="38" height="38" alt="SifuFinds" class="logo-icon" fetchpriority="high" loading="eager">
+      SifuFinds
+    </a>
+    <div class="ntabs">
+      <a class="nt on" href="/">⭐ Best Bonuses</a>
+      <a class="nt" href="tips/">💡 Tips</a>
+      <a class="nt" href="casino/">🎰 Casino</a>
+      <a class="nt" href="odds/">📊 Live Odds<span class="lpulse"></span></a>
+      <a class="nt" href="leagues/">⚽ Leagues</a>
+      <a class="nt" href="countries/">🌍 Countries</a>
+      <a class="nt" href="blog/">📰 Blog</a>
+      <a class="nt" href="contact/">✉️ Contact</a>
+    </div>
+    <div class="srch-wrap">
+      <input class="srch-inp" id="srch-inp" type="text" placeholder="Search bookmakers..." oninput="srchBooks(this.value)" onkeydown="if(event.key==='Escape')clearSearch()" autocomplete="off" aria-label="Search bookmakers">
+      <button class="srch-clear" id="srch-clear-btn" onclick="clearSearch()" title="Clear">×</button>
+    </div>
+  </div>
+</nav>
+
+<!-- HEADER BRANDS BAR -->
+<div id="hbrands" class="hbrands"></div>
+
+<!-- SUBNAV -->
+<div class="snav">
+  <div class="snav-in" id="snav-links"></div>
+</div>
+
+<!-- HERO -->
+<div class="hero"><div class="wrap">
+  <h1 id="hero-h1">Best Betting Sites in Africa · <span id="hero-mon">August 2026</span></h1>
+  <p>SifuFinds ranks licensed bookmakers across Africa on what actually matters: licensing &amp; trust, odds quality, payout speed, and welcome bonuses — not bonus size alone. All offers shown in your local currency and checked daily.</p>
+  <div class="ctrs">
+    <div class="ctr"><div class="ctr-n" id="top-bonus">₦1.2M</div><div class="ctr-l">largest welcome bonus</div></div>
+    <div class="ctr"><div class="ctr-n" id="bk-count">14</div><div class="ctr-l">licensed bookmakers</div></div>
+    <div class="ctr"><div class="ctr-n" id="today-d">15 Jun</div><div class="ctr-l">last updated</div></div>
+  </div>
+  <div class="trust">
+    <div class="tb">✅ Licensed &amp; Verified</div>
+    <div class="tb">📱 Mobile-First</div>
+    <div class="tb">🔄 Updated Daily</div>
+    <div class="tb">💳 Local Payments</div>
+  </div>
+</div></div>
+
+<!-- FEATURED -->
+<div class="feat-bar"><div class="wrap">
+  <div class="feat-lbl">⭐ Top Picks · <span id="feat-country">Nigeria</span></div>
+  <div class="feat-grid" id="feat-cards"></div>
+</div></div>
+
+<!-- MAIN CONTENT -->
+<div class="sec-bg"><div class="wrap">
+  <div class="adv">📢 <strong>Advertiser Disclosure:</strong> We may earn commission from bookmaker links. All bonuses independently verified. Always check the bookmaker's official site for current T&Cs.</div>
+
+  <!-- How We Rank -->
+  <div class="cbox2">
+    <h2>How We Rank the Best Betting Sites in Africa</h2>
+    <p>Every bookmaker listed on SifuFinds is scored across four factors, not just bonus size:</p>
+    <div class="rank-grid">
+      <div class="rank-card"><h3>🛡️ Licensing &amp; Trust</h3><p>Only operators licensed by a recognised African regulator (NLRC, BCLB, GCA, WCGRB and others) are listed.</p></div>
+      <div class="rank-card"><h3>📊 Odds Quality</h3><p>How competitive a bookmaker's odds are on African football, CAF competitions, and major global leagues.</p></div>
+      <div class="rank-card"><h3>⚡ Payout Speed</h3><p>How quickly verified withdrawals process via local payment methods like OPay, M-Pesa, and MTN MoMo.</p></div>
+      <div class="rank-card"><h3>🎁 Welcome Bonus</h3><p>Real, verified sign-up offers and ongoing promotions — one factor among several, not the only one.</p></div>
+    </div>
+  </div>
+
+  <!-- Country indicator bar -->
+  <div class="cty-bar">
+    <div class="cty-bar-left">
+      <span class="cty-bar-emoji" id="cty-emoji">🇳🇬</span>
+      <span>Showing <strong id="cty-bar-name">Nigeria</strong> bookmakers</span>
+      <span class="cty-hint">· Use dropdown above or quick-switch below</span>
+    </div>
+    <div class="cty-bar-right">
+      <button class="cty-q" onclick="changeCountry('NG')">🇳🇬 Nigeria</button>
+      <button class="cty-q" onclick="changeCountry('KE')">🇰🇪 Kenya</button>
+      <button class="cty-q" onclick="changeCountry('GH')">🇬🇭 Ghana</button>
+      <button class="cty-q" onclick="changeCountry('ZA')">🇿🇦 South Africa</button>
+      <button class="cty-q" onclick="changeCountry('ZM')">🇿🇲 Zambia</button>
+      <button class="cty-q" onclick="changeCountry('TZ')">🇹🇿 Tanzania</button>
+      <button class="cty-q" onclick="changeCountry('ZW')">🇿🇼 Zimbabwe</button>
+    </div>
+  </div>
+
+  <!-- Global search results -->
+  <div id="global-results" style="display:none"></div>
+
+  <!-- Filter bar -->
+  <div class="fbar"><div class="fr">
+    <span class="fr-label">Sort:</span>
+    <select class="fsel" id="srt" onchange="renderBooks()">
+      <option value="default">Editors' Picks</option>
+      <option value="stars">Highest Rated</option>
+      <option value="bonus">Highest Bonus</option>
+      <option value="sports">Most Sports</option>
+    </select>
+    <span class="fr-label fr-label-ml">Filter:</span>
+    <button class="fp on" data-f="all" onclick="setFilt(this)">All</button>
+    <button class="fp" data-f="nodep" onclick="setFilt(this)">No Deposit</button>
+    <button class="fp" data-f="cashout" onclick="setFilt(this)">Cash Out</button>
+    <button class="fp" data-f="stream" onclick="setFilt(this)">Live Stream</button>
+    <button class="fp" data-f="instant" onclick="setFilt(this)">Instant Pay</button>
+    <button class="fp" data-f="mpesa" onclick="setFilt(this)">M-Pesa</button>
+    <button class="fp" data-f="mtn" onclick="setFilt(this)">MTN MoMo</button>
+  </div></div>
+
+  <div class="mc" id="mcount"></div>
+  <div id="bk-cards"></div>
+
+  <!-- Static bookmaker table for search engines and LLMs (hidden visually, not from crawlers) -->
+  <noscript>
+    <h2>Best Betting Sites in Nigeria 2026 — Ranked &amp; Compared</h2>
+    <table>
+      <thead><tr><th>Bookmaker</th><th>Welcome Bonus</th><th>Min Deposit</th><th>Licence</th><th>Payment Methods</th></tr></thead>
+      <tbody>
+        <tr><td>Bet9ja</td><td>₦2,500 Free Bet + 170% ACCA Boost</td><td>₦100</td><td>NLRC Licensed</td><td>OPay, PalmPay, Bank Transfer</td></tr>
+        <tr><td>SportyBet Nigeria</td><td>150% Up to ₦30,000 Free Bet</td><td>₦100</td><td>NLRC Licensed</td><td>OPay, Quickteller, Bank Transfer</td></tr>
+        <tr><td>BetKing</td><td>₦100 Free Bets – No Deposit Required</td><td>₦0</td><td>NLRC Licensed</td><td>OPay, PalmPay, Bank Transfer</td></tr>
+        <tr><td>1xBet Nigeria</td><td>300% Up to ₦1,200,000</td><td>₦100</td><td>NLRC Licensed</td><td>OPay, PalmPay, MTN MoMo</td></tr>
+        <tr><td>Betway Nigeria</td><td>Up to ₦100,000 in Free Bets</td><td>₦1,000</td><td>NLRC Licensed</td><td>OPay, Bank Transfer, Visa</td></tr>
+        <tr><td>Melbet Nigeria</td><td>200% Up to ₦480,000</td><td>₦100</td><td>NLRC Licensed</td><td>OPay, Bank Transfer, MTN MoMo</td></tr>
+        <tr><td>22Bet Nigeria</td><td>100% Up to ₦207,500</td><td>₦100</td><td>NLRC Licensed</td><td>OPay, Bank Transfer, Mastercard</td></tr>
+        <tr><td>Paripesa Nigeria</td><td>200% Up to ₦200,000</td><td>₦100</td><td>NLRC Licensed</td><td>OPay, PalmPay, Bank Transfer</td></tr>
+      </tbody>
+    </table>
+    <p>All bookmakers listed above are licensed by the National Lottery Regulatory Commission (NLRC) of Nigeria. T&amp;Cs apply. 18+ only. Bet responsibly.</p>
+    <p>Compare betting bonuses for Kenya, Ghana, South Africa and 20 more African countries at <a href="https://sifufinds.com/countries/">SifuFinds Country Pages</a>.</p>
+  </noscript>
+
+  <!-- FAQ -->
+  <div class="cbox2">
+    <h2 id="faq-h">Sports Betting Bonuses FAQ — Licensed Bookmakers, Odds &amp; Claim Guide</h2>
+    <div id="faq-items"></div>
+  </div>
+
+  <div class="resp">⚠️ Gambling involves risk. Only bet what you can afford to lose.
+    <a href="responsible/">GamCare</a> ·
+    <a href="responsible/">BeGambleAware</a> ·
+    <a href="responsible/">NCPG Africa</a>. 18+ only.
+  </div>
+</div></div>
+
+<!-- COMPARE BAR -->
+<div class="cmp-bar" id="cmp-bar">
+  <span class="cmp-bar-label">Compare:</span>
+  <div class="cmp-items" id="cmp-items"></div>
+  <button class="cmp-now" onclick="openCompare()">Compare Now →</button>
+  <button class="cmp-clr" onclick="clearCompare()">Clear</button>
+</div>
+
+<!-- COMPARE MODAL -->
+<div class="modal-bg" id="cmp-modal">
+  <div class="modal">
+    <button class="modal-close" onclick="document.getElementById('cmp-modal').classList.remove('open')">×</button>
+    <h2 class="cmp-h2">Compare Sports Betting Bonuses — Side by Side</h2>
+    <div id="cmp-table-wrap" class="cmp-table-wrap"></div>
+  </div>
+</div>
+
+<!-- PAGE MODAL -->
+<div class="page-modal-bg" id="page-modal">
+  <div class="page-modal">
+    <button class="page-modal-close" onclick="closePage()">×</button>
+    <div class="pm" id="page-content"></div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="site-footer"><div class="footer-in">
+  <div class="flogo"><a href="/"><img src="assets/logo.png" alt="SifuFinds" width="180" height="72" loading="lazy"></a></div>
+  <div class="fgrid">
+    <div class="fc4"><h3>Bonuses</h3>
+      <button onclick="setFiltByName('all')">Best Bonuses</button>
+      <a href="bonuses/no-deposit/">No Deposit Bonus</a>
+      <button onclick="setFiltByName('cashout')">Cash Out Sites</button>
+      <button onclick="setFiltByName('stream')">Live Streaming</button>
+    </div>
+    <div class="fc4"><h3>Payments</h3>
+      <a href="betting/mpesa-betting-sites/">M-Pesa Betting</a>
+      <a href="betting/mtn-momo-betting/">MTN MoMo Betting</a>
+      <button onclick="setFiltByName('instant')">Instant Pay Sites</button>
+      <button onclick="changeCountry('EG')">Egypt Betting EGP</button>
+    </div>
+    <div class="fc4"><h3>Tips</h3>
+      <a href="tips/">Free Tips Today</a>
+      <a href="tips/world-cup-2026/">World Cup 2026</a>
+      <a href="tips/?tf=afcon">AFCON Tips</a>
+      <a href="tips/?tf=cafl">CAF CL Tips</a>
+    </div>
+    <div class="fc4"><h3>Casino</h3>
+      <a href="casino/">Best Casinos</a>
+      <a href="casino/?cf=nodep">No Deposit Casino</a>
+      <a href="casino/?cf=live">Live Casino</a>
+      <a href="casino/?cf=jackpot">Jackpots</a>
+    </div>
+    <div class="fc4"><h3>Countries</h3>
+      <button onclick="changeCountry('NG')">Nigeria ₦</button>
+      <button onclick="changeCountry('KE')">Kenya KSh</button>
+      <button onclick="changeCountry('GH')">Ghana GH₵</button>
+      <button onclick="changeCountry('ZA')">South Africa R</button>
+      <button onclick="changeCountry('TZ')">Tanzania TSh</button>
+      <button onclick="changeCountry('ZM')">Zambia ZK</button>
+    </div>
+    <div class="fc4"><h3>More Countries</h3>
+      <button onclick="changeCountry('EG')">Egypt EGP</button>
+      <button onclick="changeCountry('MA')">Morocco MAD</button>
+      <button onclick="changeCountry('UG')">Uganda USh</button>
+      <button onclick="changeCountry('CI')">Ivory Coast CFA</button>
+      <button onclick="changeCountry('SN')">Senegal CFA</button>
+      <a href="countries/">All 33 Countries →</a>
+    </div>
+    <div class="fc4"><h3>Odds</h3>
+      <a href="odds/">All Leagues</a>
+      <a href="odds/?lg=cafl">CAF CL Odds</a>
+      <a href="odds/?lg=afcon">AFCON Odds</a>
+      <a href="odds/?lg=epl">Premier League</a>
+    </div>
+    <div class="fc4"><h3>Guides</h3>
+      <a href="guides/how-to-bet-on-football/">How to Bet on Football</a>
+      <a href="guides/what-is-accumulator-betting/">What is an Accumulator?</a>
+      <a href="betting/mpesa-betting-sites/">M-Pesa Betting Sites</a>
+      <a href="betting/mtn-momo-betting/">MTN MoMo Betting</a>
+      <a href="bonuses/no-deposit/">No Deposit Bonuses</a>
+      <a href="tips/world-cup-2026/">World Cup 2026 Tips</a>
+    </div>
+    <div class="fc4"><h3>Free Tools</h3>
+      <a href="tools/odds-calculator/">Odds Calculator</a>
+      <a href="tools/parlay-calculator/">Parlay Calculator</a>
+      <a href="press/">Press &amp; Media Kit</a>
+    </div>
+    <div class="fc4"><h3>About</h3>
+      <a href="about/">About SifuFinds</a>
+      <a href="contact/">Contact Us</a>
+      <a href="press/">Press &amp; Media Kit</a>
+      <a href="privacy/">Privacy Policy</a>
+      <a href="responsible/">Responsible Gambling</a>
+    </div>
+  </div>
+  <div class="fbot">
+    <div class="fsoc">
+      <a href="https://www.facebook.com/profile.php?id=61590829110182" target="_blank" rel="noopener noreferrer me" aria-label="SifuFinds on Facebook">📘 Facebook</a>
+      <a href="https://www.instagram.com/sifufinds" target="_blank" rel="noopener noreferrer me" aria-label="SifuFinds on Instagram">📸 Instagram</a>
+      <a href="https://www.youtube.com/@SifuFinds" target="_blank" rel="noopener noreferrer me" aria-label="SifuFinds on YouTube">▶️ YouTube</a>
+      <a href="https://www.linkedin.com/company/sifufinds" target="_blank" rel="noopener noreferrer me" aria-label="SifuFinds on LinkedIn">💼 LinkedIn</a>
+      <a href="https://x.com/sifufinds" target="_blank" rel="noopener noreferrer me" aria-label="SifuFinds on X">🐦 X / Twitter</a>
+      <a href="https://t.me/sifufinds" target="_blank" rel="noopener noreferrer me" aria-label="SifuFinds Telegram">✈️ Telegram</a>
+    </div>
+    <p class="faddr">📧 <a href="mailto:info@sifufinds.com">info@sifufinds.com</a> · Online Business · Africa's Betting Comparison Platform</p>
+    <p>SifuFinds is an independent affiliate comparison site. Bonus information verified as of <span id="foot-date"></span>. Always check the bookmaker's official site for current offers and T&Cs.</p>
+    <p>Gambling is entertainment only. Bet responsibly. 18+ only. Not available where prohibited by law.</p>
+    <p>© <span id="foot-yr"></span> SifuFinds ·
+      <a href="privacy/">Privacy Policy</a> ·
+      <a href="terms/">Terms of Use</a> ·
+      <a href="responsible/">Responsible Gambling</a> ·
+      <button onclick="openPage('advertise')">Advertise</button>
+    </p>
+  </div>
+</div></footer>
+
+<script>
+const SITE={home:'/',tips:'tips/',casino:'casino/',odds:'odds/',countries:'countries/'};
+</script>
+<script src="assets/shared.js?v=43"></script>
+<script>
+// ── PAGE-SPECIFIC JS ──────────────────────────────────────────────────────────
+const CTY_NAMES={NG:'Nigeria',KE:'Kenya',GH:'Ghana',ZA:'South Africa',TZ:'Tanzania',UG:'Uganda',ZM:'Zambia',ET:'Ethiopia',CI:'Ivory Coast',CM:'Cameroon',SN:'Senegal',RW:'Rwanda',ZW:'Zimbabwe',MW:'Malawi',MZ:'Mozambique',AO:'Angola',CD:'DR Congo',BW:'Botswana',NA:'Namibia',EG:'Egypt',MA:'Morocco',SL:'Sierra Leone',LR:'Liberia'};
+let _activeFilt='all';
+
+function setFilt(btn){
+  document.querySelectorAll('.fp').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  _activeFilt=btn.dataset.f;
+  renderBooks();
+}
+function setFiltByName(f){
+  _activeFilt=f;
+  document.querySelectorAll('.fp').forEach(b=>b.classList.toggle('on',b.dataset.f===f));
+  renderBooks();
+}
+
+function filterBooks(books){
+  const f=_activeFilt;
+  if(f==='all')return books;
+  if(f==='nodep')return books.filter(b=>b.nodep);
+  if(f==='cashout')return books.filter(b=>b.cashout);
+  if(f==='stream')return books.filter(b=>b.stream);
+  if(f==='instant')return books.filter(b=>b.instant);
+  if(f==='mpesa')return books.filter(b=>(b.pms||[]).some(p=>p.toLowerCase().includes('m-pesa')));
+  if(f==='mtn')return books.filter(b=>(b.pms||[]).some(p=>p.toLowerCase().includes('mtn')));
+  return books;
+}
+
+function sortBooks(books){
+  const srt=document.getElementById('srt')?.value||'default';
+  if(srt==='stars')return[...books].sort((a,b)=>b.stars-a.stars);
+  if(srt==='sports')return[...books].sort((a,b)=>b.sports-a.sports);
+  if(srt==='bonus')return[...books].sort((a,b)=>(b.nodep?1:0)-(a.nodep?1:0));
+  return books;
+}
+
+function bookCard(b,i,rank){
+  const badge=b.badge==='new'?'<span class="badge-new">NEW</span>':b.badge==='hot'?'<span class="badge-hot">HOT</span>':b.nodep?'<span class="badge-nd">NO DEP</span>':'';
+  return`<div class="bkcard ${rank<3?'top3':''} ${b.nodep?'nodep-card':''}">
+  <div class="bk-main">
+    <span class="bk-rk">#${rank+1}</span>
+    <div class="bk-logo" style="background:${b.bg}">${logoImg(b.url,b.name,b.abbr,b.tc,60,8,false)}</div>
+    <div>
+      <div class="bk-tag">${b.tag}</div>
+      <div class="bk-nm">${b.name}${badge}</div>
+      <div class="bk-off">${b.off}</div>
+      <div class="bk-meta"><span>Min: ${b.min}</span><span>${b.sports} sports</span><span>${b.lic}</span></div>
+    </div>
+    <div class="bk-act">
+      <div class="bk-stars">${stars(b.stars)}</div>
+      <label class="cmp-wrap"><input type="checkbox" onchange="toggleCmp(${i},'${b.name.replace(/'/g,"\\'")}','${b.bg}','${b.tc}','${b.abbr}','${b.url}')"> Compare</label>
+      <a class="gbtn${b.nodep?' gold':''}" href="${b.url}" target="_blank" rel="noopener noreferrer sponsored">Claim Bonus →</a>
+      <div class="tc-n">T&Cs Apply · 18+</div>
+    </div>
+  </div>
+  <div class="pm-row">${(b.pms||[]).map(pm).join('')}</div>
+  <button class="xbtn" onclick="toggleDet(this)">▼ More details</button>
+  <div class="xdet">
+    <div class="xg">
+      <div class="xi"><div class="xl">Min Deposit</div><div class="xv">${b.min}</div></div>
+      <div class="xi"><div class="xl">Cash Out</div><div class="xv ${b.cashout?'yes':'no'}">${b.cashout?'✓ Yes':'✗ No'}</div></div>
+      <div class="xi"><div class="xl">Live Stream</div><div class="xv ${b.stream?'yes':'no'}">${b.stream?'✓ Yes':'✗ No'}</div></div>
+      <div class="xi"><div class="xl">Instant Pay</div><div class="xv ${b.instant?'yes':'no'}">${b.instant?'✓ Yes':'✗ No'}</div></div>
+      <div class="xi"><div class="xl">No Deposit</div><div class="xv ${b.nodep?'yes':'no'}">${b.nodep?'✓ Yes':'✗ No'}</div></div>
+      <div class="xi"><div class="xl">Sports</div><div class="xv">${b.sports}+</div></div>
+    </div>
+    <div class="trms">${b.terms}</div>
+    <a class="gbtn" href="${b.url}" target="_blank" rel="noopener noreferrer sponsored">Claim Bonus →</a>
+  </div>
+</div>`;
+}
+
+function renderBooks(){
+  const cty=getCurrentCountry();
+  const allBooks=BOOKS[cty]||BOOKS.NG;
+  let books=filterBooks(sortBooks(allBooks));
+  const container=document.getElementById('bk-cards');
+  if(!allBooks.length){
+    container.innerHTML='<div class="no-results">No bookmakers listed for this country yet — check back soon!</div>';
+    H('mcount','');return;
+  }
+  if(!books.length){
+    container.innerHTML='<div class="no-results">No bookmakers match this filter. Try clearing the filter.</div>';
+    H('mcount','');return;
+  }
+  container.innerHTML=books.map((b,i)=>bookCard(b,i,i)).join('');
+  H('mcount',`Showing ${books.length} bookmaker${books.length!==1?'s':''}`);
+}
+
+function renderFeatCards(){
+  const cty=getCurrentCountry();
+  const books=(BOOKS[cty]||BOOKS.NG).slice(0,8);
+  H('feat-cards',books.map(b=>`
+  <div class="fc">
+    <div class="fc-img" style="background:${b.bg}">
+      <img src="${logoUrl(b.url,b.abbr)}" data-fb="${logoFb(b.url,b.abbr)}" alt="${b.name} logo" width="180" height="180" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:0;opacity:0;transition:opacity .25s" loading="eager" onload="_logoLoaded(this)" onerror="_imgFallback(this)">
+      <span class="fc-nm">${b.name}</span>
+    </div>
+    <div class="fc-body">
+      <div class="fc-stars">${stars(b.stars)}</div>
+      <div class="fc-off">${b.off}</div>
+      <a class="gbtn" href="${b.url}" target="_blank" rel="noopener noreferrer sponsored">Claim →</a>
+    </div>
+  </div>`).join(''));
+}
+
+function renderHeroStats(){
+  const cty=getCurrentCountry();
+  const books=BOOKS[cty]||BOOKS.NG;
+  const topBook=books.reduce((a,b)=>(a.top>b.top?a:b),books[0]);
+  H('top-bonus',topBook?.top||'');
+  H('bk-count',books.length);
+  H('today-d',SHORT_DATE);
+  H('hero-mon',MON_YR);
+  const cd=COUNTRY_DATA[cty]||COUNTRY_DATA.NG;
+  H('feat-country',cd.name);
+  H('cty-emoji',CTY_EMOJI[cty]||'🌍');
+  H('cty-bar-name',cd.name);
+  // active country quick-switch
+  document.querySelectorAll('.cty-q').forEach(b=>{
+    const m=b.getAttribute('onclick')||'';
+    b.classList.toggle('on',m.includes(`'${cty}'`));
+  });
+}
+
+function renderSubnav(){
+  const cty=getCurrentCountry();
+  const ctys=[['NG','🇳🇬 Nigeria'],['KE','🇰🇪 Kenya'],['GH','🇬🇭 Ghana'],['ZA','🇿🇦 South Africa'],['TZ','🇹🇿 Tanzania'],['UG','🇺🇬 Uganda'],['ZM','🇿🇲 Zambia'],['ET','🇪🇹 Ethiopia'],['CI','🇨🇮 Ivory Coast'],['RW','🇷🇼 Rwanda'],['ZW','🇿🇼 Zimbabwe']];
+  H('snav-links',ctys.map(([code,label])=>`<button class="snl${code===cty?' on':''}" onclick="changeCountry('${code}')">${label}</button>`).join('')+`<a class="snl" href="countries/">All Countries →</a>`);
+}
+
+function renderFAQ(){
+  const cty=getCurrentCountry();
+  const cd=COUNTRY_DATA[cty]||COUNTRY_DATA.NG;
+  const name=cd.name;
+  H('faq-h',`FAQ – Betting in ${name}`);
+  const faqs=[
+    {q:`Are these betting bonuses really free in ${name}?`,a:`Yes – all bonuses listed for ${name} are from licensed, regulated operators. No-deposit bonuses require no payment. Deposit bonuses require a qualifying deposit but are otherwise free to claim. Always read the T&Cs.`},
+    {q:`What payment methods work for betting in ${name}?`,a:`The most popular payment methods in ${name} are: ${cd.payments.join(', ')}. Most operators support instant deposits and same-day withdrawals.`},
+    {q:'How do I claim a no-deposit bonus?',a:'Register an account, complete any required verification (usually phone number or ID), and the bonus is credited automatically. No deposit needed. Check the T&Cs for wagering requirements before withdrawing.'},
+    {q:'Which bookmaker has the highest bonus?',a:`The highest welcome bonus varies by country. For ${name}, check the "Highest Bonus" sort option at the top of the page to see the current leader.`},
+    {q:'Is online sports betting legal here?',a:`In ${name}, sports betting is regulated by the ${cd.regulator}. All bookmakers listed on SifuFinds hold valid licences for their operating country. Always verify a licence number on the regulator's official website.`}
+  ];
+  H('faq-items',faqs.map(f=>`<div class="faq-i"><div class="faq-q">${f.q}</div><div class="faq-a">${f.a}</div></div>`).join(''));
+}
+
+function escHtml(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');}
+function srchBooks(q){
+  const clearBtn=document.getElementById('srch-clear-btn');
+  clearBtn.classList.toggle('show',q.length>0);
+  if(!q.trim()){document.getElementById('global-results').style.display='none';document.getElementById('bk-cards').style.display='';return;}
+  const term=q.toLowerCase();
+  const results=[];
+  Object.entries(BOOKS).forEach(([cty,books])=>{
+    (books||[]).forEach(b=>{
+      if(b.name.toLowerCase().includes(term)||b.off.toLowerCase().includes(term)){
+        results.push({...b,cty});
+      }
+    });
+  });
+  document.getElementById('bk-cards').style.display='none';
+  const box=document.getElementById('global-results');
+  box.style.display='block';
+  const qSafe=escHtml(q);
+  if(!results.length){box.innerHTML=`<div class="no-results">No results for "${qSafe}"</div>`;box.scrollIntoView({behavior:'smooth',block:'start'});return;}
+  box.innerHTML=`<div class="gs-box"><div class="gs-hd"><span>🔍 Results for "${qSafe}" – ${results.length} found</span><button style="background:none;border:none;color:#fff;cursor:pointer" onclick="clearSearch()">×</button></div>${results.slice(0,12).map(b=>`<div class="gs-item"><div class="gs-logo" style="background:#fff">${logoImg(b.url,b.name,b.abbr,b.tc,30,4,false)}</div><div><div class="gs-name">${escHtml(b.name)} <span style="font-size:10px;color:#bbb">${CTY_EMOJI[b.cty]||''} ${escHtml(COUNTRY_DATA[b.cty]?.name||b.cty)}</span></div><div class="gs-off">${escHtml(b.off)}</div></div><a class="gs-sw" href="${encodeURI(b.url)}" target="_blank" rel="noopener noreferrer sponsored">Claim →</a></div>`).join('')}</div>`;
+  box.scrollIntoView({behavior:'smooth',block:'start'});
+}
+function clearSearch(){
+  document.getElementById('srch-inp').value='';
+  document.getElementById('srch-clear-btn').classList.remove('show');
+  document.getElementById('global-results').style.display='none';
+  document.getElementById('bk-cards').style.display='';
+}
+
+async function fetchLiveData(){
+  try{
+    const r=await fetch('data/countries_live.json?t='+Date.now(),{cache:'no-store'});
+    if(!r.ok)return;
+    const live=await r.json();
+    if(live.bookmakers){
+      Object.keys(BOOKS).forEach(code=>{
+        BOOKS[code].forEach(bk=>{
+          const keys=Object.keys(live.bookmakers);
+          const key=keys.find(k=>k===bk.name)||
+                     keys.find(k=>bk.name.startsWith(k.split(' ')[0])||k.startsWith(bk.name.split(' ')[0]));
+          const ld=key?live.bookmakers[key]:null;
+          if(ld){const _sym=COUNTRY_DATA[code]?.symbol;if(ld.top&&_liveTopFits(ld.top,_sym))bk.top=ld.top;if(ld.off&&_liveTopFits(ld.off,_sym))bk.off=ld.off;bk._live=true;}
+        });
+      });
+    }
+    if(live.countries){
+      Object.keys(live.countries).forEach(code=>{
+        const lc=live.countries[code];
+        if(lc.count&&COUNTRY_DATA[code])COUNTRY_DATA[code]._liveCount=lc.count;
+      });
+    }
+  }catch(e){}
+}
+
+// Yield the main thread so pending input events (INP) can be processed between renders
+const _yield=()=>new Promise(r=>(typeof scheduler!=='undefined'&&scheduler.yield)?scheduler.yield().then(r):setTimeout(r,0));
+
+async function init(){
+  // First paint uses getCurrentCountry()'s synchronous best guess (?cty=,
+  // cached localStorage country, or 'NG') instead of blocking on the geo-IP
+  // + live-data network round trips first. Previously EVERY render here sat
+  // behind `await Promise.all([waitForCountry(),fetchLiveData()])`, so a
+  // first-time visitor's featured cards — this page's actual LCP content —
+  // couldn't paint until a third-party geo-IP lookup and a live-data fetch
+  // both resolved. That's what pushed mobile LCP to 6.72s in a CWV audit
+  // (2026-08-21): desktop LCP on the identical page was 0.99s, confirming
+  // the gap was this network-gated render, not backend/server response
+  // time. Both calls are pure enhancement — confirming the real country and
+  // patching a few bonus figures onto otherwise-correct static BOOKS data —
+  // not required for a correct first paint.
+  const params=new URLSearchParams(window.location.search);
+  const urlFilt=params.get('filter');
+  if(urlFilt){
+    _activeFilt=urlFilt;
+    document.querySelectorAll('.fp').forEach(b=>b.classList.toggle('on',b.dataset.f===urlFilt));
+  }
+  const _initialCty=getCurrentCountry();
+  syncCountryUI();
+  renderHeroStats();
+  renderSubnav();
+  renderFeatCards();
+  // Yield before the two heaviest renders so browser can process queued interactions
+  await _yield();
+  renderBooks();
+  await _yield();
+  renderFAQ();
+  H('foot-date',DATE_STR);
+  H('foot-yr',NOW.getFullYear());
+
+  // Background enhancement, off the critical rendering path. Re-render the
+  // country-scoped sections only if the confirmed country actually differs
+  // from the synchronous guess above, so an already-correct (e.g. cached)
+  // visitor gets zero extra re-render or layout shift. renderBooks() always
+  // re-runs since fetchLiveData() patches BOOKS' bonus figures in place
+  // regardless of country match — a text-only update within existing cards,
+  // not a layout change.
+  await Promise.all([waitForCountry(),fetchLiveData()]);
+  if(getCurrentCountry()!==_initialCty){
+    syncCountryUI();
+    renderHeroStats();
+    renderSubnav();
+    renderFeatCards();
+  }
+  renderBooks();
+}
+init();
+</script>
+</body>
+</html>
