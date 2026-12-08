@@ -1147,6 +1147,67 @@ function showOfferPopup(){
 }
 setTimeout(showOfferPopup,_OFFER_POPUP_DELAY_MS);
 
+// ── WEBMCP: tools for in-browser agents ───────────────────────────────────────
+// Read-only. Bookmaker data comes from BOOKS, which is already filtered for
+// hidden brands. Affiliate tracking URLs are deliberately not returned; agents
+// get the country page instead.
+function _webmcpResolveCountry(input){
+  const q=String(input||'').trim().toLowerCase();
+  if(!q)return null;
+  return Object.keys(COUNTRY_DATA).find(c=>c.toLowerCase()===q||COUNTRY_DATA[c].name.toLowerCase()===q)||null;
+}
+function _webmcpCountryUrl(code){
+  return location.origin+'/best-betting-in-'+COUNTRY_DATA[code].name.toLowerCase().replace(/\s+/g,'-')+'/';
+}
+function _webmcpResult(obj){
+  return {content:[{type:'text',text:JSON.stringify(obj)}]};
+}
+function registerWebMcpTools(){
+  const mc=navigator.modelContext;
+  if(!mc||typeof mc.registerTool!=='function')return;
+  const countryProp={type:'string',description:'Country name or ISO code, e.g. "Kenya" or "KE"'};
+  const tools=[
+    {
+      name:'list_countries',
+      description:'List the African countries SifuFinds covers, with currency and betting regulator.',
+      inputSchema:{type:'object',properties:{}},
+      annotations:{readOnlyHint:true},
+      execute:async()=>_webmcpResult(Object.keys(COUNTRY_DATA).map(c=>({
+        code:c,name:COUNTRY_DATA[c].name,currency:COUNTRY_DATA[c].currency,
+        regulator:COUNTRY_DATA[c].regulator,url:_webmcpCountryUrl(c)
+      })))
+    },
+    {
+      name:'get_country_bookmakers',
+      description:'List licensed bookmakers for a country with welcome offer, minimum deposit and licence. 18+ only; offers change, check terms with the operator.',
+      inputSchema:{type:'object',properties:{country:countryProp},required:['country']},
+      annotations:{readOnlyHint:true},
+      execute:async({country}={})=>{
+        const code=_webmcpResolveCountry(country);
+        if(!code)return _webmcpResult({error:'Unknown country. Call list_countries first.'});
+        return _webmcpResult({
+          country:COUNTRY_DATA[code].name,page:_webmcpCountryUrl(code),
+          bookmakers:(BOOKS[code]||[]).map(b=>({name:b.name,offer:b.off,minDeposit:b.min,licence:b.lic}))
+        });
+      }
+    },
+    {
+      name:'open_country_page',
+      description:'Navigate the browser to the SifuFinds betting comparison page for a country.',
+      inputSchema:{type:'object',properties:{country:countryProp},required:['country']},
+      execute:async({country}={})=>{
+        const code=_webmcpResolveCountry(country);
+        if(!code)return _webmcpResult({error:'Unknown country. Call list_countries first.'});
+        const url=_webmcpCountryUrl(code);
+        location.assign(url);
+        return _webmcpResult({navigatingTo:url});
+      }
+    }
+  ];
+  tools.forEach(t=>{try{mc.registerTool(t);}catch(e){/* already registered */}});
+}
+registerWebMcpTools();
+
 // ── EXPAND / COLLAPSE DETAILS ─────────────────────────────────────────────────
 function toggleDet(btn){
   const det=btn.nextElementSibling;

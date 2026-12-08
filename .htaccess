@@ -36,9 +36,23 @@ AddDefaultCharset UTF-8
   # scripts/validate_site.py CHECK 5 fails the deploy if a banner iframe origin is missing here.
   Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com https://ipapi.co https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https: blob:; connect-src 'self' https://ipapi.co https://www.google-analytics.com https://stats.g.doubleclick.net https://*.supabase.co https://api.emailjs.com https://formsubmit.co; frame-src https://combodef.com; object-src 'none'; base-uri 'self'"
 
+  # Agent discovery (RFC 8288): homepage advertises llms.txt, its Markdown
+  # twin and the MCP server card. IS_HOME is set by SetEnvIf below; the
+  # REDIRECT_ copy covers the internally-rewritten Markdown response.
+  Header always set Link "</llms.txt>; rel=\"describedby\"; type=\"text/plain\", </index.md>; rel=\"alternate\"; type=\"text/markdown\", </.well-known/mcp/server-card.json>; rel=\"mcp-server-card\"" env=IS_HOME
+  Header always set Link "</llms.txt>; rel=\"describedby\"; type=\"text/plain\", </index.md>; rel=\"alternate\"; type=\"text/markdown\", </.well-known/mcp/server-card.json>; rel=\"mcp-server-card\"" env=REDIRECT_IS_HOME
+  Header append Vary "Accept" env=IS_HOME
+  Header append Vary "Accept" env=REDIRECT_IS_HOME
+
   # Remove server version info
   Header unset Server
   Header unset X-Powered-By
+</IfModule>
+
+SetEnvIf Request_URI "^/$" IS_HOME=1
+
+<IfModule mod_mime.c>
+  AddType "text/markdown; charset=utf-8" .md
 </IfModule>
 
 # ── BLOCK SENSITIVE FILES ─────────────────────────────────────────────────────
@@ -51,6 +65,15 @@ RedirectMatch 404 /\.(git|env|github|venv|claude)/
 
 # ── REDIRECTS ────────────────────────────────────────────────────────────────
 RewriteEngine On
+
+# Agent-discovery files live in normal (non-dot) folders so the deploy archive
+# ships them; serve them at their well-known URLs.
+RewriteRule ^\.well-known/mcp/server-card\.json$ /well-known/mcp/server-card.json [L]
+RewriteRule ^index\.md$ /md/index.md [L,T=text/markdown]
+# Markdown homepage for agents that send Accept: text/markdown.
+RewriteCond %{HTTP:Accept} text/markdown [NC]
+RewriteCond %{HTTP_HOST} !^www\. [NC]
+RewriteRule ^$ /md/index.md [L,T=text/markdown]
 
 # Force apex domain (www served identical content with a 200 — avoid duplicate content)
 RewriteCond %{HTTP_HOST} ^www\.sifufinds\.com$ [NC]

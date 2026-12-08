@@ -4,6 +4,9 @@
 
 # ── DEFAULT ───────────────────────────────────────────────────────────────────
 User-agent: *
+# Content Signals (contentsignals.org): search and AI answers may use this
+# content, model training may not.
+Content-Signal: search=yes, ai-input=yes, ai-train=no
 Disallow: /agents/
 Disallow: /.github/
 Disallow: /.venv/
