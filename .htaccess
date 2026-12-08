@@ -39,8 +39,8 @@ AddDefaultCharset UTF-8
   # Agent discovery (RFC 8288): homepage advertises llms.txt, its Markdown
   # twin and the MCP server card. IS_HOME is set by SetEnvIf below; the
   # REDIRECT_ copy covers the internally-rewritten Markdown response.
-  Header always set Link '</llms.txt>; rel="describedby"; type="text/plain", </index.md>; rel="alternate"; type="text/markdown", </.well-known/mcp/server-card.json>; rel="mcp-server-card"' env=IS_HOME
-  Header always set Link '</llms.txt>; rel="describedby"; type="text/plain", </index.md>; rel="alternate"; type="text/markdown", </.well-known/mcp/server-card.json>; rel="mcp-server-card"' env=REDIRECT_IS_HOME
+  Header always set Link "</llms.txt>; rel=describedby; type=text/plain, </index.md>; rel=alternate; type=text/markdown, </.well-known/mcp/server-card.json>; rel=mcp-server-card" env=IS_HOME
+  Header always set Link "</llms.txt>; rel=describedby; type=text/plain, </index.md>; rel=alternate; type=text/markdown, </.well-known/mcp/server-card.json>; rel=mcp-server-card" env=REDIRECT_IS_HOME
   Header append Vary "Accept" env=IS_HOME
   Header append Vary "Accept" env=REDIRECT_IS_HOME
 
