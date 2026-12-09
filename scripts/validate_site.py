@@ -339,6 +339,12 @@ def main() -> None:
             if m:
                 slug = m.group(1).rstrip("/?")
                 redirect_targets.add("https://sifufinds.com/" + slug.lstrip("/"))
+                continue
+            # Internal rewrite of a literal path to a real file, e.g.
+            # RewriteRule ^\.well-known/mcp/server-card\.json$ /well-known/mcp/server-card.json [L]
+            m = re.match(r'^\s*RewriteRule\s+\^([\w./\\-]+)\$\s+(/\S+)\s+\[(?![^\]]*R=)', line)
+            if m and os.path.isfile(os.path.join(SITE_ROOT, m.group(2).lstrip("/"))):
+                redirect_targets.add("https://sifufinds.com/" + m.group(1).replace("\\.", "."))
     except OSError:
         pass
 
