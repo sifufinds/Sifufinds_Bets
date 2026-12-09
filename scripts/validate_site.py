@@ -90,15 +90,29 @@ def find_broken_links(root: str) -> dict[str, list[str]]:
             except OSError:
                 continue
 
-            for m in re.findall(r'href="(https://sifufinds\.com/[^"#?]+)', content):
-                target = m.rstrip("/")
-                rel_path = target.replace("https://sifufinds.com/", "").rstrip("/")
-                if not rel_path:
+            # Root-relative ("/x") and relative ("../x") links 404 just as
+            # badly as absolute ones; until 2026-12-01 only absolute links were
+            # checked, which let ~170 broken links reach the live site.
+            content = re.sub(r"(?is)<script\b.*?</script>", "", content)
+            for m in re.findall(r'<a\b[^>]*\shref="([^"#?]+)', content):
+                if m.startswith("https://sifufinds.com/"):
+                    rel_path = m[len("https://sifufinds.com/"):]
+                elif m.startswith("/") and not m.startswith("//"):
+                    rel_path = m[1:]
+                elif re.match(r"^[a-z][a-z0-9+.-]*:|^//|.*[{}$]", m, re.I):
+                    continue
+                else:
+                    rel_path = os.path.relpath(os.path.normpath(os.path.join(dirpath, m)), root)
+                    if rel_path.startswith(".."):
+                        continue
+                rel_path = rel_path.strip("/")
+                if not rel_path or rel_path == ".":
                     continue
                 index_file = os.path.join(root, rel_path, "index.html")
                 html_file = os.path.join(root, rel_path + ".html")
-                if not os.path.exists(index_file) and not os.path.exists(html_file):
-                    broken.setdefault(target, []).append(rel_src)
+                if not (os.path.exists(index_file) or os.path.exists(html_file)
+                        or os.path.isfile(os.path.join(root, rel_path))):
+                    broken.setdefault("https://sifufinds.com/" + rel_path, []).append(rel_src)
 
     return broken
 
@@ -325,6 +339,12 @@ def main() -> None:
             if m:
                 slug = m.group(1).rstrip("/?")
                 redirect_targets.add("https://sifufinds.com/" + slug.lstrip("/"))
+                continue
+            # Internal rewrite of a literal path to a real file, e.g.
+            # RewriteRule ^\.well-known/mcp/server-card\.json$ /well-known/mcp/server-card.json [L]
+            m = re.match(r'^\s*RewriteRule\s+\^([\w./\\-]+)\$\s+(/\S+)\s+\[(?![^\]]*R=)', line)
+            if m and os.path.isfile(os.path.join(SITE_ROOT, m.group(2).lstrip("/"))):
+                redirect_targets.add("https://sifufinds.com/" + m.group(1).replace("\\.", "."))
     except OSError:
         pass
 

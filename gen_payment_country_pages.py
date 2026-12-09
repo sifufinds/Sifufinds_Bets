@@ -292,6 +292,17 @@ def build_page(payment, country_slug, country_data):
     hreflang = meta['hreflang']
 
     assets = '../../../'
+    # Only cross-link payment × country pages this generator actually builds
+    # (linking every method for every country produced ~60 live 404s).
+    other_methods_html = '\n'.join(
+        f'      <a href="{assets}betting/{pm["slug"]}/{country_slug}/" style="background:#f5f5f5;border:1px solid #ddd;'
+        f'border-radius:6px;padding:6px 12px;font-size:12px;font-weight:700;color:#333;text-decoration:none">'
+        f'{pm["icon"]} {pm["name"]}</a>'
+        for pm in PAYMENTS if pm['slug'] != pm_slug and country_slug in pm['countries'])
+    if not other_methods_html:
+        other_methods_html = f'      <a href="{assets}betting/">All payment methods</a>'
+    country_hub = next((f'{d}/' for d in (f'best-bonus-in-{country_slug}', f'best-betting-in-{country_slug}')
+                        if os.path.exists(os.path.join(BASE, d, 'index.html'))), 'countries/')
     canonical = f'https://sifufinds.com/betting/{pm_slug}/{country_slug}/'
 
     title = seo_title(f'Best {pm_name} Betting Sites {cname} {YEAR}')
@@ -531,10 +542,7 @@ def build_page(payment, country_slug, country_data):
     <h2>More Payment Methods in {cname}</h2>
     <p>Looking for other ways to fund your betting account in {cname}? Explore more payment options:</p>
     <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px">
-      <a href="{assets}betting/mpesa-betting-sites/{country_slug}/" style="background:#edf7f0;border:1px solid #c8e6c9;border-radius:6px;padding:6px 12px;font-size:12px;font-weight:700;color:#1a6b35;text-decoration:none">📱 M-Pesa</a>
-      <a href="{assets}betting/mtn-momo-betting-sites/{country_slug}/" style="background:#fff8e1;border:1px solid #fdd835;border-radius:6px;padding:6px 12px;font-size:12px;font-weight:700;color:#f57f17;text-decoration:none">📲 MTN MoMo</a>
-      <a href="{assets}betting/airtel-money-betting/{country_slug}/" style="background:#ffebee;border:1px solid #ef9a9a;border-radius:6px;padding:6px 12px;font-size:12px;font-weight:700;color:#c62828;text-decoration:none">📡 Airtel Money</a>
-      <a href="{assets}betting/bank-transfer-betting/{country_slug}/" style="background:#e3f2fd;border:1px solid #90caf9;border-radius:6px;padding:6px 12px;font-size:12px;font-weight:700;color:#1565c0;text-decoration:none">🏦 Bank Transfer</a>
+{other_methods_html}
     </div>
   </div>
 
@@ -543,7 +551,7 @@ def build_page(payment, country_slug, country_data):
 
 <div class="footer-bar">
   <strong style="color:#fff">SifuFinds</strong> — Africa's #1 Independent Betting Comparison<br>
-  <a href="{assets}">Home</a> · <a href="{assets}betting/{pm_slug}/">{pm_name} Betting Africa</a> · <a href="{assets}best-bonus-in-{country_slug}/">{cname} Betting</a> · <a href="{assets}tips/">Tips</a> · <a href="{assets}about/">About</a><br>
+  <a href="{assets}">Home</a> · <a href="{assets}betting/{pm_slug}/">{pm_name} Betting Africa</a> · <a href="{assets}{country_hub}">{cname} Betting</a> · <a href="{assets}tips/">Tips</a> · <a href="{assets}about/">About</a><br>
   © <span id="foot-yr"></span> SifuFinds. All rights reserved. 18+ only.
 </div>
 
