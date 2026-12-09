@@ -2768,31 +2768,35 @@
     "safest betting apps Morocco": {
       "slug": "safest-betting-apps-morocco",
       "posted_at": "2026-12-09T06:32:19.862598+00:00"
+    },
+    "Ligue des champions CAF Anthony Mligo forfait pour betting tips Ivory Coast": {
+      "slug": "anthony-mligo-forfait-caf-champions-league-betting-tips-ivory-coast",
+      "posted_at": "2026-12-09T08:32:22.588944+00:00"
     }
   },
   "last_run": {
-    "checked_at": "2026-12-09T06:32:53.338216+00:00",
-    "candidates_available": 291,
+    "checked_at": "2026-12-09T08:32:28.034426+00:00",
+    "candidates_available": 289,
     "attempted": 3,
-    "written": 2,
+    "written": 1,
     "attempts": [
-      {
-        "keyword": "how to bet online Morocco beginners guide",
-        "country": "Morocco",
-        "result": "written",
-        "slug": "how-to-bet-online-morocco-beginners-guide"
-      },
-      {
-        "keyword": "safest betting apps Morocco",
-        "country": "Morocco",
-        "result": "written",
-        "slug": "safest-betting-apps-morocco"
-      },
       {
         "keyword": "Ligue des champions CAF Anthony Mligo forfait pour betting tips Zambia",
         "country": "Zambia",
         "result": "failed",
-        "reason": "quality_gate: final line was 'A wagering requirement specifies how many times you must bet the bonus amount before you can withdraw any winnings derived from it. For example, a 3‑times requirement on Betway’s ZK 500 bonus means you need to place bets totalling ZK 1,500 before cashing out.', must be exactly '*18+ | Bet Responsibly | T&Cs Apply*'"
+        "reason": "quality_gate: final line was 'Bets must be placed before the match start time. Live betting is available during the game, but the match outcome bet must be made prior to kickoff.', must be exactly '*18+ | Bet Responsibly | T&Cs Apply*'"
+      },
+      {
+        "keyword": "Ligue des champions CAF Anthony Mligo forfait pour betting tips Ethiopia",
+        "country": "Ethiopia",
+        "result": "failed",
+        "reason": "quality_gate: found a heading with 4+ '#' characters — FAQ questions must use exactly '### '"
+      },
+      {
+        "keyword": "Ligue des champions CAF Anthony Mligo forfait pour betting tips Ivory Coast",
+        "country": "Ivory Coast",
+        "result": "written",
+        "slug": "anthony-mligo-forfait-caf-champions-league-betting-tips-ivory-coast"
       }
     ]
   }
