@@ -79,6 +79,24 @@ def _git_last_commit_dates() -> dict:
     return _git_dates
 
 
+# Hash scheme tag. Entries hashed under an older scheme are re-seeded (not
+# treated as "changed"), so changing _normalise() never mass-stamps today.
+HASH_SCHEME = 'n1:'
+_NOISE = [
+    re.compile(rb'\?v=\d+'),                  # cache-bust bumps on shared.js/css
+    re.compile(rb'20\d\d-\d\d-\d\d(T[\d:.+Z-]*)?'),  # generated ISO dates
+    re.compile(rb'(January|February|March|April|May|June|July|August|September|October|November|December) 20\d\d'),
+    re.compile(rb'(?i)(c|&copy;|\u00a9)\s*20\d\d'),
+]
+
+
+def _normalise(raw: bytes) -> bytes:
+    """Strip bulk-edit noise so only substantive content changes move lastmod."""
+    for rx in _NOISE:
+        raw = rx.sub(b'', raw)
+    return raw
+
+
 _post_dates: dict | None = None
 
 
@@ -113,11 +131,11 @@ def file_lastmod(url: str) -> str:
         if not os.path.isfile(fp):
             continue
         with open(fp, 'rb') as f:
-            digest = hashlib.sha1(f.read()).hexdigest()
+            digest = HASH_SCHEME + hashlib.sha1(_normalise(f.read())).hexdigest()
         entry = _manifest.get(rel)
         if entry and entry.get('hash') == digest:
             return entry['date']
-        if entry:
+        if entry and str(entry.get('hash', '')).startswith(HASH_SCHEME):
             date_str = TODAY  # content really changed
         else:
             date_str = (_git_last_commit_dates().get(rel)
@@ -308,7 +326,7 @@ def build_sitemap_index(child_names: list[str], child_lastmods: dict | None = No
         lines += [
             '  <sitemap>',
             f'    <loc>{DOMAIN}/{name}</loc>',
-            f'    <lastmod>{(child_lastmods or {}).get(name, TODAY)}</lastmod>',
+            f'    <lastmod>{(child_lastmods or {}).get(name, TODAY)}T00:00:00+00:00</lastmod>',
             '  </sitemap>',
         ]
     lines.append('</sitemapindex>')

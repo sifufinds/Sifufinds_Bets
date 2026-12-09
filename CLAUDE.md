@@ -550,3 +550,12 @@ Run `/last30days [topic]` before writing ANY blog post, country page, or email c
 - Use local payment method names (OPay, PalmPay, M-Pesa, MTN MoMo) — not generic "e-wallets"
 - Currency context is mandatory: ₦ for Nigeria, KSh for Kenya, GH₵ for Ghana, R for South Africa
 - 18+ / Responsible Gambling disclaimer at the bottom of every piece — no exceptions
+
+## STANDING RULE — Top Picks & Featured Become Paid Placements at 5,000+ Monthly Visits (added 2026-12-07)
+
+**Once monthly traffic stays at 5,000+ visits (Tier 2 "Growth" on the private rate card), the "⭐ Top Picks" grid and the "🔥 Featured" bar (`HEADER_BRANDS`) stop being free editorial/affiliate slots. A brand must pay a listing fee to hold a position in either.** Until then they stay as they are today.
+
+- The rate card PDF is a **private reference only**. Never publish prices, tiers or discounts on the website or commit the PDF to this public repo. The public `/advertise/` page lists placements without prices. All enquiries go to `advertise@sifufinds.com`.
+- Trigger: owner confirms traffic has held the 5,000+ band (the rate card says two months in a row). It is not automatic and nothing in the code reads traffic. Do not flip it early.
+- When it triggers: (1) every brand left in `HEADER_BRANDS` and in the top slots of `BOOKS[cty]` must be backed by an active paid entry (`sponsored: true`, `ends_at`, `criteria_note`) in `data/ad_placements.json` or `data/featured_listings.json`; (2) those slots must visibly carry a "Sponsored" label and `rel="sponsored"`; (3) unpaid brands move down to the organic order; (4) this **overrides** the "Brands With a Real Affiliate Link Are Always Top-of-List + Featured" rule for those two slots, so update that rule at the same time.
+- Paid ad slots already built (2026-12-07): `page_banner`, `hero_banner`, `blog_inline`, `blog_sidebar` via `data/ad_placements.json`, rendered by `renderAds()` in `assets/shared.js`; checked by `check_ad_placements()` in `scripts/compliance_check.py`. First advertiser: Mostbet (GH/KE/TZ), placeholder `ends_at` 2027-03-07 until the real booking dates are confirmed.

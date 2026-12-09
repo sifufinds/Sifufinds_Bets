@@ -2080,8 +2080,8 @@ def build_post_page(post: dict, locale: str = 'en', translations: dict | None = 
 }}{faq_schema}]
 </script>
 
-<link rel="preload" href="../../assets/shared.css?v=14" as="style">
-<link rel="stylesheet" href="../../assets/shared.css?v=14">
+<link rel="preload" href="../../assets/shared.css?v=15" as="style">
+<link rel="stylesheet" href="../../assets/shared.css?v=15">
 <style>
 .post-hero{{position:relative;overflow:hidden;background:linear-gradient(135deg,#0a3d1e 0%,#1a6b35 100%);color:#fff;padding:32px 0}}
 .post-hero-img{{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.4}}
@@ -2204,13 +2204,14 @@ def build_post_page(post: dict, locale: str = 'en', translations: dict | None = 
         <meta itemprop="headline" content="{title}">
         <meta itemprop="datePublished" content="{pub_iso}">
         {body_html}
+        <div class="sf-ad-slot" data-ad-slot="blog_inline"></div>
         {banners_html}
         {resources_html}
         {related_html}
       </article>
       {share_bar_html}
     </div>
-    <div></div>
+    <div class="sf-ad-slot-side" data-ad-slot="blog_sidebar"></div>
   </div>
 
   <div class="cbox2" style="margin-top:24px">
@@ -2232,7 +2233,7 @@ def build_post_page(post: dict, locale: str = 'en', translations: dict | None = 
 
 <div class="page-modal-bg" id="page-modal"><div class="page-modal"><button class="page-modal-close" onclick="closePage()">×</button><div class="pm" id="page-content"></div></div></div>
 
-<script src="../../assets/shared.js?v=41"></script>
+<script src="../../assets/shared.js?v=43"></script>
 <script>
 const SITE={{home:'../../',tips:'../../tips/',casino:'../../casino/',odds:'../../odds/',countries:'../../countries/'}};
 function copyPostLink(btn,url){{
@@ -2370,6 +2371,31 @@ def sanitize_internal_links(posts: list) -> bool:
     return changed
 
 
+def sanitize_translation_links(locale_translations: dict) -> bool:
+    """Run sanitize_internal_links() over every locale's translated bodies.
+
+    The translator (agent_translate.py) can invent an internal markdown link
+    that the English source never had (2026-12-07: a French post linked to a
+    non-existent /blog/bettingclosed-... page and blocked every deploy, since
+    sanitize_internal_links() only ever looked at posts.json). Bodies are
+    sanitised in place and each changed locale file is written back in its
+    existing format (indent=2, ensure_ascii=False, no trailing newline).
+    """
+    changed_any = False
+    for lg, entries in locale_translations.items():
+        wrapped = [{'slug': f'{slug} [{lg}]', 'body': e.get('body', '')}
+                   for slug, e in entries.items()]
+        if not sanitize_internal_links(wrapped):
+            continue
+        for (slug, entry), w in zip(entries.items(), wrapped):
+            entry['body'] = w['body']
+        with open(os.path.join(TRANSLATIONS_DIR, f'{lg}.json'), 'w', encoding='utf-8') as f:
+            json.dump(entries, f, ensure_ascii=False, indent=2)
+        print(f'  ✓  Stripped broken internal links — translations/{lg}.json updated')
+        changed_any = True
+    return changed_any
+
+
 def dedupe_slugs(posts: list) -> bool:
     """Ensure every post has a unique slug.
 
@@ -2470,6 +2496,7 @@ def main():
     force = '--force' in sys.argv
 
     locale_translations = {lg: load_translations(lg) for lg in LOCALES}
+    sanitize_translation_links(locale_translations)
     resolve_title_collisions(data['posts'], locale_translations)
 
     for post in data['posts']:

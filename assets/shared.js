@@ -137,7 +137,7 @@ NG:[
 
 ],
 KE:[
-{abbr:'MOS',bg:'#0D1F52',tc:'#fff',name:'Mostbet Kenya',url:'https://omxbjm.com/ct7U?sub2=africa',tag:'Sports & Casino – Welcome Bonus',off:'Welcome Bonus up to 150% + 250 Free Spins',top:'150% + 250 FS',stars:3,min:'Varies',instant:false,cashout:false,stream:false,sports:30,lic:'Licensing status not independently verified',nodep:false,badge:'new',terms:'Promo code SIFUKAI. Welcome bonus up to 150% + 250 free spins. Wagering, minimum deposit and eligibility terms apply and vary by country, so confirm them on the official site before depositing. T&Cs. 18+.',pms:[]},
+{abbr:'MOS',bg:'#0D1F52',tc:'#fff',name:'Mostbet Kenya',url:'https://omxbjm.com/ct7U?sub2=kenya',tag:'Sports & Casino – Welcome Bonus',off:'Welcome Bonus up to 150% + 250 Free Spins',top:'150% + 250 FS',stars:3,min:'Varies',instant:false,cashout:false,stream:false,sports:30,lic:'Licensing status not independently verified',nodep:false,badge:'new',terms:'Promo code SIFUKAI. Welcome bonus up to 150% + 250 free spins. Wagering, minimum deposit and eligibility terms apply and vary by country, so confirm them on the official site before depositing. T&Cs. 18+.',pms:[]},
 {abbr:'WWB',bg:'#000000',tc:'#C6FF00',name:'WinWinBet Kenya',url:'https://refpa49781.com/L?tag=d_6330538m_126158c_&site=6330538&ad=126158',tag:'Sports & Casino – Your Game. Your Moment.',off:'Welcome offer – use promo code SIFUKAI',top:'Code SIFUKAI',stars:4,min:'Varies',instant:false,cashout:false,stream:false,sports:30,lic:'Curaçao licence reported by third-party reviews; not independently verified',nodep:false,badge:'new',terms:'Promo code SIFUKAI. Bonus amount, wagering, minimum deposit and eligibility terms apply and vary by country, so confirm them on the official site before depositing. T&Cs. 18+.',pms:[]},
 {abbr:'22',bg:'#024147',tc:'#fff',name:'22Bet Kenya',url:'https://che.fluxbrox.com/redirect.aspx?pid=191766&lpid=224&bid=1484',tag:'100% Bonus – KPL & EPL Coverage',off:'100% First Deposit Bonus – Up to KSh 19,000',top:'KSh 19,000',stars:4,min:'KSh 100',instant:true,cashout:true,stream:false,sports:35,lic:'BCLB Licensed',nodep:false,badge:'',terms:'100% match up to KSh 19,000. Wager x5. Min odds 1.40. 30 days. T&Cs. 18+.',pms:['M-Pesa','Airtel Money','Visa','Mastercard']},
 {abbr:'1X',bg:'#276AA5',tc:'#fff',name:'1xBet Kenya',url:'https://reffpa.com/L?tag=d_5969542m_1599c_&site=5969542&ad=1599',tag:'200% Bonus – Highest in Kenya',off:'200% First Deposit Bonus – Up to KSh 20,000',top:'KSh 20,000',stars:4,min:'KSh 50',instant:true,cashout:true,stream:true,sports:50,lic:'BCLB Licensed',nodep:false,badge:'',terms:'200% match up to KSh 20,000. Wager x5 at min odds 1.40. 30 days. T&Cs. 18+.',pms:['M-Pesa','Airtel Money','Visa','Mastercard']},
@@ -193,6 +193,7 @@ KE:[
 
 ],
 GH:[
+{abbr:'MOS',bg:'#0D1F52',tc:'#fff',name:'Mostbet Ghana',url:'https://omxbjm.com/ct7U?sub2=ghana',tag:'Sports & Casino – Welcome Bonus',off:'Welcome Bonus up to 150% + 250 Free Spins',top:'150% + 250 FS',stars:3,min:'Varies',instant:false,cashout:false,stream:false,sports:30,lic:'Licensing status not independently verified',nodep:false,badge:'new',terms:'Promo code SIFUKAI. Welcome bonus up to 150% + 250 free spins. Wagering, minimum deposit and eligibility terms apply and vary by country, so confirm them on the official site before depositing. T&Cs. 18+.',pms:[]},
 {abbr:'WWB',bg:'#000000',tc:'#C6FF00',name:'WinWinBet Ghana',url:'https://refpa49781.com/L?tag=d_6330538m_126158c_&site=6330538&ad=126158',tag:'Sports & Casino – Your Game. Your Moment.',off:'Welcome offer – use promo code SIFUKAI',top:'Code SIFUKAI',stars:4,min:'Varies',instant:false,cashout:false,stream:false,sports:30,lic:'Curaçao licence reported by third-party reviews; not independently verified',nodep:false,badge:'new',terms:'Promo code SIFUKAI. Bonus amount, wagering, minimum deposit and eligibility terms apply and vary by country, so confirm them on the official site before depositing. T&Cs. 18+.',pms:[]},
 {abbr:'22',bg:'#024147',tc:'#fff',name:'22Bet Ghana',url:'https://che.fluxbrox.com/redirect.aspx?pid=191766&lpid=224&bid=1484',tag:'100% Bonus – GPL & International',off:'100% First Deposit Bonus – Up to GH₵1,491',top:'GH₵1,491',stars:4,min:'GH₵5',instant:true,cashout:true,stream:false,sports:35,lic:'GCA Licensed',nodep:false,badge:'',terms:'100% match up to GH₵1,491. Wager x5. Min odds 1.40. 30 days. T&Cs. 18+.',pms:['MTN MoMo','Vodafone Cash','Visa','Mastercard']},
 {abbr:'1X',bg:'#276AA5',tc:'#fff',name:'1xBet Ghana',url:'https://reffpa.com/L?tag=d_5969542m_1599c_&site=5969542&ad=1599',tag:'200% Bonus – HD Live Streaming',off:'200% First Deposit Bonus – Up to GH₵2,846',top:'GH₵2,846',stars:4,min:'GH₵5',instant:true,cashout:true,stream:true,sports:50,lic:'GCA Licensed',nodep:false,badge:'',terms:'200% match up to GH₵2,846. Wager x5 at min odds 1.40. 30 days. T&Cs. 18+.',pms:['MTN MoMo','Vodafone Cash','Visa','Mastercard']},
@@ -201,7 +202,6 @@ GH:[
 {abbr:'FP',bg:'#1677FF',tc:'#fff',name:'FairPari Ghana',url:'https://fairpaff.top/L?tag=d_5941712m_72465c_&site=5941712&ad=72465&r=registration',tag:'63+ Sports – 4,000+ Casino Games – Wide Payment Options',off:'100% First Deposit Bonus – Up to €100',top:'€100',stars:4,min:'GH₵5',instant:true,cashout:true,stream:false,sports:57,lic:'GCA Licensed',nodep:false,badge:'hot',terms:'100% match on first deposit up to €100. Wagering requirements apply. Not valid for crypto deposits. T&Cs. 18+.',pms:['MTN MoMo','Vodafone Cash','Visa','Mastercard']},
 {abbr:'BW',bg:'#232323',tc:'#fff',name:'Betway Ghana',url:'https://www.betway.com/en-gh/',tag:'Super Group – Top 3 in West Africa',off:'50% Welcome Bonus – Up to GH₵200',top:'GH₵200',stars:5,min:'GH₵2',instant:true,cashout:true,stream:true,sports:28,lic:'GCA Licensed',nodep:false,badge:'',terms:'50% match up to GH₵200. MTN MoMo accepted. Wagering requirements apply. T&Cs. 18+.',pms:['MTN MoMo','Vodafone Cash','Visa','Mastercard']},
 {abbr:'LB',bg:'#0B8A4B',tc:'#fff',name:'Linebet Ghana',url:'https://lb-aff.com/L?tag=d_5966746m_22611c_sifufinds&site=5966746&ad=22611',tag:'International Brand – 1,000+ Daily Events',off:'100% First Deposit Bonus',top:'100% Match',stars:4,min:'GH₵2',instant:true,cashout:true,stream:true,sports:40,lic:'Curaçao Licensed',nodep:false,badge:'new',terms:'100% match on first deposit. Wager x5 accumulators at min odds 1.40. 30 days. T&Cs. 18+.',pms:['MTN MoMo','Vodafone Cash','Visa','Mastercard']},
-{abbr:'MOS',bg:'#0D1F52',tc:'#fff',name:'Mostbet Ghana',url:'https://omxbjm.com/ct7U?sub2=africa',tag:'Sports & Casino – Welcome Bonus',off:'Welcome Bonus up to 150% + 250 Free Spins',top:'150% + 250 FS',stars:3,min:'Varies',instant:false,cashout:false,stream:false,sports:30,lic:'Licensing status not independently verified',nodep:false,badge:'new',terms:'Promo code SIFUKAI. Welcome bonus up to 150% + 250 free spins. Wagering, minimum deposit and eligibility terms apply and vary by country, so confirm them on the official site before depositing. T&Cs. 18+.',pms:[]},
 {abbr:'MP',bg:'#0B1B3F',tc:'#fff',name:'MegaPari Ghana',url:'https://6330487.megapari-229404.com',tag:'Sports & Casino · Promo code SIFUKAI',off:'200% welcome bonus up to 1924 USD + 150 FS, use promo code SIFUKAI',top:'200% + 150 FS',stars:4,min:'Varies',instant:false,cashout:false,stream:false,sports:30,lic:'Licensing not independently verified by SifuFinds',nodep:false,badge:'new',terms:'Promo code SIFUKAI. Bonus amount, wagering, minimum deposit and eligibility terms apply and vary by country, so confirm them on the official site before depositing. T&Cs. 18+.',pms:[]},
 {abbr:'SP+',bg:'#63FD8C',tc:'#111',name:'Supabets Ghana',url:'https://www.supabets.com/',tag:'South African Brand – Expanded to Ghana',off:'Free Bet + Deposit Match Bonus',top:'Free Bet + Match',stars:4,min:'GH₵5',instant:true,cashout:true,stream:false,sports:25,lic:'GCA Licensed',nodep:true,badge:'new',terms:'Free bet on registration. Deposit match on first deposit. T&Cs. 18+.',pms:['MTN MoMo','Vodafone Cash','Visa','Mastercard']},
 {abbr:'PB',bg:'#FF4500',tc:'#fff',name:'Premier Bet Ghana',url:'https://www.premierbet.com',tag:'20+ African Markets – Retail & Online',off:'100% Welcome Bonus on First Deposit',top:'100% Match',stars:3,min:'GH₵5',instant:true,cashout:false,stream:false,sports:20,lic:'GCA Licensed',nodep:false,badge:'',terms:'100% match on first deposit. MTN MoMo accepted. T&Cs. 18+.',pms:['MTN MoMo','Vodafone Cash','Bank Transfer','Visa']},
@@ -293,6 +293,7 @@ ZA:[
 {abbr:'YRB',bg:'#E65100',tc:'#fff',name:'YourBet',url:'https://www.yourbet.co.za',tag:'Your Bet – Personalised SA Betting',off:'R200 Welcome Bonus',top:'R200',stars:3,min:'R10',instant:true,cashout:true,stream:false,sports:18,lic:'NGB Licensed',nodep:false,badge:'',terms:'R200 bonus on first deposit. FICA required. T&Cs. 18+.',pms:['FNB','Nedbank','Capitec','Instant EFT']},
 ],
 TZ:[
+{abbr:'MOS',bg:'#0D1F52',tc:'#fff',name:'Mostbet Tanzania',url:'https://omxbjm.com/ct7U?sub2=tanzania',tag:'Sports & Casino – Welcome Bonus',off:'Welcome Bonus up to 150% + 250 Free Spins',top:'150% + 250 FS',stars:3,min:'Varies',instant:false,cashout:false,stream:false,sports:30,lic:'Licensing status not independently verified',nodep:false,badge:'new',terms:'Promo code SIFUKAI. Welcome bonus up to 150% + 250 free spins. Wagering, minimum deposit and eligibility terms apply and vary by country, so confirm them on the official site before depositing. T&Cs. 18+.',pms:[]},
 {abbr:'WWB',bg:'#000000',tc:'#C6FF00',name:'WinWinBet Tanzania',url:'https://refpa49781.com/L?tag=d_6330538m_126158c_&site=6330538&ad=126158',tag:'Sports & Casino – Your Game. Your Moment.',off:'Welcome offer – use promo code SIFUKAI',top:'Code SIFUKAI',stars:4,min:'Varies',instant:false,cashout:false,stream:false,sports:30,lic:'Curaçao licence reported by third-party reviews; not independently verified',nodep:false,badge:'new',terms:'Promo code SIFUKAI. Bonus amount, wagering, minimum deposit and eligibility terms apply and vary by country, so confirm them on the official site before depositing. T&Cs. 18+.',pms:[]},
 {abbr:'22',bg:'#024147',tc:'#fff',name:'22Bet Tanzania',url:'https://che.fluxbrox.com/redirect.aspx?pid=191766&lpid=224&bid=1484',tag:'100% Bonus – TPL & International',off:'100% First Deposit Bonus – Up to TSh 460,000',top:'TSh 460,000',stars:4,min:'TSh 500',instant:true,cashout:true,stream:false,sports:35,lic:'GBT Licensed',nodep:false,badge:'',terms:'100% match up to TSh 460,000. Wager x5. Min odds 1.40. 30 days. T&Cs. 18+.',pms:['M-Pesa (Vodacom)','Airtel Money','Visa','Mastercard']},
 {abbr:'1X',bg:'#276AA5',tc:'#fff',name:'1xBet Tanzania',url:'https://reffpa.com/L?tag=d_5969542m_1599c_&site=5969542&ad=1599',tag:'200% Bonus – Highest in Tanzania',off:'200% First Deposit Bonus – Up to TSh 500,000',top:'TSh 500,000',stars:4,min:'TSh 500',instant:true,cashout:true,stream:true,sports:50,lic:'GBT Licensed',nodep:false,badge:'',terms:'200% match up to TSh 500,000. Wager x5 at min odds 1.40. 30 days. T&Cs. 18+.',pms:['M-Pesa (Vodacom)','Airtel Money','Tigo Pesa','Halotel Pesa','Visa']},
@@ -300,7 +301,6 @@ TZ:[
 {abbr:'FP',bg:'#1677FF',tc:'#fff',name:'FairPari Tanzania',url:'https://fairpaff.top/L?tag=d_5941712m_72465c_&site=5941712&ad=72465&r=registration',tag:'63+ Sports – 4,000+ Casino Games – Wide Payment Options',off:'100% First Deposit Bonus – Up to €100',top:'€100',stars:4,min:'TSh 500',instant:true,cashout:true,stream:false,sports:57,lic:'GBT Licensed',nodep:false,badge:'hot',terms:'100% match on first deposit up to €100. Wagering requirements apply. Not valid for crypto deposits. T&Cs. 18+.',pms:['M-Pesa (Vodacom)','Airtel Money','Tigo Pesa','Halotel Pesa','Visa']},
 {abbr:'BW',bg:'#232323',tc:'#fff',name:'Betway Tanzania',url:'https://www.betway.co.tz',tag:'International Brand – Fast Payouts',off:'50% Welcome Bonus – Up to TSh 120,000',top:'TSh 120,000',stars:4,min:'TSh 500',instant:true,cashout:true,stream:true,sports:28,lic:'GBT Licensed',nodep:false,badge:'',terms:'50% match up to TSh 120,000. M-Pesa and Airtel Money. Wagering requirements apply. T&Cs. 18+.',pms:['M-Pesa (Vodacom)','Airtel Money','Visa','Mastercard']},
 {abbr:'LB',bg:'#0B8A4B',tc:'#fff',name:'Linebet Tanzania',url:'https://lb-aff.com/L?tag=d_5966746m_22611c_sifufinds&site=5966746&ad=22611',tag:'International Brand – 1,000+ Daily Events',off:'100% First Deposit Bonus – Up to TSh 305,000',top:'TSh 305,000',stars:4,min:'TSh 500',instant:true,cashout:true,stream:true,sports:40,lic:'Curaçao Licensed',nodep:false,badge:'new',terms:'100% match up to TSh 305,000. Wager x5 accumulators at min odds 1.40. 30 days. T&Cs. 18+.',pms:['M-Pesa (Vodacom)','Airtel Money','Tigo Pesa','Halotel Pesa','Visa']},
-{abbr:'MOS',bg:'#0D1F52',tc:'#fff',name:'Mostbet Tanzania',url:'https://omxbjm.com/ct7U?sub2=africa',tag:'Sports & Casino – Welcome Bonus',off:'Welcome Bonus up to 150% + 250 Free Spins',top:'150% + 250 FS',stars:3,min:'Varies',instant:false,cashout:false,stream:false,sports:30,lic:'Licensing status not independently verified',nodep:false,badge:'new',terms:'Promo code SIFUKAI. Welcome bonus up to 150% + 250 free spins. Wagering, minimum deposit and eligibility terms apply and vary by country, so confirm them on the official site before depositing. T&Cs. 18+.',pms:[]},
 {abbr:'PB',bg:'#FF4500',tc:'#fff',name:'Premierbet Tanzania',url:'https://www.premierbet.com',tag:'20+ African Markets – Retail Shops',off:'100% Welcome Bonus on First Deposit',top:'100% Match',stars:3,min:'TSh 500',instant:true,cashout:false,stream:false,sports:20,lic:'GBT Licensed',nodep:false,badge:'',terms:'100% match on first deposit. Mobile money accepted. T&Cs. 18+.',pms:['M-Pesa (Vodacom)','Airtel Money','Tigo Pesa','Bank Transfer']},
 {abbr:'MP',bg:'#0B1B3F',tc:'#fff',name:'MegaPari Tanzania',url:'https://6330487.megapari-229404.com',tag:'Sports & Casino · Promo code SIFUKAI',off:'200% welcome bonus up to 1924 USD + 150 FS, use promo code SIFUKAI',top:'200% + 150 FS',stars:4,min:'Varies',instant:false,cashout:false,stream:false,sports:30,lic:'Licensing not independently verified by SifuFinds',nodep:false,badge:'new',terms:'Promo code SIFUKAI. Bonus amount, wagering, minimum deposit and eligibility terms apply and vary by country, so confirm them on the official site before depositing. T&Cs. 18+.',pms:[]},
 {abbr:'BGB',bg:'#E91E63',tc:'#fff',name:'BongoBongo Tanzania',url:'https://bongobongo.co.tz',tag:'East Africa Jackpot Leader',off:'100% Welcome Bonus – Up to TSh 50,000',top:'TSh 50,000',stars:4,min:'TSh 200',instant:true,cashout:true,stream:false,sports:20,lic:'GBT Licensed',nodep:false,badge:'',terms:'100% match up to TSh 50,000. M-Pesa Vodacom. T&Cs. 18+.',pms:['M-Pesa (Vodacom)','Airtel Money','Tigo Pesa']},
@@ -1147,6 +1147,67 @@ function showOfferPopup(){
 }
 setTimeout(showOfferPopup,_OFFER_POPUP_DELAY_MS);
 
+// ── WEBMCP: tools for in-browser agents ───────────────────────────────────────
+// Read-only. Bookmaker data comes from BOOKS, which is already filtered for
+// hidden brands. Affiliate tracking URLs are deliberately not returned; agents
+// get the country page instead.
+function _webmcpResolveCountry(input){
+  const q=String(input||'').trim().toLowerCase();
+  if(!q)return null;
+  return Object.keys(COUNTRY_DATA).find(c=>c.toLowerCase()===q||COUNTRY_DATA[c].name.toLowerCase()===q)||null;
+}
+function _webmcpCountryUrl(code){
+  return location.origin+'/best-betting-in-'+COUNTRY_DATA[code].name.toLowerCase().replace(/\s+/g,'-')+'/';
+}
+function _webmcpResult(obj){
+  return {content:[{type:'text',text:JSON.stringify(obj)}]};
+}
+function registerWebMcpTools(){
+  const mc=navigator.modelContext;
+  if(!mc||typeof mc.registerTool!=='function')return;
+  const countryProp={type:'string',description:'Country name or ISO code, e.g. "Kenya" or "KE"'};
+  const tools=[
+    {
+      name:'list_countries',
+      description:'List the African countries SifuFinds covers, with currency and betting regulator.',
+      inputSchema:{type:'object',properties:{}},
+      annotations:{readOnlyHint:true},
+      execute:async()=>_webmcpResult(Object.keys(COUNTRY_DATA).map(c=>({
+        code:c,name:COUNTRY_DATA[c].name,currency:COUNTRY_DATA[c].currency,
+        regulator:COUNTRY_DATA[c].regulator,url:_webmcpCountryUrl(c)
+      })))
+    },
+    {
+      name:'get_country_bookmakers',
+      description:'List licensed bookmakers for a country with welcome offer, minimum deposit and licence. 18+ only; offers change, check terms with the operator.',
+      inputSchema:{type:'object',properties:{country:countryProp},required:['country']},
+      annotations:{readOnlyHint:true},
+      execute:async({country}={})=>{
+        const code=_webmcpResolveCountry(country);
+        if(!code)return _webmcpResult({error:'Unknown country. Call list_countries first.'});
+        return _webmcpResult({
+          country:COUNTRY_DATA[code].name,page:_webmcpCountryUrl(code),
+          bookmakers:(BOOKS[code]||[]).map(b=>({name:b.name,offer:b.off,minDeposit:b.min,licence:b.lic}))
+        });
+      }
+    },
+    {
+      name:'open_country_page',
+      description:'Navigate the browser to the SifuFinds betting comparison page for a country.',
+      inputSchema:{type:'object',properties:{country:countryProp},required:['country']},
+      execute:async({country}={})=>{
+        const code=_webmcpResolveCountry(country);
+        if(!code)return _webmcpResult({error:'Unknown country. Call list_countries first.'});
+        const url=_webmcpCountryUrl(code);
+        location.assign(url);
+        return _webmcpResult({navigatingTo:url});
+      }
+    }
+  ];
+  tools.forEach(t=>{try{mc.registerTool(t);}catch(e){/* already registered */}});
+}
+registerWebMcpTools();
+
 // ── EXPAND / COLLAPSE DETAILS ─────────────────────────────────────────────────
 function toggleDet(btn){
   const det=btn.nextElementSibling;
@@ -1244,6 +1305,82 @@ function renderBrandsBar(){
   }</div></div>`;
 }
 document.addEventListener('DOMContentLoaded',renderBrandsBar);
+
+// ── Paid ad placements (site-wide) ──────────────────────────────────────────
+// Reads data/ad_placements.json (path derived from this script's own URL so it
+// works at any page depth). Slots: "page_banner" (every page, under the Featured
+// bar), "blog_inline" and "blog_sidebar" (blog posts, via <div data-ad-slot>).
+// An ad may list "slots" (default ["page_banner"]), "countries" ([] = all) and
+// "pages" (path prefixes; "/" = homepage only). Every ad is labelled "Sponsored";
+// entries without sponsored:true, an https url or a live start/end window are skipped.
+const _AD_SCRIPT_SRC=document.currentScript?document.currentScript.src:null;
+const _AD_JSON_URL=_AD_SCRIPT_SRC?new URL('../data/ad_placements.json',_AD_SCRIPT_SRC).href:null;
+function _adOnPage(a){
+  if(!a.pages||!a.pages.length)return true;
+  const path=location.pathname.replace(/index\.html$/,'');
+  return a.pages.some(p=>p==='/'?path==='/':path.indexOf(p)===0);
+}
+function _adActive(a,cty,slot){
+  if(!a||a.sponsored!==true||!/^https:\/\//i.test(a.url||'')||!a.ends_at)return false;
+  const now=Date.now();
+  if(a.starts_at&&Date.parse(a.starts_at)>now)return false;
+  if(Date.parse(a.ends_at)<=now)return false;
+  if(!(a.slots&&a.slots.length?a.slots:['page_banner']).includes(slot))return false;
+  if(a.countries&&a.countries.length&&!a.countries.includes(cty))return false;
+  return _adOnPage(a);
+}
+function _esc(t){return String(t==null?'':t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function _adColor(c,d){return /^#[0-9a-f]{3,8}$/i.test(c||'')?c:d;}
+function _heroNode(a){
+  const el=document.createElement('aside');
+  el.className='sf-ad sf-ad-hero';
+  el.setAttribute('aria-label','Sponsored advertisement');
+  el.style.background=`linear-gradient(120deg,${_adColor(a.bg,'#0A2A6B')} 0%,${_adColor(a.bg2,'#0A3D91')} 55%,${_adColor(a.bg3,'#1456c9')} 100%)`;
+  const logoSrc=a.logo_key&&typeof logoUrl==='function'?logoUrl('',a.logo_key):'';
+  const logo=logoSrc?`<img class="sf-hero-logo" src="${_esc(logoSrc)}" alt="${_esc(a.advertiser)}" width="44" height="44" onerror="this.style.display='none'">`:`<span class="sf-hero-logo-txt">${_esc(a.advertiser)}</span>`;
+  const age=a.age_restricted===false?'':'<span class="sf-hero-18">18+ · BeGambleAware.org · Gamble responsibly · T&amp;Cs apply</span>';
+  el.innerHTML=`<span class="sf-ad-lbl sf-hero-lbl">Sponsored</span>
+  <div class="sf-hero-copy">${logo}<strong class="sf-hero-title">${_esc(a.hero_title||a.headline)}</strong>${a.hero_sub?`<span class="sf-hero-sub">${_esc(a.hero_sub)}</span>`:''}<a class="sf-hero-cta" href="${_esc(a.url)}" target="_blank" rel="noopener noreferrer sponsored">${_esc(a.cta||'Learn more')}</a>${age}</div>
+  <div class="sf-hero-art" aria-hidden="true"><span class="sf-hero-big">${_esc(a.hero_big||'')}</span><span class="sf-hero-biglbl">${_esc(a.hero_big_label||'BONUS')}</span><span class="sf-hero-ball">⚽</span></div>`;
+  return el;
+}
+function _adNode(a,slot){
+  if(slot==='hero_banner')return _heroNode(a);
+  const el=document.createElement('aside');
+  el.className='sf-ad sf-ad-'+slot;
+  el.setAttribute('aria-label','Sponsored advertisement');
+  el.style.background=_adColor(a.bg,'#12263f');el.style.color=_adColor(a.tc,'#fff');
+  const age=(a.age_restricted===false||a.house)?'':'<span class="sf-ad-18">18+ · BeGambleAware.org · Gamble responsibly</span>';
+  const logo=a.logo_abbr?`<span class="sf-ad-logo" aria-hidden="true">${_esc(a.logo_abbr)}</span>`:'';
+  el.innerHTML=`${logo}<span class="sf-ad-main"><span class="sf-ad-top"><span class="sf-ad-lbl">${a.house?'Advertise':'Sponsored'}</span><strong>${_esc(a.advertiser)}</strong></span><span class="sf-ad-txt">${_esc(a.headline)}</span>${age}</span><a class="sf-ad-cta" href="${_esc(a.url)}" target="_blank" rel="noopener${a.house?'':' noreferrer sponsored'}">${_esc(a.cta||'Learn more')} →</a>`;
+  return el;
+}
+function renderAds(){
+  if(!_AD_JSON_URL)return;
+  fetch(_AD_JSON_URL).then(r=>r.ok?r.json():null).then(d=>{
+    const cty=getCurrentCountry(),all=(d&&d.placements)||[];
+    // House ad: shown only while no paid ad is active for a slot. Not a paid
+    // placement, so it is labelled "Advertise" (not "Sponsored") and has no 18+ line.
+    const house={advertiser:'Your brand here.',headline:'Reach African bettors on SifuFinds.',cta:'Advertise with us',url:new URL('../advertise/',_AD_SCRIPT_SRC).href,bg:'#12263f',tc:'#fff',house:true};
+    const pick=slot=>{const l=all.filter(a=>_adActive(a,cty,slot));return l.length?l[Math.floor(Math.random()*l.length)]:house;};
+    const heroAd=all.filter(a=>_adActive(a,cty,'hero_banner'));
+    const hero=heroAd.length?heroAd[Math.floor(Math.random()*heroAd.length)]:null;
+    const banner=hero||pick('page_banner');
+    if(banner&&!document.getElementById('sf-ad-banner')){
+      const el=_adNode(banner,hero?'hero_banner':'page_banner');el.id='sf-ad-banner';
+      // Directly under the header: after the Featured bar if the page has one,
+      // otherwise after the page's top <nav>/<header>, otherwise at the top of <body>.
+      const anchor=document.getElementById('hbrands')||document.querySelector('body > header, body > nav, nav');
+      if(anchor&&anchor.parentNode)anchor.parentNode.insertBefore(el,anchor.nextSibling);
+      else document.body.insertBefore(el,document.body.firstChild);
+    }
+    document.querySelectorAll('[data-ad-slot]').forEach(box=>{
+      const slot=box.getAttribute('data-ad-slot'),a=pick(slot);
+      if(a)box.appendChild(_adNode(a,slot));
+    });
+  }).catch(()=>{});
+}
+document.addEventListener('DOMContentLoaded',renderAds);
 
 // Mobile hamburger nav
 document.addEventListener('DOMContentLoaded',function(){

@@ -1,0 +1,24 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/mcp-server-card/v1.json",
+  "name": "com.sifufinds/sifufinds",
+  "title": "SifuFinds",
+  "version": "1.0.0",
+  "description": "Read-only tools for SifuFinds, an independent African sports betting comparison site: country guides and article search. 18+ only.",
+  "websiteUrl": "https://sifufinds.com/",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://sifufinds.com/mcp/server.php"
+    }
+  ],
+  "endpoint": "https://sifufinds.com/mcp/server.php",
+  "protocolVersion": "2025-06-18",
+  "capabilities": {
+    "tools": { "listChanged": false }
+  },
+  "tools": [
+    { "name": "list_countries", "description": "Lists African countries with SifuFinds betting comparison pages." },
+    { "name": "search_articles", "description": "Searches SifuFinds articles by keyword." }
+  ],
+  "authentication": { "required": false }
+}

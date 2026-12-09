@@ -285,6 +285,30 @@ def check_featured_listings_labels() -> None:
 
 # ── main ──────────────────────────────────────────────────────────────────────
 
+def check_ad_placements() -> None:
+    print("\n── Paid ad placements (data/ad_placements.json) ──")
+    path = ROOT / "data" / "ad_placements.json"
+    if not path.exists():
+        print("  SKIP data/ad_placements.json does not exist")
+        return
+    try:
+        data = json.loads(path.read_text())
+    except (OSError, json.JSONDecodeError) as e:
+        issue(WARN, "ad_placements_unreadable", "data/ad_placements.json", str(e))
+        return
+    for e in data.get("placements", []):
+        ref = f"data/ad_placements.json#{e.get('id')}"
+        if e.get("sponsored") is not True:
+            issue(WARN, "ad_not_labelled_sponsored", ref, "Ad placement must declare sponsored=true")
+        for field in ("advertiser", "headline", "url", "ends_at", "criteria_note"):
+            if not e.get(field):
+                issue(WARN, "ad_missing_field", ref, f"Ad placement missing required '{field}'")
+        if not str(e.get("url", "")).startswith("https://"):
+            issue(WARN, "ad_url_not_https", ref, "Ad URL must be https")
+    print(f"  OK  checked {len(data.get('placements', []))} ad placement(s)")
+
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--fix", action="store_true")
@@ -299,6 +323,7 @@ def main() -> int:
     check_banned_language()
     check_sponsored_rel()
     check_featured_listings_labels()
+    check_ad_placements()
 
     critical = [i for i in issues if i["severity"] == CRITICAL]
     warnings = [i for i in issues if i["severity"] == WARN]
@@ -335,6 +360,7 @@ def main() -> int:
         check_banned_language()
         check_sponsored_rel()
         check_featured_listings_labels()
+        check_ad_placements()
         still_critical = [i for i in issues if i["severity"] == CRITICAL]
         if still_critical:
             print(f"\n❌ {len(still_critical)} critical issue(s) could not be auto-fixed — manual review needed")

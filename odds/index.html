@@ -13,8 +13,8 @@
   gtag('config', 'G-0B51MX2ZKE');
 </script>
 <meta charset="UTF-8">
-<link rel="preload" href="../assets/shared.js?v=41" as="script">
-<link rel="preload" href="../assets/shared.css?v=14" as="style">
+<link rel="preload" href="../assets/shared.js?v=43" as="script">
+<link rel="preload" href="../assets/shared.css?v=15" as="style">
 <link rel="preconnect" href="https://ipapi.co">
 <link rel="preconnect" href="https://www.google-analytics.com">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -100,7 +100,7 @@
 }
 </script>
 
-<link rel="stylesheet" href="../assets/shared.css?v=14">
+<link rel="stylesheet" href="../assets/shared.css?v=15">
 <link rel="icon" type="image/x-icon" href="/favicon.ico?v=3">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png?v=3">
 <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png?v=2">
@@ -1271,23 +1271,23 @@
 <footer class="site-footer"><div class="footer-in">
   <div class="flogo"><a href="../"><img src="../assets/logo.png" alt="SifuFinds" width="180" height="72" loading="lazy" style="display:block;object-fit:contain"></a></div>
   <div class="fgrid">
-    <div class="fc4"><h4>Bonuses</h4>
+    <div class="fc4"><h2 style="color:rgba(255,255,255,.9);font-size:12px;font-weight:800;margin:0 0 7px;text-transform:uppercase;letter-spacing:.4px">Bonuses</h2>
       <a href="../">Best Bonuses</a>
       <a href="../?filter=nodep">No Deposit Bonus</a>
     </div>
-    <div class="fc4"><h4>Tips</h4>
+    <div class="fc4"><h2 style="color:rgba(255,255,255,.9);font-size:12px;font-weight:800;margin:0 0 7px;text-transform:uppercase;letter-spacing:.4px">Tips</h2>
       <a href="../tips/">Free Tips Today</a>
       <a href="../tips/?tf=cafl">CAF CL Tips</a>
     </div>
-    <div class="fc4"><h4>Casino</h4>
+    <div class="fc4"><h2 style="color:rgba(255,255,255,.9);font-size:12px;font-weight:800;margin:0 0 7px;text-transform:uppercase;letter-spacing:.4px">Casino</h2>
       <a href="../casino/">Best Casinos</a>
     </div>
-    <div class="fc4"><h4>Countries</h4>
+    <div class="fc4"><h2 style="color:rgba(255,255,255,.9);font-size:12px;font-weight:800;margin:0 0 7px;text-transform:uppercase;letter-spacing:.4px">Countries</h2>
       <a href="../countries/?sel=NG">Nigeria ₦</a>
       <a href="../countries/?sel=KE">Kenya KSh</a>
       <a href="../countries/?sel=ZA">South Africa R</a>
     </div>
-    <div class="fc4"><h4>About</h4>
+    <div class="fc4"><h2 style="color:rgba(255,255,255,.9);font-size:12px;font-weight:800;margin:0 0 7px;text-transform:uppercase;letter-spacing:.4px">About</h2>
       <a href="../about/">About SifuFinds</a>
       <a href="../contact/">Contact Us</a>
       <a href="../privacy/">Privacy Policy</a>
@@ -1306,7 +1306,7 @@
 <script>
 const SITE={home:'../',tips:'../tips/',casino:'../casino/',odds:'./',countries:'../countries/'};
 </script>
-<script src="../assets/shared.js?v=41"></script>
+<script src="../assets/shared.js?v=43"></script>
 <script>
 const SDB_KEY='3JOIGRycRY0jNCrxgLnuNzzA5AIoyQmnN7RHew9t';
 const SDB_BASE='https://api.sportdb.dev';
@@ -1504,22 +1504,52 @@ function mergeWithEspn(jsonMatches,espnMatches){
   });
 }
 
-async function fetchEspnData(){
+// ESPN's default scoreboard returns one matchday (often one that already finished), and it rejects
+// multi-day ranges, so a quiet day left the page empty. Fetch today plus the next few days one date
+// at a time; the future days change slowly so they are cached instead of re-fetched every 15s.
+const ESPN_MAX_PER_LEAGUE=15;
+const ESPN_FUTURE_DAYS=[1,2,3];
+const ESPN_FUTURE_TTL_MS=10*60000;
+let _espnFuture=[];
+let _espnFutureAt=0;
+
+const _espnYmd=ms=>new Date(ms).toISOString().slice(0,10).replace(/-/g,'');
+
+async function _espnBatch(query){
   const results=await Promise.allSettled(
     ESPN_ENDPOINTS.map(({url,key,label})=>
-      fetch(url).then(r=>r.json()).then(data=>({data,key,label}))
+      fetch(query?`${url}?${query}`:url)
+        .then(r=>{if(!r.ok)throw new Error('espn '+r.status);return r.json();})
+        .then(data=>({data,key,label}))
     )
   );
   const matches=[];
   results.forEach(r=>{
     if(r.status!=='fulfilled')return;
     const{data,key,label}=r.value;
-    (data.events||[]).slice(0,6).forEach(ev=>{
+    (data.events||[]).slice(0,ESPN_MAX_PER_LEAGUE).forEach(ev=>{
       const m=mapEspnEvent(ev,key,label);
       if(m)matches.push(m);
     });
   });
-  _apiMatches=matches;
+  return matches;
+}
+
+async function fetchEspnData(){
+  const today=await _espnBatch('');
+  if(Date.now()-_espnFutureAt>ESPN_FUTURE_TTL_MS){
+    const now=Date.now();
+    const batches=await Promise.all(ESPN_FUTURE_DAYS.map(n=>_espnBatch('dates='+_espnYmd(now+n*86400000))));
+    _espnFuture=batches.flat();
+    _espnFutureAt=now;
+  }
+  const seen=new Set();
+  _apiMatches=[...today,..._espnFuture].filter(m=>{
+    const k=_mKey(m);
+    if(seen.has(k))return false;
+    seen.add(k);
+    return true;
+  });
   updateStatus();
   renderOdds();
 }

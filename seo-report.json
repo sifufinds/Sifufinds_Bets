@@ -1,13 +1,19 @@
 {
-  "date": "2026-12-01",
-  "total": 143,
+  "date": "2026-12-09",
+  "total": 144,
   "by_severity": {
     "CRITICAL": 0,
     "HIGH": 0,
-    "MEDIUM": 142,
+    "MEDIUM": 143,
     "INFO": 1
   },
   "issues": [
+    {
+      "severity": "MEDIUM",
+      "check": "potential_duplicate",
+      "page": "black-bulls-vs-usm-alger-caf-betting-tips-ethiopia",
+      "detail": "High title overlap (5 meaningful tokens) with 'coupe-caf-black-bulls-usm-alger-betting-tips-uganda' \u2014 consider noindex"
+    },
     {
       "severity": "MEDIUM",
       "check": "potential_duplicate",
@@ -863,8 +869,8 @@
     {
       "severity": "INFO",
       "check": "formulaic_opener",
-      "page": "52 posts",
-      "detail": "52 posts still open with a banned formulaic phrase (see CLAUDE.md Voice & Language Rules) \u2014 queued in agent_content_backfill.py's rewrite pipeline, not auto-fixable here"
+      "page": "51 posts",
+      "detail": "51 posts still open with a banned formulaic phrase (see CLAUDE.md Voice & Language Rules) \u2014 queued in agent_content_backfill.py's rewrite pipeline, not auto-fixable here"
     }
   ]
 }
