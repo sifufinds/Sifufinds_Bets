@@ -86,7 +86,7 @@ _NOISE = [
     re.compile(rb'\?v=\d+'),                  # cache-bust bumps on shared.js/css
     re.compile(rb'20\d\d-\d\d-\d\d(T[\d:.+Z-]*)?'),  # generated ISO dates
     re.compile(rb'(January|February|March|April|May|June|July|August|September|October|November|December) 20\d\d'),
-    re.compile(rb'(?i)(c|&copy;|\u00a9)\s*20\d\d'),
+    re.compile(rb'(?i)(c|&copy;|\xc2\xa9)\s*20\d\d'),
 ]
 
 

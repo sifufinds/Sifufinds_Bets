@@ -1994,3 +1994,11 @@ While following up on the blog-pipeline work above (checking whether the 3-5 pos
 - **Core infrastructure healthy**: Deploy to Hostinger, SEO Doctor (×2), SEO Daily Audit (×2), Site Doctor, Site Monitor, Blog Self-Heal (after retries), Priority Content (4h run, completed), OddsPortal Odds, Accumulator Post, IndexNow, Crawler Ping, Workflow Watchdog, Update Football Data, Update Countries Live Data, SifuKaii Predicts, Growth Planner, News Feed Liveness Check, Transfer News Bot, Leagues, Performance & Core Web Vitals — all succeeded.
 - **Code Patterns**: Daily reporter issue #60 created and closed via REST API (`gh api repos/{owner}/{repo}/issues --method POST`, then PATCH close, then POST comment). Same reliable pattern as prior runs (issues #31, #32, #34, #36).
 - **Notable**: Priority Content ran for ~4 hours (14:58–19:06 UTC on 07 Dec) — this is the long-running evergreen content writer, not a hang; that duration is normal per prior observations.
+
+## 2026-12-10 — gen_sitemap.py regex crash + Search Console index sample (Errors to Never Repeat, SEO Learnings)
+
+**Errors to Never Repeat**
+- **`\u00a9` inside a raw bytes regex (`rb'...'`) crashes at import** (`re.error: bad escape \u`): bytes literals have no `\u` escape and `re` rejects it. Commit 6113a400be put it in `gen_sitemap.py`'s `_NOISE` list, so every workflow step running `python3 gen_sitemap.py` (Content Backfill, Country Localisation, Fabricated Content Fix) failed 30+ times on 2026-12-10. Use the UTF-8 bytes `\xc2\xa9` for `©` in byte patterns, and run `python3 gen_sitemap.py` locally after touching it.
+
+**SEO Learnings**
+- Search Console URL Inspection (read-only OAuth, 100-URL sample, 2026-12-10): 0 of 45 sampled blog posts indexed (mostly "Discovered – currently not indexed"); only /, /blog/, /bookmakers/, /countries/, /tips/ and a few guides/betting pages indexed. Robots, canonicals, sitemaps (0 errors) and internal links are fine, so this is Google declining to crawl, not a technical block. `/betting/` last crawled 2026-06-21 with a 403 (the Hostinger bot-block above).
