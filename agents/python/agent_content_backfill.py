@@ -33,6 +33,7 @@ REPO_ROOT = Path(__file__).resolve().parent.parent.parent
 sys.path.insert(0, str(REPO_ROOT))
 
 from llm import ask_long
+from seo_meta import is_thin_post  # noqa: E402
 from utils.serp_research import research
 from gen_blog_post_pages import extract_faq_schema  # reuse the exact schema validation logic
 from utils.title_content_match import check_africa_framing
@@ -123,7 +124,11 @@ def _pick_batch(posts: list, state: dict) -> list:
     candidates = []
     for post in posts:
         slug = post.get("slug", "")
-        if not slug or slug in state["processed"]:
+        if not slug:
+            continue
+        # A processed post whose body has since shrunk back under the
+        # noindex threshold must be re-queued, or it stays noindexed forever.
+        if slug in state["processed"] and not is_thin_post(post):
             continue
         if state["attempts"].get(slug, 0) >= MAX_ATTEMPTS:
             continue
