@@ -242,6 +242,9 @@ def run() -> int:
             "words_before": words_before,
             "words_after": words_after,
         }
+        # Failures before a success must not count against a later re-queue
+        # (a processed post can turn thin again and need another expansion).
+        state["attempts"].pop(slug, None)
         fixed += 1
         print(f"    ✓ expanded {words_before} → {words_after} words, FAQPage schema present")
 
