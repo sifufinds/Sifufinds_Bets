@@ -1,25 +1,13 @@
 {
-  "date": "2026-12-09",
-  "total": 146,
+  "date": "2026-12-10",
+  "total": 144,
   "by_severity": {
     "CRITICAL": 0,
-    "HIGH": 2,
+    "HIGH": 0,
     "MEDIUM": 143,
     "INFO": 1
   },
   "issues": [
-    {
-      "severity": "HIGH",
-      "check": "title_length",
-      "page": "mhlongo-lifts-lid-food-poisoning-drama-pirates-before-betting-tips-south-africa",
-      "detail": "Title 79 chars (max 60): 'Mhlongo Lifts Lid Food Poisoning Drama Pirates Before Betting Tips Sou'"
-    },
-    {
-      "severity": "HIGH",
-      "check": "meta_desc_length",
-      "page": "messi-joy-loss-kenya-betting-tips",
-      "detail": "Excerpt 158 chars (max 155)"
-    },
     {
       "severity": "MEDIUM",
       "check": "potential_duplicate",
