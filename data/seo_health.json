@@ -1,18 +1,17 @@
 {
   "date": "2026-12-10",
   "fixes_applied": 5,
-  "warnings": 3,
+  "warnings": 2,
   "fixes": [
     "llms.txt: Last Updated \u2192 2026-12-10, blog post count refreshed",
-    "index.html: dateModified \u2192 2026-12-10",
-    "Blog HTML: refreshed dateModified on 1800 stale pages",
-    "Blog HTML regenerated: \u2705 blog archive: 2347 posts across 24 pages; hub updated=False",
+    "Blog HTML: refreshed dateModified on 1798 stale pages",
+    "Blog HTML regenerated: \u2705 blog archive: 2348 posts across 24 pages; hub updated=False",
+    "Sitemap regenerated:   \u2713  sitemap.xml (index) \u2014 7 child sitemaps, 3227 total URLs",
     "Crawler pings sent (Google, Bing, Yandex)"
   ],
   "warnings_list": [
-    "836 posts below 900 words: sundowns-allende-suspension-maseko-copenhagen-betting, brandon-thomas-asante-ghana-betting-tips, simba-caf-fine-psl-coaching-licence-betting-impact, bankroll-management-strategy-sports-news, nfl-cfb-upsets-darnold-oregon-analysis...",
-    "566 posts missing FAQ section: sundowns-allende-suspension-maseko-copenhagen-betting, benavidez-cieslak-tko-fury-joshua-betting-analysis, simba-caf-fine-psl-coaching-licence-betting-impact, bankroll-management-strategy-sports-news, nfl-cfb-upsets-darnold-oregon-analysis",
-    "gen_sitemap.py error: Traceback (most recent call last):\n  File \"/home/runner/work/Sifufinds_Bets/Sifufinds_Bets/gen_sitemap.py\", line 89, in <module>\n    re.compile(rb'(?i)(c|&copy;|\\u00a9)\\s*20\\d\\d'),\n    ^^^^^^^^^^^^^^^"
+    "834 posts below 900 words: sundowns-allende-suspension-maseko-copenhagen-betting, black-queens-vs-papua-new-guinea-betting-tips-ghana, brandon-thomas-asante-ghana-betting-tips, simba-caf-fine-psl-coaching-licence-betting-impact, bankroll-management-strategy-sports-news...",
+    "566 posts missing FAQ section: sundowns-allende-suspension-maseko-copenhagen-betting, benavidez-cieslak-tko-fury-joshua-betting-analysis, simba-caf-fine-psl-coaching-licence-betting-impact, bankroll-management-strategy-sports-news, nfl-cfb-upsets-darnold-oregon-analysis"
   ],
   "status": "warnings"
 }
