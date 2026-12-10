@@ -1,13 +1,25 @@
 {
   "date": "2026-12-10",
-  "total": 144,
+  "total": 146,
   "by_severity": {
     "CRITICAL": 0,
-    "HIGH": 0,
+    "HIGH": 2,
     "MEDIUM": 143,
     "INFO": 1
   },
   "issues": [
+    {
+      "severity": "HIGH",
+      "check": "meta_desc_length",
+      "page": "sundowns-palmeiras-fifa-challenger-cup-betting-analysis",
+      "detail": "Excerpt 163 chars (max 155)"
+    },
+    {
+      "severity": "HIGH",
+      "check": "meta_desc_length",
+      "page": "black-queens-vs-papua-new-guinea-betting-tips-ghana",
+      "detail": "Excerpt 170 chars (max 155)"
+    },
     {
       "severity": "MEDIUM",
       "check": "potential_duplicate",
