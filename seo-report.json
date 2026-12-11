@@ -1,79 +1,13 @@
 {
   "date": "2026-12-11",
-  "total": 155,
+  "total": 144,
   "by_severity": {
     "CRITICAL": 0,
-    "HIGH": 11,
+    "HIGH": 0,
     "MEDIUM": 143,
     "INFO": 1
   },
   "issues": [
-    {
-      "severity": "HIGH",
-      "check": "title_length",
-      "page": "tony-football-academy-rwanda-gothia-cup-betting-uganda",
-      "detail": "Title 70 chars (max 60): 'Tony Football Academy Rwanda at Gothia Cup: Betting Guide for Ugandans'"
-    },
-    {
-      "severity": "HIGH",
-      "check": "title_length",
-      "page": "galaxy-discarded-keeper-sukazi-betting-tips-south-africa",
-      "detail": "Title 90 chars (max 60): \"Galaxy's discarded keeper waiting Sukazi betting tips South Africa \u2013 B\""
-    },
-    {
-      "severity": "HIGH",
-      "check": "title_length",
-      "page": "kenya-tanzania-uganda-afcon-2027-opening-ceremonies-betting-tips",
-      "detail": "Title 69 chars (max 60): 'Kenya, Tanzania & Uganda AFCON 2027 Opening Ceremonies: Betting Guide'"
-    },
-    {
-      "severity": "HIGH",
-      "check": "title_length",
-      "page": "trump-admin-pressure-fifa-betting-tips-nigeria",
-      "detail": "Title 71 chars (max 60): 'Trump admin pressure on FIFA over betting tips \u2013 Nigeria betting offer'"
-    },
-    {
-      "severity": "HIGH",
-      "check": "title_length",
-      "page": "burnham-man-city-list-bills-roussau-kentucky-prediction-markets",
-      "detail": "Title 67 chars (max 60): \"Burnham List, Bills Injury & Kentucky Bets: Today's Top Sports News\""
-    },
-    {
-      "severity": "HIGH",
-      "check": "meta_desc_length",
-      "page": "tony-football-academy-rwanda-gothia-cup-betting-uganda",
-      "detail": "Excerpt 191 chars (max 155)"
-    },
-    {
-      "severity": "HIGH",
-      "check": "meta_desc_length",
-      "page": "galaxy-discarded-keeper-sukazi-betting-tips-south-africa",
-      "detail": "Excerpt 173 chars (max 155)"
-    },
-    {
-      "severity": "HIGH",
-      "check": "meta_desc_length",
-      "page": "uds-fisu-world-cup-betting-tips-ghana",
-      "detail": "Excerpt 156 chars (max 155)"
-    },
-    {
-      "severity": "HIGH",
-      "check": "meta_desc_length",
-      "page": "kenya-tanzania-uganda-afcon-2027-opening-ceremonies-betting-tips",
-      "detail": "Excerpt 183 chars (max 155)"
-    },
-    {
-      "severity": "HIGH",
-      "check": "meta_desc_length",
-      "page": "trump-admin-pressure-fifa-betting-tips-nigeria",
-      "detail": "Excerpt 157 chars (max 155)"
-    },
-    {
-      "severity": "HIGH",
-      "check": "meta_desc_length",
-      "page": "burnham-man-city-list-bills-roussau-kentucky-prediction-markets",
-      "detail": "Excerpt 179 chars (max 155)"
-    },
     {
       "severity": "MEDIUM",
       "check": "potential_duplicate",
