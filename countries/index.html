@@ -369,7 +369,7 @@ function renderGrid(filter){
     const cd=COUNTRY_DATA[code];
     const bkCount=cd._liveCount||(BOOKS[code]||[]).length;
     const slug=CTY_SLUG[code]||code.toLowerCase();
-    return`<a class="cbox${code===_selectedCty?' sel':''}" href="../best-betting-in-${slug}/" onclick="event.preventDefault();selectCountry('${code}')">
+    return`<a class="cbox${code===_selectedCty?' sel':''}" href="../best-betting-in-${slug}/">
       <span class="cflag-icon">${cd.flag}</span>
       <div class="cnm">${cd.name}</div>
       <div class="ccur">${cd.currency}</div>
@@ -382,13 +382,8 @@ function renderGrid(filter){
 }
 
 function selectCountry(code){
-  _selectedCty=_selectedCty===code?null:code;
-  renderGrid();
-  renderDetail();
-  if(_selectedCty){
-    const el=document.getElementById('cty-detail');
-    if(el)el.scrollIntoView({behavior:'smooth',block:'nearest'});
-  }
+  const slug=CTY_SLUG[code]||code.toLowerCase();
+  window.location.href='../best-betting-in-'+slug+'/';
 }
 
 function renderDetail(){
