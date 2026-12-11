@@ -192,6 +192,17 @@ def seo_title(title: str, max_len: int = 60, suffix: str = "| SifuFinds") -> str
 # A complete sentence this long beats a mid-phrase cut (2026-10-03: a
 # word-boundary cut left "...value bets across top African bookmakers"
 # as "...and potential" when a full 107-char first sentence was available).
+THIN_NOINDEX_WORDS = 600
+
+
+def is_thin_post(post: dict) -> bool:
+    """English blog posts under THIN_NOINDEX_WORDS words render noindex,follow
+    until content_backfill.yml expands them, so Google's crawl budget goes to
+    substantive pages (GSC 2026-12-10: 0/45 sampled blog posts indexed)."""
+    body = post.get('body') or ''
+    return bool(body) and len(body.split()) < THIN_NOINDEX_WORDS
+
+
 MIN_SENTENCE_DESCRIPTION = 100
 
 

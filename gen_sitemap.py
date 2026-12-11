@@ -166,7 +166,7 @@ def classify(url: str):
 
     if path == '':
         return '1.0', 'daily'
-    if path in ('tips', 'tips/', 'casino', 'casino/', 'odds', 'odds/', 'blog', 'blog/'):
+    if path in ('tips', 'tips/', 'casino', 'casino/', 'odds', 'odds/', 'blog', 'blog/', 'leagues', 'leagues/'):
         return '0.9', 'hourly'
     if path.startswith('tips/world-cup-2026'):
         return '0.9', 'daily'
@@ -272,7 +272,7 @@ def collect_urls():
 
 
 CHILD_SITEMAPS = [
-    ('sitemap-core.xml',       lambda p: p in ('', 'tips', 'casino', 'odds', 'blog', 'countries',
+    ('sitemap-core.xml',       lambda p: p in ('', 'tips', 'casino', 'odds', 'leagues', 'blog', 'countries',
                                                 'bookmakers', 'betting', 'guides', 'bonuses',
                                                 'about', 'contact')),
     ('sitemap-countries.xml',  lambda p: p.startswith('countries/') or

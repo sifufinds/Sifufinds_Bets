@@ -42,6 +42,7 @@ STATE_PATH = Path(__file__).parent / "content_backfill_state.json"
 
 MIN_WORDS = 1000          # CLAUDE.md content standard
 BATCH_SIZE = 4             # posts expanded per run — keeps quality + API usage in check
+PRIORITY_WORDS = 700      # rewrite posts under this first (owner request 2026-12-11)
 MAX_ATTEMPTS = 3           # give up on a post after this many failed expansions
 
 # Formulaic AI-tell openers CLAUDE.md's Voice & Language Rules ban outright
@@ -123,7 +124,12 @@ def _pick_batch(posts: list, state: dict) -> list:
     candidates = []
     for post in posts:
         slug = post.get("slug", "")
-        if not slug or slug in state["processed"]:
+        if not slug:
+            continue
+        # A processed post whose body has since shrunk back under
+        # PRIORITY_WORDS (which covers the is_thin_post noindex threshold)
+        # must be re-queued, or a thin one stays noindexed forever.
+        if slug in state["processed"] and _word_count(post.get("body", "")) >= PRIORITY_WORDS:
             continue
         if state["attempts"].get(slug, 0) >= MAX_ATTEMPTS:
             continue
@@ -137,6 +143,9 @@ def _pick_batch(posts: list, state: dict) -> list:
         reverse=False,
     )
     candidates.sort(key=lambda p: p.get("featured", False), reverse=True)
+    # Posts under PRIORITY_WORDS jump the queue, shortest first (stable sort
+    # keeps the featured/recency order within each group).
+    candidates.sort(key=lambda p: min(_word_count(p.get("body", "")), PRIORITY_WORDS))
     return candidates[:BATCH_SIZE]
 
 
@@ -237,6 +246,9 @@ def run() -> int:
             "words_before": words_before,
             "words_after": words_after,
         }
+        # Failures before a success must not count against a later re-queue
+        # (a processed post can turn thin again and need another expansion).
+        state["attempts"].pop(slug, None)
         fixed += 1
         print(f"    ✓ expanded {words_before} → {words_after} words, FAQPage schema present")
 

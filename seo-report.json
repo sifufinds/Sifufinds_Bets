@@ -1,13 +1,49 @@
 {
   "date": "2026-12-11",
-  "total": 144,
+  "total": 150,
   "by_severity": {
     "CRITICAL": 0,
-    "HIGH": 0,
+    "HIGH": 6,
     "MEDIUM": 143,
     "INFO": 1
   },
   "issues": [
+    {
+      "severity": "HIGH",
+      "check": "title_length",
+      "page": "nigeria-vs-tanzania-betting-tips-super-falcons-friendly",
+      "detail": "Title 62 chars (max 60): 'Nigeria vs Tanzania Betting Tips: Super Falcons Friendly Guide'"
+    },
+    {
+      "severity": "HIGH",
+      "check": "title_length",
+      "page": "psl-turns-30-first-soweto-derby-betting-tips-south-africa",
+      "detail": "Title 68 chars (max 60): 'PSL Turns 30: First Soweto Derby Betting Tips & Bookmaker Comparison'"
+    },
+    {
+      "severity": "HIGH",
+      "check": "title_length",
+      "page": "can-feminine-handball-2026-congo-tanzania-betting-tips",
+      "detail": "Title 61 chars (max 60): 'CAN F\u00e9minine de Handball 2026: Congo vs Tanzania Betting Tips'"
+    },
+    {
+      "severity": "HIGH",
+      "check": "title_length",
+      "page": "gor-mahia-betting-tips-kenya-akonnor",
+      "detail": "Title 66 chars (max 60): 'Gor Mahia Betting Tips Kenya: Best BCLB Bookmakers & Akonnor Angle'"
+    },
+    {
+      "severity": "HIGH",
+      "check": "title_length",
+      "page": "black-queens-vs-haiti-2027-world-cup-betting-tips",
+      "detail": "Title 87 chars (max 60): '2027 Women\u2019s World Cup Play\u2011off: Black Queens vs Haiti \u2013 Betting Tips '"
+    },
+    {
+      "severity": "HIGH",
+      "check": "meta_desc_length",
+      "page": "thiago-silva-uefa-coaching-license-betting-tips-nigeria",
+      "detail": "Excerpt 174 chars (max 155)"
+    },
     {
       "severity": "MEDIUM",
       "check": "potential_duplicate",
