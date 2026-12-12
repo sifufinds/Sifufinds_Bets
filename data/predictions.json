@@ -1,47 +1,55 @@
 {
-  "updated": "2026-12-12T08:04:07.430350+00:00",
+  "updated": "2026-12-12T11:35:25.400376+00:00",
   "source": "predictz.com",
   "count": 70,
   "scrape_log": [
     {
       "page": "main",
-      "status": "ok",
-      "ts": "2026-12-12T08:04:07.430350+00:00"
+      "status": "error",
+      "error": "All scrapers failed for https://www.predictz.com/predictions/: firecrawl: HTTP Error 410: Gone",
+      "ts": "2026-12-12T11:35:25.400376+00:00"
     },
     {
       "page": "btts",
-      "status": "ok",
-      "ts": "2026-12-12T08:04:07.430350+00:00"
+      "status": "error",
+      "error": "All scrapers failed for https://www.predictz.com/predictions/today/both-teams-to-score/: firecrawl: HTTP Error 410: Gone",
+      "ts": "2026-12-12T11:35:25.400376+00:00"
     },
     {
       "page": "ou25",
-      "status": "ok",
-      "ts": "2026-12-12T08:04:07.430350+00:00"
+      "status": "error",
+      "error": "All scrapers failed for https://www.predictz.com/predictions/today/over-under-25-goals/: firecrawl: HTTP Error 410: Gone",
+      "ts": "2026-12-12T11:35:25.400376+00:00"
     },
     {
       "page": "bw",
-      "status": "ok",
-      "ts": "2026-12-12T08:04:07.430350+00:00"
+      "status": "error",
+      "error": "All scrapers failed for https://www.predictz.com/predictions/today/both-teams-to-score-and-win/: firecrawl: HTTP Error 410: Gone",
+      "ts": "2026-12-12T11:35:25.400376+00:00"
     },
     {
       "page": "score",
-      "status": "ok",
-      "ts": "2026-12-12T08:04:07.430350+00:00"
+      "status": "error",
+      "error": "All scrapers failed for https://www.predictz.com/predictions/today/correct-score/: firecrawl: HTTP Error 410: Gone",
+      "ts": "2026-12-12T11:35:25.400376+00:00"
     },
     {
       "page": "forebet_1x2",
-      "status": "ok",
-      "ts": "2026-12-12T08:04:07.430350+00:00"
+      "status": "error",
+      "error": "All scrapers failed for https://www.forebet.com/en/football-tips-and-predictions-for-today/predictions-1x2: firecrawl: HTTP Error 410: Gone",
+      "ts": "2026-12-12T11:35:25.400376+00:00"
     },
     {
       "page": "forebet_btts",
-      "status": "ok",
-      "ts": "2026-12-12T08:04:07.430350+00:00"
+      "status": "error",
+      "error": "All scrapers failed for https://www.forebet.com/en/football-tips-and-predictions-for-today/predictions-both-to-score: firecrawl: HTTP Error 410: Gone",
+      "ts": "2026-12-12T11:35:25.400376+00:00"
     },
     {
       "page": "forebet_ou",
-      "status": "ok",
-      "ts": "2026-12-12T08:04:07.430350+00:00"
+      "status": "error",
+      "error": "All scrapers failed for https://www.forebet.com/en/football-tips-and-predictions-for-today/predictions-under-over-goals: firecrawl: HTTP Error 410: Gone",
+      "ts": "2026-12-12T11:35:25.400376+00:00"
     }
   ],
   "predictions": [
