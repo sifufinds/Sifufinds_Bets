@@ -1,13 +1,109 @@
 {
-  "date": "2026-12-11",
-  "total": 144,
+  "date": "2026-12-12",
+  "total": 160,
   "by_severity": {
     "CRITICAL": 0,
-    "HIGH": 0,
-    "MEDIUM": 143,
+    "HIGH": 15,
+    "MEDIUM": 144,
     "INFO": 1
   },
   "issues": [
+    {
+      "severity": "HIGH",
+      "check": "title_length",
+      "page": "congo-morocco-2026-womens-handball-can-betting-tips",
+      "detail": "Title 65 chars (max 60): 'Congo vs Morocco 2026 Women\u2019s Handball CAN Betting Tips \u2013 Morocco'"
+    },
+    {
+      "severity": "HIGH",
+      "check": "title_length",
+      "page": "can-feminine-handball-2026-congo-vs-uganda-betting-tips",
+      "detail": "Title 65 chars (max 60): 'CAN F\u00e9minine Handball 2026 Betting Tips: Congo vs Uganda Analysis'"
+    },
+    {
+      "severity": "HIGH",
+      "check": "title_length",
+      "page": "can-feminine-handball-2026-congo-zambia-betting-tips",
+      "detail": "Title 76 chars (max 60): 'CAN F\u00e9minine Handball 2026: Congo vs Zambia Betting Tips & Zambia Book'"
+    },
+    {
+      "severity": "HIGH",
+      "check": "title_length",
+      "page": "libya-afcon-2031-2033-betting-tips-zimbabwe",
+      "detail": "Title 66 chars (max 60): 'Libya Afcon 2031/2033 Bid: Zimbabwe Betting Tips & Bookmaker Guide'"
+    },
+    {
+      "severity": "HIGH",
+      "check": "title_length",
+      "page": "libya-afcon-host-bid-2031-2033-betting-tips-mozambique",
+      "detail": "Title 70 chars (max 60): 'Libya bids host Afcon 2031 or 2033 betting tips for Mozambique bettors'"
+    },
+    {
+      "severity": "HIGH",
+      "check": "title_length",
+      "page": "can-feminine-de-handball-2026-congo-bat-betting-tips-egypt",
+      "detail": "Title 73 chars (max 60): 'Egypt vs Congo 2026 Handball Betting Guide \u2013 Tips, Odds & Best Bookmak'"
+    },
+    {
+      "severity": "HIGH",
+      "check": "title_length",
+      "page": "rwanda-tony-academy-gothia-cup-betting-tips-ivory-coast",
+      "detail": "Title 78 chars (max 60): 'Rwanda Tony Football Academy Gothia Cup 2027 Betting Tips for Ivory Co'"
+    },
+    {
+      "severity": "HIGH",
+      "check": "title_length",
+      "page": "libya-afcon-2031-2033-betting-tips-senegal",
+      "detail": "Title 61 chars (max 60): 'Libya AFCON 2031/2033 Odds & Senegal Betting Tips: 2024 Guide'"
+    },
+    {
+      "severity": "HIGH",
+      "check": "meta_desc_length",
+      "page": "congo-morocco-2026-womens-handball-can-betting-tips",
+      "detail": "Excerpt 174 chars (max 155)"
+    },
+    {
+      "severity": "HIGH",
+      "check": "meta_desc_length",
+      "page": "can-feminine-handball-2026-congo-vs-uganda-betting-tips",
+      "detail": "Excerpt 158 chars (max 155)"
+    },
+    {
+      "severity": "HIGH",
+      "check": "meta_desc_length",
+      "page": "can-feminine-handball-2026-congo-zambia-betting-tips",
+      "detail": "Excerpt 171 chars (max 155)"
+    },
+    {
+      "severity": "HIGH",
+      "check": "meta_desc_length",
+      "page": "libya-afcon-2031-2033-betting-tips-zimbabwe",
+      "detail": "Excerpt 172 chars (max 155)"
+    },
+    {
+      "severity": "HIGH",
+      "check": "meta_desc_length",
+      "page": "can-feminine-de-handball-2026-congo-bat-betting-tips-egypt",
+      "detail": "Excerpt 159 chars (max 155)"
+    },
+    {
+      "severity": "HIGH",
+      "check": "meta_desc_length",
+      "page": "rwanda-tony-academy-gothia-cup-betting-tips-ivory-coast",
+      "detail": "Excerpt 199 chars (max 155)"
+    },
+    {
+      "severity": "HIGH",
+      "check": "meta_desc_length",
+      "page": "libya-bids-host-afcon-2031-2033-betting-tips-cameroon",
+      "detail": "Excerpt 170 chars (max 155)"
+    },
+    {
+      "severity": "MEDIUM",
+      "check": "potential_duplicate",
+      "page": "rwanda-tony-academy-gothia-cup-betting-tips-ivory-coast",
+      "detail": "High title overlap (5 meaningful tokens) with 'rwanda-tony-football-academy-gothia-cup-2027-betting-tips-ethiopia' \u2014 consider noindex"
+    },
     {
       "severity": "MEDIUM",
       "check": "potential_duplicate",
