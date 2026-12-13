@@ -38,6 +38,8 @@ import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+from seo_meta import is_thin_post  # noqa: E402
 SITE_URL = "https://sifufinds.com"
 
 CRITICAL = "CRITICAL"
@@ -87,7 +89,7 @@ def _noindex_exclusions() -> set[str]:
             data = json.loads(posts_path.read_text())
             posts = data["posts"] if isinstance(data, dict) else data
             for p in posts:
-                if p.get("noindex") and p.get("slug"):
+                if (p.get("noindex") or is_thin_post(p)) and p.get("slug"):
                     excluded.add(f"blog/{p['slug']}/index.html")
         except Exception:
             pass

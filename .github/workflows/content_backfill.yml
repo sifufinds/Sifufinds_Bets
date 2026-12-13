@@ -19,7 +19,9 @@ name: Content Backfill — expand thin/no-FAQ blog posts
 
 on:
   schedule:
-    - cron: "15 0 * * *"
+    # Every 3h (was daily) to clear the backlog of posts under 700 words faster.
+    # A quota-exhausted run just fixes 0 posts; concurrency below serialises runs.
+    - cron: "15 */3 * * *"
   workflow_dispatch:
 
 concurrency:
