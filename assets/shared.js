@@ -1355,8 +1355,11 @@ function _adNode(a,slot){
   el.innerHTML=`${logo}<span class="sf-ad-main"><span class="sf-ad-top"><span class="sf-ad-lbl">${a.house?'Advertise':'Sponsored'}</span><strong>${_esc(a.advertiser)}</strong></span><span class="sf-ad-txt">${_esc(a.headline)}</span>${age}</span><a class="sf-ad-cta" href="${_esc(a.url)}" target="_blank" rel="noopener${a.house?'':' noreferrer sponsored'}">${_esc(a.cta||'Learn more')} →</a>`;
   return el;
 }
+// shared.css holds a page_banner-sized gap under #hbrands until body gets
+// .sf-ad-ready, so inserting the banner swaps gap for box with no layout shift.
+function _adReady(){document.body.classList.add('sf-ad-ready');}
 function renderAds(){
-  if(!_AD_JSON_URL)return;
+  if(!_AD_JSON_URL){_adReady();return;}
   fetch(_AD_JSON_URL).then(r=>r.ok?r.json():null).then(d=>{
     const cty=getCurrentCountry(),all=(d&&d.placements)||[];
     // House ad: shown only while no paid ad is active for a slot. Not a paid
@@ -1374,11 +1377,12 @@ function renderAds(){
       if(anchor&&anchor.parentNode)anchor.parentNode.insertBefore(el,anchor.nextSibling);
       else document.body.insertBefore(el,document.body.firstChild);
     }
+    _adReady();
     document.querySelectorAll('[data-ad-slot]').forEach(box=>{
       const slot=box.getAttribute('data-ad-slot'),a=pick(slot);
       if(a)box.appendChild(_adNode(a,slot));
     });
-  }).catch(()=>{});
+  }).catch(_adReady);
 }
 document.addEventListener('DOMContentLoaded',renderAds);
 

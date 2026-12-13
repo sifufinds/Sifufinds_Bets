@@ -2009,3 +2009,8 @@ While following up on the blog-pipeline work above (checking whether the 3-5 pos
 ### 2026-12-11 — Content Backfill: posts under 700 words rewritten first
 - **Owner request:** every blog post under 700 words gets rewritten and republished. `agent_content_backfill.py` `PRIORITY_WORDS = 700` sorts those to the front of the queue, shortest first, and re-queues already-processed posts that have fallen back under 700. A success now clears the slug's `attempts` count, so a re-queued post gets the full `MAX_ATTEMPTS`.
 - `content_backfill.yml` runs every 3h (`15 */3 * * *`, was daily) at 4 posts/run. 548 posts were under 700 words on 2026-12-11. A Groq-quota-exhausted run fixes 0 posts and the next run retries.
+
+### 2026-12-13 — /tips/ CLS 0.25–0.32 fixed (Code Patterns / Errors to Never Repeat)
+- Two causes, both measured with a local PerformanceObserver layout-shift probe: (1) `renderAds()` in `assets/shared.js` inserts the page_banner (90px + 10px margins) under `#hbrands` after a fetch, pushing the whole page down; (2) `#pred-cards` on `/tips/` starts empty, so the FAQ `.cbox2` renders above the fold and is pushed down once predictions load.
+- Fix: `shared.css` reserves `margin-bottom:110px` (120px ≤760px) under `#hbrands` until `body.sf-ad-ready`, which `shared.js` sets when the banner is inserted, when there is no ad JSON, or when the fetch fails; `tips/index.html` gives `#pred-cards{min-height:100vh}`. Local desktop CLS went 0.29 → 0; mobile 0. Any new async block inserted above the fold must reserve its height first.
+- Still open: `/odds/` `.op-ext-sites` shifts ~0.21 locally when odds load late.

@@ -195,6 +195,8 @@
 .pred-update{font-size:11px;color:rgba(255,255,255,.5);margin-top:6px}
 
 /* ── Loading / empty states ──────────────────────────────────────────────── */
+/* CLS guard: keep the FAQ below the fold while predictions load (PSI CLS 0.25) */
+#pred-cards{min-height:100vh}
 .pred-loading{text-align:center;padding:40px 20px;color:#888;font-size:14px}
 .pred-spinner{display:inline-block;width:32px;height:32px;border:3px solid #e8e8e8;border-top-color:var(--g);border-radius:50%;animation:spin .8s linear infinite;margin-bottom:12px}
 @keyframes spin{to{transform:rotate(360deg)}}

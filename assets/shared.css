@@ -436,6 +436,9 @@ select.csel option{color:#222;background:#fff}
 .sf-ad-cta{flex:0 0 auto;background:#fff;color:#111;font-weight:800;font-size:13px;border-radius:6px;padding:9px 14px;text-decoration:none;white-space:nowrap;transition:transform .15s}
 .sf-ad-cta:hover,.sf-ad-cta:focus-visible{transform:translateY(-1px);outline:2px solid #fff;outline-offset:2px}
 .sf-ad-blog_inline{margin:24px auto}
+/* CLS guard (2026-12-13): reserve the page_banner (90px desktop / 100px mobile + 10px margins) under #hbrands until shared.js inserts it; PSI /tips/ CLS 0.26 came from this 110px push */
+body:not(.sf-ad-ready) #hbrands{margin-bottom:110px}
+@media(max-width:760px){body:not(.sf-ad-ready) #hbrands{margin-bottom:120px}}
 .sf-ad-blog_sidebar{flex-direction:column;align-items:flex-start;height:auto;max-width:240px;padding:14px;margin:0;position:sticky;top:90px}
 .sf-ad-blog_sidebar .sf-ad-txt{white-space:normal}
 .sf-ad-slot-side{display:none}
