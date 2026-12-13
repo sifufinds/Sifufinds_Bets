@@ -12,7 +12,7 @@ import os, json, re, zlib, html, unicodedata
 import urllib.parse
 from datetime import datetime, timezone
 from urllib.parse import quote as urlquote
-from seo_meta import seo_title, seo_meta_description, strip_dangling_words  # noqa: E402
+from seo_meta import seo_title, seo_meta_description, strip_dangling_words, is_thin_post  # noqa: E402
 
 BASE = os.path.dirname(os.path.abspath(__file__))
 POSTS_JSON = os.path.join(BASE, 'blog', 'posts.json')
@@ -1964,7 +1964,7 @@ def build_post_page(post: dict, locale: str = 'en', translations: dict | None = 
     # translations but its noindex target, bet9ja-vs-sportybet-nigeria-2026,
     # had none — cascading noindex would have deindexed the only fr/de
     # coverage of that topic with no replacement, not fixed a duplicate).
-    noindex = post.get('noindex', False) if locale == 'en' else False
+    noindex = (post.get('noindex', False) or is_thin_post(post)) if locale == 'en' else False
     canonical_href = canonical_override if canonical_override else canonical
     robots_content = ('noindex, follow' if noindex
                       else 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1')
