@@ -2900,31 +2900,39 @@
     "Nigerian fighters win $300,000 after sweeping PFL Africa betting tips Nigeria": {
       "slug": "nigerian-fighters-win-300k-pfl-africa-betting-tips",
       "posted_at": "2026-12-13T18:45:09.741933+00:00"
+    },
+    "European Cross Country Championships betting tips Ghana": {
+      "slug": "european-cross-country-championships-betting-tips-ghana",
+      "posted_at": "2026-12-13T20:45:15.139575+00:00"
+    },
+    "Fiery Mbuthuma after Final 'People don't like me betting tips South Africa": {
+      "slug": "fiery-mbuthuma-final-betting-tips-south-africa",
+      "posted_at": "2026-12-13T20:46:07.178087+00:00"
     }
   },
   "last_run": {
-    "checked_at": "2026-12-13T18:46:15.849342+00:00",
-    "candidates_available": 290,
+    "checked_at": "2026-12-13T20:46:59.652156+00:00",
+    "candidates_available": 289,
     "attempted": 3,
-    "written": 1,
+    "written": 2,
     "attempts": [
-      {
-        "keyword": "Nigerian fighters win $300,000 after sweeping PFL Africa betting tips Nigeria",
-        "country": "Nigeria",
-        "result": "written",
-        "slug": "nigerian-fighters-win-300k-pfl-africa-betting-tips"
-      },
       {
         "keyword": "European Cross Country Championships betting tips Ghana",
         "country": "Ghana",
-        "result": "failed",
-        "reason": "quality_gate: final line was 'Rain or heavy mud usually benefits East African runners, while dry, firm ground can give an advantage to European athletes who train on similar surfaces. Adjust your selections accordingly.', must be exactly '*18+ | Bet Responsibly | T&Cs Apply*'"
+        "result": "written",
+        "slug": "european-cross-country-championships-betting-tips-ghana"
       },
       {
         "keyword": "Fiery Mbuthuma after Final 'People don't like me betting tips South Africa",
         "country": "South Africa",
+        "result": "written",
+        "slug": "fiery-mbuthuma-final-betting-tips-south-africa"
+      },
+      {
+        "keyword": "CAN 2025 Pape Thiaw raconte la scène choc betting tips Tanzania",
+        "country": "Tanzania",
         "result": "failed",
-        "reason": "json_parse_error: Extra data: line 9 column 1 (char 485)"
+        "reason": "json_parse_error: Extra data: line 9 column 1 (char 407)"
       }
     ]
   }
