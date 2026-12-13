@@ -2896,31 +2896,35 @@
     "Coupe CAF sur quelle chaîne suivre CR Belouizdad betting tips Tanzania": {
       "slug": "coupe-caf-chaine-cr-belouizdad-tanzania",
       "posted_at": "2026-12-13T07:39:44.918241+00:00"
+    },
+    "Nigerian fighters win $300,000 after sweeping PFL Africa betting tips Nigeria": {
+      "slug": "nigerian-fighters-win-300k-pfl-africa-betting-tips",
+      "posted_at": "2026-12-13T18:45:09.741933+00:00"
     }
   },
   "last_run": {
-    "checked_at": "2026-12-13T07:41:03.969182+00:00",
-    "candidates_available": 285,
+    "checked_at": "2026-12-13T18:46:15.849342+00:00",
+    "candidates_available": 290,
     "attempted": 3,
     "written": 1,
     "attempts": [
       {
-        "keyword": "Coupe CAF sur quelle chaîne suivre CR Belouizdad betting tips Tanzania",
-        "country": "Tanzania",
+        "keyword": "Nigerian fighters win $300,000 after sweeping PFL Africa betting tips Nigeria",
+        "country": "Nigeria",
         "result": "written",
-        "slug": "coupe-caf-chaine-cr-belouizdad-tanzania"
+        "slug": "nigerian-fighters-win-300k-pfl-africa-betting-tips"
       },
       {
-        "keyword": "Coupe CAF sur quelle chaîne suivre CR Belouizdad betting tips Egypt",
-        "country": "Egypt",
+        "keyword": "European Cross Country Championships betting tips Ghana",
+        "country": "Ghana",
         "result": "failed",
-        "reason": "quality_gate: final line was 'All listed bookmakers accept Vodafone Cash Egypt, and Melbet also supports Orange Money Egypt. Deposits are processed instantly, but you must meet the minimum deposit amount of EGP 10.', must be exactly '*18+ | Bet Responsibly | T&Cs Apply*'"
+        "reason": "quality_gate: final line was 'Rain or heavy mud usually benefits East African runners, while dry, firm ground can give an advantage to European athletes who train on similar surfaces. Adjust your selections accordingly.', must be exactly '*18+ | Bet Responsibly | T&Cs Apply*'"
       },
       {
-        "keyword": "Coupe CAF sur quelle chaîne suivre CR Belouizdad betting tips Morocco",
-        "country": "Morocco",
+        "keyword": "Fiery Mbuthuma after Final 'People don't like me betting tips South Africa",
+        "country": "South Africa",
         "result": "failed",
-        "reason": "quality_gate: final line was 'For WinWinBet Maroc and Melbet Maroc you must use the promo code **SIFUKAI**.  BetWinner Maroc requires the code **WBONUS1**.  PMU Maroc does not require a code for its standard bonus.', must be exactly '*18+ | Bet Responsibly | T&Cs Apply*'"
+        "reason": "json_parse_error: Extra data: line 9 column 1 (char 485)"
       }
     ]
   }
