@@ -30,6 +30,7 @@ concurrency:
 
 permissions:
   contents: write
+  actions: write   # lets the final step dispatch deploy_hostinger.yml (was HTTP 403)
 
 jobs:
   backfill:
