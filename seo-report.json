@@ -1,13 +1,19 @@
 {
   "date": "2026-12-13",
-  "total": 145,
+  "total": 146,
   "by_severity": {
     "CRITICAL": 0,
-    "HIGH": 0,
+    "HIGH": 1,
     "MEDIUM": 144,
     "INFO": 1
   },
   "issues": [
+    {
+      "severity": "HIGH",
+      "check": "title_length",
+      "page": "nigerian-fighters-win-300k-pfl-africa-betting-tips",
+      "detail": "Title 86 chars (max 60): 'Nigerian fighters win $300,000 \u2013 Best PFL Africa betting tips & top Ni'"
+    },
     {
       "severity": "MEDIUM",
       "check": "potential_duplicate",
