@@ -1,30 +1,18 @@
 {
-  "date": "2026-12-13",
-  "total": 148,
+  "date": "2026-12-14",
+  "total": 146,
   "by_severity": {
     "CRITICAL": 0,
-    "HIGH": 3,
-    "MEDIUM": 144,
+    "HIGH": 0,
+    "MEDIUM": 145,
     "INFO": 1
   },
   "issues": [
     {
-      "severity": "HIGH",
-      "check": "title_length",
-      "page": "european-cross-country-championships-betting-tips-ghana",
-      "detail": "Title 84 chars (max 60): 'European Cross Country Championships betting tips Ghana \u2013 Best offers '"
-    },
-    {
-      "severity": "HIGH",
-      "check": "title_length",
-      "page": "nigerian-fighters-win-300k-pfl-africa-betting-tips",
-      "detail": "Title 86 chars (max 60): 'Nigerian fighters win $300,000 \u2013 Best PFL Africa betting tips & top Ni'"
-    },
-    {
-      "severity": "HIGH",
-      "check": "meta_desc_length",
-      "page": "fiery-mbuthuma-final-betting-tips-south-africa",
-      "detail": "Excerpt 181 chars (max 155)"
+      "severity": "MEDIUM",
+      "check": "potential_duplicate",
+      "page": "can-2025-pape-thiaw-raconte-la-scene-choc-betting-tips-zambia",
+      "detail": "High title overlap (5 meaningful tokens) with 'can-2025-pape-thiaw-raconte-la-scene-choc-betting-tips-uganda' \u2014 consider noindex"
     },
     {
       "severity": "MEDIUM",
