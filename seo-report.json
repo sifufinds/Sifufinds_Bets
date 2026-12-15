@@ -1,13 +1,31 @@
 {
-  "date": "2026-12-14",
-  "total": 146,
+  "date": "2026-12-15",
+  "total": 149,
   "by_severity": {
     "CRITICAL": 0,
     "HIGH": 0,
-    "MEDIUM": 145,
+    "MEDIUM": 148,
     "INFO": 1
   },
   "issues": [
+    {
+      "severity": "MEDIUM",
+      "check": "potential_duplicate",
+      "page": "coupe-caf-sur-quelle-chaine-suivre-cr-belouizdad-betting-tips-morocco",
+      "detail": "High title overlap (5 meaningful tokens) with 'coupe-caf-chaine-cr-belouizdad-tanzania' \u2014 consider noindex"
+    },
+    {
+      "severity": "MEDIUM",
+      "check": "potential_duplicate",
+      "page": "can-2025-pape-thiaw-scene-choc-betting-tips-cameroon",
+      "detail": "High title overlap (5 meaningful tokens) with 'can-2025-pape-thiaw-raconte-la-scene-choc-betting-tips-zambia' \u2014 consider noindex"
+    },
+    {
+      "severity": "MEDIUM",
+      "check": "potential_duplicate",
+      "page": "can-2025-pape-thiaw-scene-choc-betting-tips-cameroon",
+      "detail": "High title overlap (5 meaningful tokens) with 'can-2025-pape-thiaw-raconte-la-scene-choc-betting-tips-uganda' \u2014 consider noindex"
+    },
     {
       "severity": "MEDIUM",
       "check": "potential_duplicate",
