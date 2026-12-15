@@ -2948,31 +2948,35 @@
     "Coupe CAF sur quelle chaîne suivre CR Belouizdad betting tips Morocco": {
       "slug": "coupe-caf-sur-quelle-chaine-suivre-cr-belouizdad-betting-tips-morocco",
       "posted_at": "2026-12-14T13:09:25.888762+00:00"
+    },
+    "Senegal teenager joins Osimhen U-17 World Cup Golden betting tips Nigeria": {
+      "slug": "senegal-teen-osimhen-u17-golden-tips-nigeria",
+      "posted_at": "2026-12-15T07:16:24.869734+00:00"
     }
   },
   "last_run": {
-    "checked_at": "2026-12-14T13:09:31.443078+00:00",
-    "candidates_available": 279,
+    "checked_at": "2026-12-15T07:18:34.658052+00:00",
+    "candidates_available": 285,
     "attempted": 3,
-    "written": 2,
+    "written": 1,
     "attempts": [
       {
-        "keyword": "CAN 2025 Pape Thiaw raconte la scène choc betting tips Mozambique",
-        "country": "Mozambique",
+        "keyword": "Senegal teenager joins Osimhen U-17 World Cup Golden betting tips Nigeria",
+        "country": "Nigeria",
+        "result": "written",
+        "slug": "senegal-teen-osimhen-u17-golden-tips-nigeria"
+      },
+      {
+        "keyword": "Tack Rack lifts Moi Cup Gilgil betting tips Kenya",
+        "country": "Kenya",
         "result": "failed",
-        "reason": "quality_gate: final line was 'Melbet provides the most responsive live‑betting feed, updating odds every second. 1xBet and Paripesa also offer live markets, but occasional latency can occur on slower connections.', must be exactly '*18+ | Bet Responsibly | T&Cs Apply*'"
+        "reason": "quality_gate: final line was 'WinWinBet advertises a Curaçao licence, which is not verified by the BCLB. The bonus amount and minimum deposit also vary, so local bettors often prefer BCLB‑licensed operators for greater security.', must be exactly '*18+ | Bet Responsibly | T&Cs Apply*'"
       },
       {
-        "keyword": "Coupe CAF sur quelle chaîne suivre CR Belouizdad betting tips Egypt",
-        "country": "Egypt",
-        "result": "written",
-        "slug": "caf-cup-cr-belouizdad-betting-tips-egypt"
-      },
-      {
-        "keyword": "Coupe CAF sur quelle chaîne suivre CR Belouizdad betting tips Morocco",
-        "country": "Morocco",
-        "result": "written",
-        "slug": "coupe-caf-sur-quelle-chaine-suivre-cr-belouizdad-betting-tips-morocco"
+        "keyword": "Coach Wilson rues Vision FC's dropped points against betting tips Ghana",
+        "country": "Ghana",
+        "result": "failed",
+        "reason": "quality_gate: only 958 words (minimum 1000); fewer than 3 '### ' FAQ question headings found"
       }
     ]
   }
