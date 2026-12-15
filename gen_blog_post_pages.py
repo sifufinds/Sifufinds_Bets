@@ -1816,6 +1816,73 @@ def inject_contextual_links(body_html: str, post: dict) -> str:
     return body_html
 
 
+# ── BETTING BRAINIAC CONTEXTUAL EDITORIAL LINK ────────────────────────────────
+# Every new English post gets ONE natural in-body link to the most relevant
+# Betting Brainiac explainer (rule recorded in CLAUDE.md, 2026-12-14). The
+# anchor is the post's own wording (varied by construction). The slug must
+# exist in https://bettingbrainiac.com/sitemap.xml. Most specific topic first.
+_BB_POST = 'https://bettingbrainiac.com/blog-post/?post='
+BRAINIAC_TOPIC_LINKS = [
+    ('implied probability', 'understanding-implied-probability-football-odds'),
+    ('wagering requirement', 'betting-offer-terms-wagering-requirements-min-odds-football-explained'),
+    ('self-exclusion', 'responsible-gambling-tools-deposit-limits-time-outs-self-exclusion'),
+    ('deposit limit', 'responsible-gambling-tools-deposit-limits-time-outs-self-exclusion'),
+    ('bankroll', 'bankroll-management-football-betting-simple-staking-rules'),
+    ('accumulator', 'how-bookmakers-price-accumulators-multiple-bets-football-explained'),
+    ('decimal odds', 'how-to-read-football-betting-odds-fractional-decimal-explained'),
+    ('fractional odds', 'how-to-read-football-betting-odds-fractional-decimal-explained'),
+    ('odds format', 'understanding-football-betting-odds-formats'),
+]
+_BB_FALLBACK_SLUG = 'how-to-read-football-betting-odds-fractional-decimal-explained'
+_BB_FALLBACK_TEXTS = [
+    ('New to reading prices? This explainer on {a} covers the basics.', 'how football odds are read'),
+    ('If the numbers are unfamiliar, see {a} for a plain-language walkthrough.', 'fractional and decimal odds explained'),
+    ('For more on how prices work, read {a}.', 'how bookmaker odds work'),
+]
+
+
+def inject_brainiac_link(body_html: str, post: dict, locale: str = 'en') -> str:
+    """Insert exactly one contextual Betting Brainiac editorial link (English posts only).
+
+    Links the first natural occurrence of a topical keyword (outside any tag or
+    existing link); if the body has none, appends one short further-reading
+    sentence. Never touches a body that already links to a Betting Brainiac
+    explainer. The auto-injected resources-box reference is separate and stays.
+    """
+    if locale != 'en' or 'bettingbrainiac.com/blog-post' in body_html:
+        return body_html
+    lower = body_html.lower()
+    # Rank topics by how often the post mentions them (ties: list order), so the
+    # link points at what the article is actually about, not a passing mention.
+    ranked = sorted(
+        enumerate(BRAINIAC_TOPIC_LINKS),
+        key=lambda item: (-lower.count(item[1][0]), item[0]),
+    )
+    for _, (keyword, slug) in ranked:
+        start = 0
+        while True:
+            idx = lower.find(keyword, start)
+            if idx == -1:
+                break
+            before = body_html[:idx]
+            in_tag = before.rfind('<') > before.rfind('>')
+            in_link = before.count('<a ') > before.count('</a>')
+            in_heading = (
+                max((m.start() for m in re.finditer(r'<h[1-6][\s>]', before)), default=-1)
+                > max((m.start() for m in re.finditer(r'</h[1-6]>', before)), default=-1)
+            )
+            if not in_tag and not in_link and not in_heading:
+                end = idx + len(keyword)
+                while end < len(body_html) and body_html[end].isalpha():
+                    end += 1  # never split a word ("requirement" + "s")
+                link = f'<a href="{_BB_POST}{slug}" target="_blank" rel="noopener">{body_html[idx:end]}</a>'
+                return body_html[:idx] + link + body_html[end:]
+            start = idx + len(keyword)
+    template, anchor = _BB_FALLBACK_TEXTS[sum(map(ord, post.get('slug', ''))) % len(_BB_FALLBACK_TEXTS)]
+    link = f'<a href="{_BB_POST}{_BB_FALLBACK_SLUG}" target="_blank" rel="noopener">{anchor}</a>'
+    return body_html + '\n<p>' + template.format(a=link) + '</p>'
+
+
 # Global post list populated by main() before generation
 _ALL_POSTS: list = []
 
@@ -1876,6 +1943,7 @@ def build_post_page(post: dict, locale: str = 'en', translations: dict | None = 
     body_html = markdown_to_html(body_md)
     body_html = inject_contextual_links(body_html, post)
     body_html = inject_external_links(body_html)
+    body_html = inject_brainiac_link(body_html, post, locale)
     # A review post's banner must feature only the brand actually being
     # reviewed (owner direction) — never a generic default. Every other post
     # (news, tips, guides) defaults to a 22Bet offer banner. Either default
