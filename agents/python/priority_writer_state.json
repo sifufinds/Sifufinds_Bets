@@ -2952,31 +2952,39 @@
     "Senegal teenager joins Osimhen U-17 World Cup Golden betting tips Nigeria": {
       "slug": "senegal-teen-osimhen-u17-golden-tips-nigeria",
       "posted_at": "2026-12-15T07:16:24.869734+00:00"
+    },
+    "Coach Wilson rues Vision FC's dropped points against betting tips Ghana": {
+      "slug": "coach-wilson-vision-fc-dropped-points-betting-tips-ghana",
+      "posted_at": "2026-12-15T09:17:18.603822+00:00"
+    },
+    "Pirates' forgotten man shares derby decision shock betting tips South Africa": {
+      "slug": "pirates-forgotten-man-derby-betting-tips-south-africa",
+      "posted_at": "2026-12-15T09:17:33.740153+00:00"
     }
   },
   "last_run": {
-    "checked_at": "2026-12-15T07:18:34.658052+00:00",
-    "candidates_available": 285,
+    "checked_at": "2026-12-15T09:17:37.817142+00:00",
+    "candidates_available": 284,
     "attempted": 3,
-    "written": 1,
+    "written": 2,
     "attempts": [
-      {
-        "keyword": "Senegal teenager joins Osimhen U-17 World Cup Golden betting tips Nigeria",
-        "country": "Nigeria",
-        "result": "written",
-        "slug": "senegal-teen-osimhen-u17-golden-tips-nigeria"
-      },
       {
         "keyword": "Tack Rack lifts Moi Cup Gilgil betting tips Kenya",
         "country": "Kenya",
         "result": "failed",
-        "reason": "quality_gate: final line was 'WinWinBet advertises a Curaçao licence, which is not verified by the BCLB. The bonus amount and minimum deposit also vary, so local bettors often prefer BCLB‑licensed operators for greater security.', must be exactly '*18+ | Bet Responsibly | T&Cs Apply*'"
+        "reason": "quality_gate: found a heading with 4+ '#' characters — FAQ questions must use exactly '### '; final line was 'M‑Pesa provides the instantest deposit experience. All three top operators – SportPesa, 1xBet and 22Bet – accept M‑Pesa and credit the account within seconds.', must be exactly '*18+ | Bet Responsibly | T&Cs Apply*'"
       },
       {
         "keyword": "Coach Wilson rues Vision FC's dropped points against betting tips Ghana",
         "country": "Ghana",
-        "result": "failed",
-        "reason": "quality_gate: only 958 words (minimum 1000); fewer than 3 '### ' FAQ question headings found"
+        "result": "written",
+        "slug": "coach-wilson-vision-fc-dropped-points-betting-tips-ghana"
+      },
+      {
+        "keyword": "Pirates' forgotten man shares derby decision shock betting tips South Africa",
+        "country": "South Africa",
+        "result": "written",
+        "slug": "pirates-forgotten-man-derby-betting-tips-south-africa"
       }
     ]
   }
