@@ -1,49 +1,13 @@
 {
   "date": "2026-12-16",
-  "total": 155,
+  "total": 149,
   "by_severity": {
     "CRITICAL": 0,
-    "HIGH": 6,
+    "HIGH": 0,
     "MEDIUM": 148,
     "INFO": 1
   },
   "issues": [
-    {
-      "severity": "HIGH",
-      "check": "title_length",
-      "page": "osimhen-quashes-transfer-speculation-betting-tips-nigeria",
-      "detail": "Title 63 chars (max 60): 'Osimhen Quashes Transfer Speculation \u2013 Betting Tips for Nigeria'"
-    },
-    {
-      "severity": "HIGH",
-      "check": "title_length",
-      "page": "boxer-khelif-wins-first-fight-betting-tips-kenya",
-      "detail": "Title 69 chars (max 60): 'Boxer Khelif wins first fight \u2013 betting tips & best Kenyan bookmakers'"
-    },
-    {
-      "severity": "HIGH",
-      "check": "title_length",
-      "page": "ghana-premier-league-kotoko-officiating-controversy-betting-guide",
-      "detail": "Title 71 chars (max 60): 'Ghana Premier League Kotoko Controversy: Betting Tips & Bookmaker Guid'"
-    },
-    {
-      "severity": "HIGH",
-      "check": "meta_desc_length",
-      "page": "osimhen-quashes-transfer-speculation-betting-tips-nigeria",
-      "detail": "Excerpt 159 chars (max 155)"
-    },
-    {
-      "severity": "HIGH",
-      "check": "meta_desc_length",
-      "page": "boxer-khelif-wins-first-fight-betting-tips-kenya",
-      "detail": "Excerpt 169 chars (max 155)"
-    },
-    {
-      "severity": "HIGH",
-      "check": "meta_desc_length",
-      "page": "ghana-premier-league-kotoko-officiating-controversy-betting-guide",
-      "detail": "Excerpt 176 chars (max 155)"
-    },
     {
       "severity": "MEDIUM",
       "check": "potential_duplicate",
