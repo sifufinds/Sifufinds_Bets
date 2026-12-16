@@ -3024,31 +3024,39 @@
     "PSG vs Mamelodi Sundowns betting tips Uganda": {
       "slug": "psg-vs-mamelodi-sundowns-betting-tips-uganda",
       "posted_at": "2026-12-16T19:02:59.236615+00:00"
+    },
+    "AFCON stadium '97% complete' betting tips South Africa": {
+      "slug": "afcon-stadium-97-complete-betting-tips-south-africa",
+      "posted_at": "2026-12-16T22:54:22.730788+00:00"
+    },
+    "PSG vs Mamelodi Sundowns betting tips Zambia": {
+      "slug": "psg-vs-mamelodi-sundowns-betting-tips-zambia",
+      "posted_at": "2026-12-16T22:54:40.622278+00:00"
     }
   },
   "last_run": {
-    "checked_at": "2026-12-16T19:03:02.470490+00:00",
-    "candidates_available": 278,
+    "checked_at": "2026-12-16T22:55:33.370125+00:00",
+    "candidates_available": 276,
     "attempted": 3,
     "written": 2,
     "attempts": [
       {
         "keyword": "AFCON stadium '97% complete' betting tips South Africa",
         "country": "South Africa",
+        "result": "written",
+        "slug": "afcon-stadium-97-complete-betting-tips-south-africa"
+      },
+      {
+        "keyword": "PSG vs Mamelodi Sundowns betting tips Zambia",
+        "country": "Zambia",
+        "result": "written",
+        "slug": "psg-vs-mamelodi-sundowns-betting-tips-zambia"
+      },
+      {
+        "keyword": "PSG vs Mamelodi Sundowns betting tips Ethiopia",
+        "country": "Ethiopia",
         "result": "failed",
-        "reason": "quality_gate: final line was 'FairPari’s bonus must be rolled over five times within the standard promotional period. BetWinner and Melbet each give 30 days to fulfil a 5x rollover on the combined deposit and bonus.', must be exactly '*18+ | Bet Responsibly | T&Cs Apply*'"
-      },
-      {
-        "keyword": "PSG vs Mamelodi Sundowns betting tips Morocco",
-        "country": "Morocco",
-        "result": "written",
-        "slug": "psg-mamelodi-sundowns-betting-tips-morocco"
-      },
-      {
-        "keyword": "PSG vs Mamelodi Sundowns betting tips Uganda",
-        "country": "Uganda",
-        "result": "written",
-        "slug": "psg-vs-mamelodi-sundowns-betting-tips-uganda"
+        "reason": "json_parse_error: Extra data: line 9 column 1 (char 381)"
       }
     ]
   }
