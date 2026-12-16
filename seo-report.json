@@ -1,13 +1,25 @@
 {
-  "date": "2026-12-15",
-  "total": 149,
+  "date": "2026-12-16",
+  "total": 151,
   "by_severity": {
     "CRITICAL": 0,
-    "HIGH": 0,
+    "HIGH": 2,
     "MEDIUM": 148,
     "INFO": 1
   },
   "issues": [
+    {
+      "severity": "HIGH",
+      "check": "meta_desc_length",
+      "page": "celtic-kasper-hogh-record-transfer-premier-league-betting",
+      "detail": "Excerpt 199 chars (max 155)"
+    },
+    {
+      "severity": "HIGH",
+      "check": "meta_desc_length",
+      "page": "celtic-record-hogh-transfer-premier-league-impact",
+      "detail": "Excerpt 190 chars (max 155)"
+    },
     {
       "severity": "MEDIUM",
       "check": "potential_duplicate",
