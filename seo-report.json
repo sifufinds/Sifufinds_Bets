@@ -1,30 +1,18 @@
 {
   "date": "2026-12-17",
-  "total": 152,
+  "total": 150,
   "by_severity": {
     "CRITICAL": 0,
-    "HIGH": 3,
-    "MEDIUM": 148,
+    "HIGH": 0,
+    "MEDIUM": 149,
     "INFO": 1
   },
   "issues": [
     {
-      "severity": "HIGH",
-      "check": "title_length",
-      "page": "smith-injury-palmer-form-sport-news",
-      "detail": "Title 65 chars (max 60): 'Smith Injury & Palmer Form: Cricket & Football News You Must Know'"
-    },
-    {
-      "severity": "HIGH",
-      "check": "title_length",
-      "page": "senegal-walkoff-fallout-saaf-court-betting",
-      "detail": "Title 82 chars (max 60): 'Senegal Walk\u2011Off Fallout and SAFA Court Ruling: Betting Angles for Afr'"
-    },
-    {
-      "severity": "HIGH",
-      "check": "meta_desc_length",
-      "page": "senegal-walkoff-fallout-saaf-court-betting",
-      "detail": "Excerpt 174 chars (max 155)"
+      "severity": "MEDIUM",
+      "check": "potential_duplicate",
+      "page": "nigeria-players-permanent-status-dawule-baba-memorial-betting-tips-zimbabwe",
+      "detail": "High title overlap (8 meaningful tokens) with 'nigeria-players-seek-permanent-status-dawule-baba-memorial-betting-tips-cameroon' \u2014 consider noindex"
     },
     {
       "severity": "MEDIUM",
