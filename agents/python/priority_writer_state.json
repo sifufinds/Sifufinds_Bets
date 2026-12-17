@@ -3128,31 +3128,39 @@
     "Nigeria Players Seek Permanent Status Dawule Baba Memorial betting tips Mozambique": {
       "slug": "dawule-baba-memorial-betting-tips-mozambique",
       "posted_at": "2026-12-17T19:32:17.104703+00:00"
+    },
+    "Africa 2026 Year Review - Sundowns' African Glory, betting tips Senegal": {
+      "slug": "africa-2026-review-sundowns-african-glory-betting-tips-senegal",
+      "posted_at": "2026-12-17T21:31:27.735477+00:00"
+    },
+    "Nigeria Marseille Coach Genesio Hails Super Eagles' Nnadi betting tips Morocco": {
+      "slug": "nnadi-marseille-hype-morocco-betting-tips",
+      "posted_at": "2026-12-17T21:31:44.902308+00:00"
     }
   },
   "last_run": {
-    "checked_at": "2026-12-17T19:32:20.687929+00:00",
-    "candidates_available": 258,
+    "checked_at": "2026-12-17T21:32:14.206204+00:00",
+    "candidates_available": 256,
     "attempted": 3,
     "written": 2,
     "attempts": [
       {
         "keyword": "Africa 2026 Year Review - Sundowns' African Glory, betting tips Senegal",
         "country": "Senegal",
+        "result": "written",
+        "slug": "africa-2026-review-sundowns-african-glory-betting-tips-senegal"
+      },
+      {
+        "keyword": "Nigeria Marseille Coach Genesio Hails Super Eagles' Nnadi betting tips Morocco",
+        "country": "Morocco",
+        "result": "written",
+        "slug": "nnadi-marseille-hype-morocco-betting-tips"
+      },
+      {
+        "keyword": "Nigeria Marseille Coach Genesio Hails Super Eagles' Nnadi betting tips Uganda",
+        "country": "Uganda",
         "result": "failed",
-        "reason": "quality_gate: final line was 'The licence ensures that the operator separates player funds from operating capital, undergoes regular audits, and follows strict anti‑fraud rules, giving you a higher level of financial safety.', must be exactly '*18+ | Bet Responsibly | T&Cs Apply*'"
-      },
-      {
-        "keyword": "Nigeria Players Seek Permanent Status Dawule Baba Memorial betting tips Senegal",
-        "country": "Senegal",
-        "result": "written",
-        "slug": "dawule-baba-memorial-betting-tips-senegal"
-      },
-      {
-        "keyword": "Nigeria Players Seek Permanent Status Dawule Baba Memorial betting tips Mozambique",
-        "country": "Mozambique",
-        "result": "written",
-        "slug": "dawule-baba-memorial-betting-tips-mozambique"
+        "reason": "quality_gate: no '## FAQ' section heading found"
       }
     ]
   }
