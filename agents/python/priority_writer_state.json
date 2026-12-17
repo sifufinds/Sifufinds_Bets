@@ -3060,31 +3060,39 @@
     "Nigeria Players Seek Permanent Status Dawule Baba Memorial betting tips Ethiopia": {
       "slug": "dawule-baba-memorial-polo-betting-tips-ethiopia",
       "posted_at": "2026-12-17T04:03:42.405005+00:00"
+    },
+    "PSG vs Mamelodi Sundowns betting tips Zimbabwe": {
+      "slug": "psg-vs-mamelodi-sundowns-betting-tips-zimbabwe",
+      "posted_at": "2026-12-17T06:02:33.709432+00:00"
+    },
+    "Nigeria Players Seek Permanent Status Dawule Baba Memorial betting tips Cameroon": {
+      "slug": "nigeria-players-seek-permanent-status-dawule-baba-memorial-betting-tips-cameroon",
+      "posted_at": "2026-12-17T06:19:12.052320+00:00"
     }
   },
   "last_run": {
-    "checked_at": "2026-12-17T04:03:46.587809+00:00",
-    "candidates_available": 269,
+    "checked_at": "2026-12-17T06:19:17.774401+00:00",
+    "candidates_available": 267,
     "attempted": 3,
     "written": 2,
     "attempts": [
       {
         "keyword": "PSG vs Mamelodi Sundowns betting tips Zimbabwe",
         "country": "Zimbabwe",
+        "result": "written",
+        "slug": "psg-vs-mamelodi-sundowns-betting-tips-zimbabwe"
+      },
+      {
+        "keyword": "Nigeria Players Seek Permanent Status Dawule Baba Memorial betting tips Ivory Coast",
+        "country": "Ivory Coast",
         "result": "failed",
-        "reason": "quality_gate: final line was 'A double‑chance reduces risk because it covers two possible outcomes. The payout is lower, but the chance of winning is higher, making it a sensible choice for cautious bettors.', must be exactly '*18+ | Bet Responsibly | T&Cs Apply*'"
+        "reason": "json_parse_error: Extra data: line 9 column 1 (char 513)"
       },
       {
-        "keyword": "Nigeria Players Seek Permanent Status Dawule Baba Memorial betting tips Zambia",
-        "country": "Zambia",
+        "keyword": "Nigeria Players Seek Permanent Status Dawule Baba Memorial betting tips Cameroon",
+        "country": "Cameroon",
         "result": "written",
-        "slug": "zambia-betting-tips-best-bookmakers"
-      },
-      {
-        "keyword": "Nigeria Players Seek Permanent Status Dawule Baba Memorial betting tips Ethiopia",
-        "country": "Ethiopia",
-        "result": "written",
-        "slug": "dawule-baba-memorial-polo-betting-tips-ethiopia"
+        "slug": "nigeria-players-seek-permanent-status-dawule-baba-memorial-betting-tips-cameroon"
       }
     ]
   }
