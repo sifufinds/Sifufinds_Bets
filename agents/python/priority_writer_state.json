@@ -3044,31 +3044,39 @@
     "PSG vs Mamelodi Sundowns betting tips Cameroon": {
       "slug": "psg-mamelodi-sundowns-betting-tips-cameroon",
       "posted_at": "2026-12-17T00:54:38.274779+00:00"
+    },
+    "PSG vs Mamelodi Sundowns betting tips Senegal": {
+      "slug": "psg-vs-mamelodi-sundowns-betting-tips-senegal",
+      "posted_at": "2026-12-17T02:54:06.876463+00:00"
+    },
+    "PSG vs Mamelodi Sundowns betting tips Mozambique": {
+      "slug": "psg-vs-mamelodi-sundowns-betting-tips-mozambique",
+      "posted_at": "2026-12-17T02:54:37.944555+00:00"
     }
   },
   "last_run": {
-    "checked_at": "2026-12-17T00:54:42.960845+00:00",
-    "candidates_available": 274,
+    "checked_at": "2026-12-17T02:54:43.415831+00:00",
+    "candidates_available": 271,
     "attempted": 3,
-    "written": 3,
+    "written": 2,
     "attempts": [
       {
-        "keyword": "PSG vs Mamelodi Sundowns betting tips Ethiopia",
-        "country": "Ethiopia",
+        "keyword": "PSG vs Mamelodi Sundowns betting tips Senegal",
+        "country": "Senegal",
         "result": "written",
-        "slug": "psg-vs-mamelodi-sundowns-betting-tips-ethiopia"
+        "slug": "psg-vs-mamelodi-sundowns-betting-tips-senegal"
       },
       {
-        "keyword": "PSG vs Mamelodi Sundowns betting tips Ivory Coast",
-        "country": "Ivory Coast",
-        "result": "written",
-        "slug": "psg-vs-mamelodi-sundowns-betting-tips-ivory-coast"
+        "keyword": "PSG vs Mamelodi Sundowns betting tips Zimbabwe",
+        "country": "Zimbabwe",
+        "result": "failed",
+        "reason": "json_parse_error: Extra data: line 9 column 1 (char 433)"
       },
       {
-        "keyword": "PSG vs Mamelodi Sundowns betting tips Cameroon",
-        "country": "Cameroon",
+        "keyword": "PSG vs Mamelodi Sundowns betting tips Mozambique",
+        "country": "Mozambique",
         "result": "written",
-        "slug": "psg-mamelodi-sundowns-betting-tips-cameroon"
+        "slug": "psg-vs-mamelodi-sundowns-betting-tips-mozambique"
       }
     ]
   }
