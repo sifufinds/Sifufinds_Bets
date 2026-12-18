@@ -1,18 +1,18 @@
 {
-  "checked_at": "2026-12-18T14:32:34.707898+00:00",
+  "checked_at": "2026-12-18T16:37:28.528381+00:00",
   "healthy": false,
   "pages": {
-    "Home": false,
-    "Odds": false,
-    "Tips": false,
-    "Casino": false,
-    "Countries": false,
-    "shared.js": false,
-    "shared.css": false,
-    "live.json": false
+    "Home": true,
+    "Odds": true,
+    "Tips": true,
+    "Casino": true,
+    "Countries": true,
+    "shared.js": true,
+    "shared.css": true,
+    "live.json": true
   },
   "fixes_applied": [
-    "refreshed stale live.json (250 min old)",
+    "refreshed stale live.json (68 min old)",
     "patched missing football keys: afcon, cafl, local, world"
   ],
   "fix_count": 2
