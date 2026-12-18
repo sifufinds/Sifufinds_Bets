@@ -3187,28 +3187,22 @@
     }
   },
   "last_run": {
-    "checked_at": "2026-12-18T11:37:33.349687+00:00",
-    "candidates_available": 249,
+    "checked_at": "2026-12-18T14:44:45.870846+00:00",
+    "candidates_available": 246,
     "attempted": 3,
-    "written": 3,
+    "written": 0,
     "attempts": [
       {
-        "keyword": "Netflix secures exclusive rights 2030, 2034 men’s World betting tips Nigeria",
-        "country": "Nigeria",
-        "result": "written",
-        "slug": "netflix-exclusive-2030-2034-world-cup-betting-tips-nigeria"
+        "keyword": "Ligue des champions CAF Rulani Mokwena et Pyramids betting tips Uganda",
+        "country": "Uganda",
+        "result": "failed",
+        "reason": "quality_gate: final line was 'UNCS regulates the betting platforms that offer these odds, not the odds themselves. It ensures that operators run fair, licensed services for Ugandan players.', must be exactly '*18+ | Bet Responsibly | T&Cs Apply*'"
       },
       {
-        "keyword": "Where to watch Pistons vs. Cavs today betting tips Kenya",
-        "country": "Kenya",
-        "result": "written",
-        "slug": "pistons-vs-cavs-today-betting-tips-kenya"
-      },
-      {
-        "keyword": "Ligue des champions CAF Rulani Mokwena et Pyramids betting tips Tanzania",
-        "country": "Tanzania",
-        "result": "written",
-        "slug": "caf-champions-league-rulani-mokwena-pyramids-betting-tips-tanzania"
+        "keyword": "Ligue des champions CAF Rulani Mokwena et Pyramids betting tips Zambia",
+        "country": "Zambia",
+        "result": "failed",
+        "reason": "AIProvidersExhausted"
       }
     ]
   }
