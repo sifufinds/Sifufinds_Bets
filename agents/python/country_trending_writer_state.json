@@ -906,7 +906,7 @@
     }
   },
   "last_run": {
-    "checked_at": "2026-12-18T02:51:16.816377+00:00",
+    "checked_at": "2026-12-18T04:26:58.824602+00:00",
     "candidates_available": 396,
     "attempted": 3,
     "written": 0,
@@ -915,19 +915,19 @@
         "keyword": "Ghana Premier League Kotoko criticise officiating after controversial betting tips Ghana",
         "country": "Ghana",
         "result": "failed",
-        "reason": "fact_check: \"150% Up to GH₵500 Free Bet\"; \"50% Up to GH₵200\"; \"100% Up to GH₵1,491\"; \"200% Up to GH₵2,846\"; \"300% Up to GH₵1,500\"; \"requires a minimum odds of 3.15\"; \"wagering requirements of x5 apply\""
+        "reason": "json_parse_error: Extra data: line 9 column 1 (char 535)"
       },
       {
         "keyword": "Israel kills four UN peacekeepers Syria betting tips Nigeria",
         "country": "Nigeria",
         "result": "failed",
-        "reason": "json_parse_error: Extra data: line 9 column 1 (char 474)"
+        "reason": "fact_check: The story, first reported by Punch Newspapers, details how Israeli forces inadvertently fired on a UN observation post.; For example, 1xBet Nigeria offers a 300% first deposit bonus up to ₦1,200,000 using code 1BONUSNG.; The wagering requirement is x5 on accumulators at minimum odds of 1.40.; Similarly, 22Bet Nigeria provides a 100% match up to ₦207,500 with code BNSNG.; | 1xBet Nigeria | 300% First Deposit | ₦1,200,000 | ₦100 | x5 Accums @ 1.40 | OPay, PalmPay, Bank, Visa, Mastercard, MoMo |; | 22Bet Nigeria | 100% First Deposit | ₦207,500 | ₦100 | x5 @ 1.40 | OPay, Bank, Visa, Mastercard, MoMo |"
       },
       {
         "keyword": "Mathare Utd win move out relegation zone betting tips Kenya",
         "country": "Kenya",
         "result": "failed",
-        "reason": "fact_check: Mathare United needed full commitment to see off Mombasa United at Moi Stadium in Embu, a point captain Christopher Oruchum underlined after the match.; He noted that both teams entered on a poor run and had to battle for 90 minutes to claim a vital result.; Low-scoring margins are common when two sides fight to avoid the bottom three alongside Bandari, Ulinzi Stars, and Mombasa United.; SportPesa Kenya offers a 300% Welcome Karibu Gift on first deposit from KSh 10 with instant M-Pesa funding, plus Airtel Money, bank transfer, Visa, and Mastercard.; 1xBet Kenya offers a 200% first deposit bonus up to KSh 20,000 from KSh 50 with x5 wagering at minimum odds of 1.40 within 30 days.; 22Bet Kenya | 100% First Deposit Bonus up to KSh 19,000 | KSh 100 | BCLB Licensed | M-Pesa, Airtel Money, Visa, Mastercard; HelaBet Kenya | 100% Welcome Bonus up to KSh 5,000 | KSh 10 | BCLB Licensed | M-Pesa, Airtel Money, Bank Transfer; minimum odds of 1.40; Captain Christopher Oruchum highlighted the team's 90-minute effort after a difficult stretch for both clubs."
+        "reason": "fact_check: Mathare United held 51% possession against 49% for Mombasa United, registering six shots on target to Mombasa United's two.; The match stayed level at half-time before the decisive strike arrived after the break.; minimum odds of 1.40 over 30 days"
       }
     ]
   }
