@@ -1,0 +1,95 @@
+name: Repair malformed internal link (one-off, self-removing)
+
+# 2026-12-18. validate_site.py CHECK 2 fails on one post whose body contains a
+# nested markdown link: [South Africa]([https://sifufinds.com](https://sifufinds.com)
+# The renderer emits href="[https://sifufinds.com](https://sifufinds.com", which
+# is a broken internal link with no redirect, so every pre-deploy gate run fails
+# and no article can be committed. This repairs the string in posts.json,
+# regenerates the pages, re-runs the gates and commits. Deletes itself after.
+
+on:
+  push:
+    paths:
+      - ".github/workflows/repair_link.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  repair:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install -r agents/python/requirements.txt
+
+      - name: Repair the malformed link
+        run: |
+          python3 - <<'PYEOF'
+          import json, re
+          from pathlib import Path
+
+          p = Path("blog/posts.json")
+          data = json.loads(p.read_text(encoding="utf-8"))
+          broken = "[https://sifufinds.com](https://sifufinds.com"
+          fixed_count = 0
+          for post in data["posts"]:
+              body = post.get("body") or ""
+              if broken not in body:
+                  continue
+              body = re.sub(
+                  r"\[([^\]]+)\]\(\[https://sifufinds\.com\]\(https://sifufinds\.com\)?",
+                  r"[\1](https://sifufinds.com",
+                  body,
+              )
+              body = body.replace(broken + ")", "https://sifufinds.com")
+              body = body.replace(broken, "https://sifufinds.com")
+              post["body"] = body
+              fixed_count += 1
+              print("repaired:", post.get("slug"))
+          p.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
+          print("posts repaired:", fixed_count)
+          PYEOF
+
+      - name: Regenerate blog pages
+        run: python3 gen_blog_post_pages.py --force
+
+      - name: Pre-deploy gates
+        run: |
+          python3 scripts/validate_site.py
+          python3 scripts/audit_titles.py
+          python3 scripts/check_indexability.py
+          python3 scripts/seo_check.py
+          python3 scripts/compliance_check.py
+          python3 scripts/check_country_count.py
+
+      - name: Commit and push
+        run: |
+          git config user.name "SifuFinds Agent"
+          git config user.email "agents@sifufinds.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Nothing to commit"
+            exit 0
+          fi
+          git commit -m "fix: repair malformed internal link blocking the pre-deploy gates"
+          for i in 1 2 3 4 5; do
+            if git push; then echo "pushed on attempt $i"; exit 0; fi
+            git pull --rebase origin main
+          done
+          exit 1
+
+      - name: Remove this workflow
+        run: |
+          git rm -q .github/workflows/repair_link.yml
+          git commit -m "chore: remove one-off link repair workflow"
+          git push
