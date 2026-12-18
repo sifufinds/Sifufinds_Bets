@@ -3184,25 +3184,43 @@
     "Ligue des champions CAF Rulani Mokwena et Pyramids betting tips Tanzania": {
       "slug": "caf-champions-league-rulani-mokwena-pyramids-betting-tips-tanzania",
       "posted_at": "2026-12-18T11:37:29.433671+00:00"
+    },
+    "Ligue des champions CAF Rulani Mokwena et Pyramids betting tips Uganda": {
+      "slug": "ligue-des-champions-caf-rulani-mokwena-pyramids-betting-tips-uganda",
+      "posted_at": "2026-12-18T16:34:54.309796+00:00"
+    },
+    "Ligue des champions CAF Rulani Mokwena et Pyramids betting tips Zambia": {
+      "slug": "caf-champions-league-rulani-mokwena-pyramids-betting-tips-zambia",
+      "posted_at": "2026-12-18T16:35:19.726175+00:00"
+    },
+    "Ligue des champions CAF Rulani Mokwena et Pyramids betting tips Ethiopia": {
+      "slug": "pyramids-fc-mokwena-caf-champions-league-betting-tips",
+      "posted_at": "2026-12-18T16:35:35.464939+00:00"
     }
   },
   "last_run": {
-    "checked_at": "2026-12-18T14:44:45.870846+00:00",
+    "checked_at": "2026-12-18T16:35:39.766136+00:00",
     "candidates_available": 246,
     "attempted": 3,
-    "written": 0,
+    "written": 3,
     "attempts": [
       {
         "keyword": "Ligue des champions CAF Rulani Mokwena et Pyramids betting tips Uganda",
         "country": "Uganda",
-        "result": "failed",
-        "reason": "quality_gate: final line was 'UNCS regulates the betting platforms that offer these odds, not the odds themselves. It ensures that operators run fair, licensed services for Ugandan players.', must be exactly '*18+ | Bet Responsibly | T&Cs Apply*'"
+        "result": "written",
+        "slug": "ligue-des-champions-caf-rulani-mokwena-pyramids-betting-tips-uganda"
       },
       {
         "keyword": "Ligue des champions CAF Rulani Mokwena et Pyramids betting tips Zambia",
         "country": "Zambia",
-        "result": "failed",
-        "reason": "AIProvidersExhausted"
+        "result": "written",
+        "slug": "caf-champions-league-rulani-mokwena-pyramids-betting-tips-zambia"
+      },
+      {
+        "keyword": "Ligue des champions CAF Rulani Mokwena et Pyramids betting tips Ethiopia",
+        "country": "Ethiopia",
+        "result": "written",
+        "slug": "pyramids-fc-mokwena-caf-champions-league-betting-tips"
       }
     ]
   }
