@@ -1,13 +1,25 @@
 {
   "date": "2026-12-18",
-  "total": 153,
+  "total": 155,
   "by_severity": {
     "CRITICAL": 0,
-    "HIGH": 0,
+    "HIGH": 2,
     "MEDIUM": 152,
     "INFO": 1
   },
   "issues": [
+    {
+      "severity": "HIGH",
+      "check": "title_length",
+      "page": "ligue-des-champions-caf-rulani-mokwena-pyramids-betting-tips-mozambique",
+      "detail": "Title 86 chars (max 60): 'Ligue des champions CAF\\u202f: Rulani Mokwena et Pyramids \u2013 Tips de pari po'"
+    },
+    {
+      "severity": "HIGH",
+      "check": "meta_desc_length",
+      "page": "ligue-des-champions-caf-rulani-mokwena-pyramids-betting-tips-mozambique",
+      "detail": "Excerpt 169 chars (max 155)"
+    },
     {
       "severity": "MEDIUM",
       "check": "potential_duplicate",
