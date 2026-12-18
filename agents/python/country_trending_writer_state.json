@@ -906,7 +906,7 @@
     }
   },
   "last_run": {
-    "checked_at": "2026-12-18T11:38:52.178119+00:00",
+    "checked_at": "2026-12-18T14:56:05.192326+00:00",
     "candidates_available": 388,
     "attempted": 3,
     "written": 0,
@@ -915,19 +915,19 @@
         "keyword": "Ghana Premier League Kotoko criticise officiating after controversial betting tips Ghana",
         "country": "Ghana",
         "result": "failed",
-        "reason": "quality_gate: final line was 'If you’re ready to explore the latest odds, promotions, and betting options for the Ghana Premier League, head over to SifuFinds. *18+ | Bet Responsibly | T&Cs Apply*', must be exactly '*18+ | Bet Responsibly | T&Cs Apply*'"
+        "reason": "fact_check: following a controversial 1-0 defeat to Dreams FC; Dreams FC secured a 1-0 victory after Bernard Kokonu Junior converted a penalty in the 84th minute; 150% Free Bet up to GH₵500; GH₵1; MTN MoMo, Visa, Mastercard; 200% Match up to GH₵2,846; GH₵5; MTN MoMo, Vodafone Cash; 300% Match up to GH₵1,500; 3.15; 7-day expiry; x5; 1.40; promo code SIFUKAI"
       },
       {
         "keyword": "Netflix secures exclusive rights 2030, 2034 men’s World betting tips Nigeria",
         "country": "Nigeria",
         "result": "failed",
-        "reason": "json_parse_error: Extra data: line 9 column 1 (char 536)"
+        "reason": "fact_check: 22Bet Nigeria offers a 100% First Deposit Bonus – Up to ₦207,500; 1xBet Nigeria offers a 300% First Deposit Bonus – Up to ₦1,200,000; WinWinBet Nigeria also offers a Welcome offer – use promo code SIFUKAI; 22Bet Nigeria's bonus, however, is clearly one of the most attractive, with a maximum payout of ₦207,500; 1xBet Nigeria currently offers the best odds for a 1-0 win in a World Cup match, with a maximum payout of ₦1,200,000"
       },
       {
         "keyword": "Where to watch Pistons vs. Cavs today betting tips Kenya",
         "country": "Kenya",
         "result": "failed",
-        "reason": "fact_check: starts at 8 pm Eastern Time; SportPesa Kenya – 300 % Welcome Karibu Gift on the first deposit, min stake KSh 10; 1xBet Kenya – 200 % first‑deposit match up to KSh 20 000, min stake KSh 50; 22Bet Kenya – 100 % match up to KSh 19 000, min stake KSh 100; HelaBet Kenya – 100 % match up to KSh 5 000, min stake KSh 10; Melbet Kenya – 300 % match up to KSh 1 500, min stake KSh 50"
+        "reason": "quality_gate: only 575 words (minimum 600); no '## FAQ' section heading found"
       }
     ]
   }
