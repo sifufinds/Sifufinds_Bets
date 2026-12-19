@@ -906,7 +906,7 @@
     }
   },
   "last_run": {
-    "checked_at": "2026-12-19T03:09:49.770485+00:00",
+    "checked_at": "2026-12-19T05:04:04.050948+00:00",
     "candidates_available": 388,
     "attempted": 3,
     "written": 0,
@@ -915,13 +915,19 @@
         "keyword": "Ghana Premier League Kotoko criticise officiating after controversial betting tips Ghana",
         "country": "Ghana",
         "result": "failed",
-        "reason": "fact_check: 3.15; 1.40; 150% Free Bet up to GH₵500; GH₵1; 100% Match up to GH₵1,491; GH₵5; 200% Match up to GH₵2,846; 300% Match up to GH₵1,500; x5; 24 to 48 hours; three points"
+        "reason": "json_parse_error: Extra data: line 9 column 1 (char 461)"
       },
       {
         "keyword": "Netflix secures exclusive rights 2030, 2034 men’s World betting tips Nigeria",
         "country": "Nigeria",
         "result": "failed",
-        "reason": "AIProvidersExhausted"
+        "reason": "fact_check: The 2030 World Cup will be held in Spain, Portugal, and Morocco.; The 2034 World Cup is set for Saudi Arabia.; 1xBet Nigeria currently offers a 300% first deposit bonus up to ₦1,200,000.; The code is 1BONUSNG.; The minimum deposit is ₦100.; 22Bet Nigeria offers a 100% first deposit bonus up to ₦207,500.; The code is BNSNG.; You need to wager five times the bonus amount at minimum odds of 1.40 within 30 days.; 1xBet Nigeria supports OPay, PalmPay, Bank Transfer, Visa, Mastercard, and MTN MoMo.; 22Bet Nigeria accepts OPay, Bank Transfer, Visa, Mastercard, and MTN MoMo.; The National Lottery Regulatory Commission (NLRC) licenses most major bookmakers.; You should only use operators that hold valid NLRC licenses.; NPFL and CAF competitions.; Many major Nigerian bookmakers accept OPay."
+      },
+      {
+        "keyword": "Where to watch Pistons vs. Cavs today betting tips Kenya",
+        "country": "Kenya",
+        "result": "failed",
+        "reason": "json_parse_error: Extra data: line 9 column 1 (char 472)"
       }
     ]
   }
