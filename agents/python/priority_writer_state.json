@@ -3308,31 +3308,39 @@
     "Coupe CAF le programme complet des matchs de betting tips Ivory Coast": {
       "slug": "coupe-caf-betting-tips-ivory-coast",
       "posted_at": "2026-12-19T20:02:28.241254+00:00"
+    },
+    "Coupe CAF le programme complet des matchs de betting tips Senegal": {
+      "slug": "coupe-caf-programme-complet-matchs-betting-tips-senegal",
+      "posted_at": "2026-12-19T23:00:44.029189+00:00"
+    },
+    "Coupe CAF le programme complet des matchs de betting tips Zimbabwe": {
+      "slug": "coupe-caf-programme-complet-des-matchs-betting-tips-zimbabwe",
+      "posted_at": "2026-12-19T23:06:05.007315+00:00"
     }
   },
   "last_run": {
-    "checked_at": "2026-12-19T20:08:11.995901+00:00",
-    "candidates_available": 225,
+    "checked_at": "2026-12-19T23:06:08.804927+00:00",
+    "candidates_available": 223,
     "attempted": 3,
     "written": 2,
     "attempts": [
       {
-        "keyword": "Coupe CAF le programme complet des matchs de betting tips Ethiopia",
-        "country": "Ethiopia",
-        "result": "written",
-        "slug": "coupe-caf-programme-betting-tips-ethiopia"
-      },
-      {
-        "keyword": "Coupe CAF le programme complet des matchs de betting tips Ivory Coast",
-        "country": "Ivory Coast",
-        "result": "written",
-        "slug": "coupe-caf-betting-tips-ivory-coast"
-      },
-      {
         "keyword": "Coupe CAF le programme complet des matchs de betting tips Cameroon",
         "country": "Cameroon",
         "result": "failed",
-        "reason": "quality_gate: final line was 'BetPawa Cameroon offers weekly jackpots with stakes starting from CFA 100. Other listed bookmakers such as 1xBet Cameroun, Melbet Cameroun, PMUC Cameroun, and FairPari Cameroon start from a CFA 200 minimum deposit, while WinWinBet Cameroun terms vary by country and require confirmation on its site.', must be exactly '*18+ | Bet Responsibly | T&Cs Apply*'"
+        "reason": "quality_gate: final line was 'No, no betting tips are guaranteed to win. Football is unpredictable, and upsets happen regularly. Use tips as a starting point for your research, not as a sure bet. Always manage your risk and never bet more than you can afford to lose.', must be exactly '*18+ | Bet Responsibly | T&Cs Apply*'"
+      },
+      {
+        "keyword": "Coupe CAF le programme complet des matchs de betting tips Senegal",
+        "country": "Senegal",
+        "result": "written",
+        "slug": "coupe-caf-programme-complet-matchs-betting-tips-senegal"
+      },
+      {
+        "keyword": "Coupe CAF le programme complet des matchs de betting tips Zimbabwe",
+        "country": "Zimbabwe",
+        "result": "written",
+        "slug": "coupe-caf-programme-complet-des-matchs-betting-tips-zimbabwe"
       }
     ]
   }
