@@ -1,13 +1,97 @@
 {
   "date": "2026-12-19",
-  "total": 154,
+  "total": 168,
   "by_severity": {
     "CRITICAL": 0,
     "HIGH": 0,
-    "MEDIUM": 153,
+    "MEDIUM": 167,
     "INFO": 1
   },
   "issues": [
+    {
+      "severity": "MEDIUM",
+      "check": "potential_duplicate",
+      "page": "coupe-caf-chaine-cr-belouizdad-betting-tips-mozambique",
+      "detail": "High title overlap (5 meaningful tokens) with 'coupe-caf-chaine-cr-belouizdad-betting-tips-cameroon' \u2014 consider noindex"
+    },
+    {
+      "severity": "MEDIUM",
+      "check": "potential_duplicate",
+      "page": "coupe-caf-chaine-cr-belouizdad-betting-tips-mozambique",
+      "detail": "High title overlap (5 meaningful tokens) with 'coupe-caf-sur-quelle-chaine-suivre-cr-belouizdad-betting-tips-ivory-coast' \u2014 consider noindex"
+    },
+    {
+      "severity": "MEDIUM",
+      "check": "potential_duplicate",
+      "page": "coupe-caf-chaine-cr-belouizdad-betting-tips-mozambique",
+      "detail": "High title overlap (5 meaningful tokens) with 'coupe-caf-sur-quelle-chaine-suivre-cr-belouizdad-ethiopia' \u2014 consider noindex"
+    },
+    {
+      "severity": "MEDIUM",
+      "check": "potential_duplicate",
+      "page": "coupe-caf-chaine-cr-belouizdad-betting-tips-mozambique",
+      "detail": "High title overlap (5 meaningful tokens) with 'coupe-caf-sur-quelle-chaine-suivre-cr-belouizdad-betting-tips-morocco' \u2014 consider noindex"
+    },
+    {
+      "severity": "MEDIUM",
+      "check": "potential_duplicate",
+      "page": "coupe-caf-chaine-cr-belouizdad-betting-tips-mozambique",
+      "detail": "High title overlap (5 meaningful tokens) with 'coupe-caf-chaine-cr-belouizdad-tanzania' \u2014 consider noindex"
+    },
+    {
+      "severity": "MEDIUM",
+      "check": "potential_duplicate",
+      "page": "coupe-caf-chaine-cr-belouizdad-betting-tips-cameroon",
+      "detail": "High title overlap (5 meaningful tokens) with 'coupe-caf-sur-quelle-chaine-suivre-cr-belouizdad-betting-tips-ivory-coast' \u2014 consider noindex"
+    },
+    {
+      "severity": "MEDIUM",
+      "check": "potential_duplicate",
+      "page": "coupe-caf-chaine-cr-belouizdad-betting-tips-cameroon",
+      "detail": "High title overlap (5 meaningful tokens) with 'coupe-caf-sur-quelle-chaine-suivre-cr-belouizdad-ethiopia' \u2014 consider noindex"
+    },
+    {
+      "severity": "MEDIUM",
+      "check": "potential_duplicate",
+      "page": "coupe-caf-chaine-cr-belouizdad-betting-tips-cameroon",
+      "detail": "High title overlap (5 meaningful tokens) with 'coupe-caf-sur-quelle-chaine-suivre-cr-belouizdad-betting-tips-morocco' \u2014 consider noindex"
+    },
+    {
+      "severity": "MEDIUM",
+      "check": "potential_duplicate",
+      "page": "coupe-caf-chaine-cr-belouizdad-betting-tips-cameroon",
+      "detail": "High title overlap (5 meaningful tokens) with 'coupe-caf-chaine-cr-belouizdad-tanzania' \u2014 consider noindex"
+    },
+    {
+      "severity": "MEDIUM",
+      "check": "potential_duplicate",
+      "page": "coupe-caf-sur-quelle-chaine-suivre-cr-belouizdad-betting-tips-ivory-coast",
+      "detail": "High title overlap (5 meaningful tokens) with 'coupe-caf-sur-quelle-chaine-suivre-cr-belouizdad-ethiopia' \u2014 consider noindex"
+    },
+    {
+      "severity": "MEDIUM",
+      "check": "potential_duplicate",
+      "page": "coupe-caf-sur-quelle-chaine-suivre-cr-belouizdad-betting-tips-ivory-coast",
+      "detail": "High title overlap (5 meaningful tokens) with 'coupe-caf-sur-quelle-chaine-suivre-cr-belouizdad-betting-tips-morocco' \u2014 consider noindex"
+    },
+    {
+      "severity": "MEDIUM",
+      "check": "potential_duplicate",
+      "page": "coupe-caf-sur-quelle-chaine-suivre-cr-belouizdad-betting-tips-ivory-coast",
+      "detail": "High title overlap (5 meaningful tokens) with 'coupe-caf-chaine-cr-belouizdad-tanzania' \u2014 consider noindex"
+    },
+    {
+      "severity": "MEDIUM",
+      "check": "potential_duplicate",
+      "page": "coupe-caf-sur-quelle-chaine-suivre-cr-belouizdad-ethiopia",
+      "detail": "High title overlap (5 meaningful tokens) with 'coupe-caf-sur-quelle-chaine-suivre-cr-belouizdad-betting-tips-morocco' \u2014 consider noindex"
+    },
+    {
+      "severity": "MEDIUM",
+      "check": "potential_duplicate",
+      "page": "coupe-caf-sur-quelle-chaine-suivre-cr-belouizdad-ethiopia",
+      "detail": "High title overlap (5 meaningful tokens) with 'coupe-caf-chaine-cr-belouizdad-tanzania' \u2014 consider noindex"
+    },
     {
       "severity": "MEDIUM",
       "check": "potential_duplicate",
