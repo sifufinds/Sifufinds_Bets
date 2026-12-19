@@ -3232,31 +3232,39 @@
     "Coupe CAF sur quelle chaîne suivre CR Belouizdad betting tips Zambia": {
       "slug": "caf-confed-league-betting-tips-cr-belouizdad-zambia",
       "posted_at": "2026-12-19T00:17:05.867056+00:00"
+    },
+    "Coupe CAF sur quelle chaîne suivre CR Belouizdad betting tips Ethiopia": {
+      "slug": "coupe-caf-sur-quelle-chaine-suivre-cr-belouizdad-ethiopia",
+      "posted_at": "2026-12-19T01:01:14.794425+00:00"
+    },
+    "Coupe CAF sur quelle chaîne suivre CR Belouizdad betting tips Ivory Coast": {
+      "slug": "coupe-caf-sur-quelle-chaine-suivre-cr-belouizdad-betting-tips-ivory-coast",
+      "posted_at": "2026-12-19T01:07:53.854989+00:00"
     }
   },
   "last_run": {
-    "checked_at": "2026-12-19T00:23:27.245425+00:00",
-    "candidates_available": 236,
+    "checked_at": "2026-12-19T01:17:56.178222+00:00",
+    "candidates_available": 234,
     "attempted": 3,
     "written": 2,
     "attempts": [
       {
-        "keyword": "Coupe CAF sur quelle chaîne suivre CR Belouizdad betting tips Uganda",
-        "country": "Uganda",
-        "result": "written",
-        "slug": "coupe-caf-cr-belouizdad-chaine-uganda"
-      },
-      {
-        "keyword": "Coupe CAF sur quelle chaîne suivre CR Belouizdad betting tips Zambia",
-        "country": "Zambia",
-        "result": "written",
-        "slug": "caf-confed-league-betting-tips-cr-belouizdad-zambia"
-      },
-      {
         "keyword": "Coupe CAF sur quelle chaîne suivre CR Belouizdad betting tips Ethiopia",
         "country": "Ethiopia",
+        "result": "written",
+        "slug": "coupe-caf-sur-quelle-chaine-suivre-cr-belouizdad-ethiopia"
+      },
+      {
+        "keyword": "Coupe CAF sur quelle chaîne suivre CR Belouizdad betting tips Ivory Coast",
+        "country": "Ivory Coast",
+        "result": "written",
+        "slug": "coupe-caf-sur-quelle-chaine-suivre-cr-belouizdad-betting-tips-ivory-coast"
+      },
+      {
+        "keyword": "Coupe CAF sur quelle chaîne suivre CR Belouizdad betting tips Cameroon",
+        "country": "Cameroon",
         "result": "failed",
-        "reason": "quality_gate: final line was 'Bank Transfer, Visa, and Mastercard are the primary payment methods listed across these bookmakers for users in Ethiopia. Keep in mind that specific promotions can restrict payment types, such as FairPari Ethiopia excluding crypto deposits from its 100% first deposit bonus up to €100.', must be exactly '*18+ | Bet Responsibly | T&Cs Apply*'"
+        "reason": "AIProvidersExhausted"
       }
     ]
   }
