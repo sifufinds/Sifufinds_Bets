@@ -1,13 +1,25 @@
 {
   "date": "2026-12-19",
-  "total": 168,
+  "total": 170,
   "by_severity": {
     "CRITICAL": 0,
-    "HIGH": 0,
+    "HIGH": 2,
     "MEDIUM": 167,
     "INFO": 1
   },
   "issues": [
+    {
+      "severity": "HIGH",
+      "check": "title_length",
+      "page": "orban-16th-league-goal-amedspor-goztepe-betting-tips-nigeria",
+      "detail": "Title 73 chars (max 60): 'Orban 16th league goal & Amedspor overtake G\u00f6ztepe \u2013 Nigeria betting t'"
+    },
+    {
+      "severity": "HIGH",
+      "check": "meta_desc_length",
+      "page": "orban-16th-league-goal-amedspor-goztepe-betting-tips-nigeria",
+      "detail": "Excerpt 181 chars (max 155)"
+    },
     {
       "severity": "MEDIUM",
       "check": "potential_duplicate",
