@@ -1,42 +1,48 @@
 {
   "date": "2026-12-19",
-  "total": 173,
+  "total": 174,
   "by_severity": {
     "CRITICAL": 0,
-    "HIGH": 5,
-    "MEDIUM": 167,
+    "HIGH": 1,
+    "MEDIUM": 172,
     "INFO": 1
   },
   "issues": [
     {
       "severity": "HIGH",
       "check": "title_length",
-      "page": "caf-confederation-cup-betting-tips-tanzania",
-      "detail": "Title 78 chars (max 60): 'CAF Confederation Cup 2026/27 Betting Guide: Full Schedule & Tips for '"
+      "page": "cbc-kalshi-global-ai-african-bettors",
+      "detail": "Title 80 chars (max 60): 'CBC, Kalshi, AI and the 2026 iGaming Shake\u2011Up: What African Bettors Ne'"
     },
     {
-      "severity": "HIGH",
-      "check": "title_length",
-      "page": "ex-pirates-coach-stops-rulani-winning-run-pyramids-betting-tips-south-africa",
-      "detail": "Title 80 chars (max 60): \"Ex-Pirates coach stops Rulani's winning run \u2013 Pyramids betting tips So\""
+      "severity": "MEDIUM",
+      "check": "potential_duplicate",
+      "page": "cbc-kalshi-global-ai-african-bettors",
+      "detail": "High title overlap (5 meaningful tokens) with 'global-igaming-updates-what-african-bettors-need-to-know' \u2014 consider noindex"
     },
     {
-      "severity": "HIGH",
-      "check": "title_length",
-      "page": "orban-16th-league-goal-amedspor-goztepe-betting-tips-nigeria",
-      "detail": "Title 73 chars (max 60): 'Orban 16th league goal & Amedspor overtake G\u00f6ztepe \u2013 Nigeria betting t'"
+      "severity": "MEDIUM",
+      "check": "potential_duplicate",
+      "page": "cbc-kalshi-global-ai-african-bettors",
+      "detail": "High title overlap (5 meaningful tokens) with 'global-igaming-updates-african-bettors' \u2014 consider noindex"
     },
     {
-      "severity": "HIGH",
-      "check": "meta_desc_length",
-      "page": "caf-confederation-cup-betting-tips-tanzania",
-      "detail": "Excerpt 177 chars (max 155)"
+      "severity": "MEDIUM",
+      "check": "potential_duplicate",
+      "page": "cbc-kalshi-global-ai-african-bettors",
+      "detail": "High title overlap (5 meaningful tokens) with 'igaming-regulatory-shifts-african-bettors' \u2014 consider noindex"
     },
     {
-      "severity": "HIGH",
-      "check": "meta_desc_length",
-      "page": "orban-16th-league-goal-amedspor-goztepe-betting-tips-nigeria",
-      "detail": "Excerpt 181 chars (max 155)"
+      "severity": "MEDIUM",
+      "check": "potential_duplicate",
+      "page": "cbc-kalshi-global-ai-african-bettors",
+      "detail": "High title overlap (5 meaningful tokens) with 'igaming-industry-updates-african-bettors' \u2014 consider noindex"
+    },
+    {
+      "severity": "MEDIUM",
+      "check": "potential_duplicate",
+      "page": "cbc-kalshi-global-ai-african-bettors",
+      "detail": "High title overlap (6 meaningful tokens) with 'igaming-shake-up-african-bettors' \u2014 consider noindex"
     },
     {
       "severity": "MEDIUM",
