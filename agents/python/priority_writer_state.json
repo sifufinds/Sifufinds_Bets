@@ -3240,31 +3240,39 @@
     "Coupe CAF sur quelle chaîne suivre CR Belouizdad betting tips Ivory Coast": {
       "slug": "coupe-caf-sur-quelle-chaine-suivre-cr-belouizdad-betting-tips-ivory-coast",
       "posted_at": "2026-12-19T01:07:53.854989+00:00"
+    },
+    "Coupe CAF sur quelle chaîne suivre CR Belouizdad betting tips Cameroon": {
+      "slug": "coupe-caf-chaine-cr-belouizdad-betting-tips-cameroon",
+      "posted_at": "2026-12-19T03:01:15.577222+00:00"
+    },
+    "Coupe CAF sur quelle chaîne suivre CR Belouizdad betting tips Senegal": {
+      "slug": "cr-belouizdad-caf-betting-tips-senegal",
+      "posted_at": "2026-12-19T03:01:32.892087+00:00"
     }
   },
   "last_run": {
-    "checked_at": "2026-12-19T01:17:56.178222+00:00",
-    "candidates_available": 234,
+    "checked_at": "2026-12-19T03:02:53.018645+00:00",
+    "candidates_available": 232,
     "attempted": 3,
     "written": 2,
     "attempts": [
       {
-        "keyword": "Coupe CAF sur quelle chaîne suivre CR Belouizdad betting tips Ethiopia",
-        "country": "Ethiopia",
-        "result": "written",
-        "slug": "coupe-caf-sur-quelle-chaine-suivre-cr-belouizdad-ethiopia"
-      },
-      {
-        "keyword": "Coupe CAF sur quelle chaîne suivre CR Belouizdad betting tips Ivory Coast",
-        "country": "Ivory Coast",
-        "result": "written",
-        "slug": "coupe-caf-sur-quelle-chaine-suivre-cr-belouizdad-betting-tips-ivory-coast"
-      },
-      {
         "keyword": "Coupe CAF sur quelle chaîne suivre CR Belouizdad betting tips Cameroon",
         "country": "Cameroon",
+        "result": "written",
+        "slug": "coupe-caf-chaine-cr-belouizdad-betting-tips-cameroon"
+      },
+      {
+        "keyword": "Coupe CAF sur quelle chaîne suivre CR Belouizdad betting tips Senegal",
+        "country": "Senegal",
+        "result": "written",
+        "slug": "cr-belouizdad-caf-betting-tips-senegal"
+      },
+      {
+        "keyword": "Coupe CAF sur quelle chaîne suivre CR Belouizdad betting tips Zimbabwe",
+        "country": "Zimbabwe",
         "result": "failed",
-        "reason": "AIProvidersExhausted"
+        "reason": "quality_gate: final line was 'You can deposit via EcoCash (Econet), OneMoney (NetOne), Visa, or Mastercard. Bank transfers are also available but may take longer to process.', must be exactly '*18+ | Bet Responsibly | T&Cs Apply*'"
       }
     ]
   }
