@@ -3300,31 +3300,39 @@
     "Netflix wins US rights 2030 & 2034 World betting tips Ghana": {
       "slug": "netflix-us-rights-2030-2034-world-cups-betting-tips-ghana",
       "posted_at": "2026-12-19T17:47:19.062326+00:00"
+    },
+    "Coupe CAF le programme complet des matchs de betting tips Ethiopia": {
+      "slug": "coupe-caf-programme-betting-tips-ethiopia",
+      "posted_at": "2026-12-19T20:02:15.567207+00:00"
+    },
+    "Coupe CAF le programme complet des matchs de betting tips Ivory Coast": {
+      "slug": "coupe-caf-betting-tips-ivory-coast",
+      "posted_at": "2026-12-19T20:02:28.241254+00:00"
     }
   },
   "last_run": {
-    "checked_at": "2026-12-19T17:47:54.877696+00:00",
-    "candidates_available": 226,
+    "checked_at": "2026-12-19T20:08:11.995901+00:00",
+    "candidates_available": 225,
     "attempted": 3,
-    "written": 1,
+    "written": 2,
     "attempts": [
-      {
-        "keyword": "Netflix wins US rights 2030 & 2034 World betting tips Ghana",
-        "country": "Ghana",
-        "result": "written",
-        "slug": "netflix-us-rights-2030-2034-world-cups-betting-tips-ghana"
-      },
       {
         "keyword": "Coupe CAF le programme complet des matchs de betting tips Ethiopia",
         "country": "Ethiopia",
-        "result": "failed",
-        "reason": "missing_output_markers"
+        "result": "written",
+        "slug": "coupe-caf-programme-betting-tips-ethiopia"
       },
       {
         "keyword": "Coupe CAF le programme complet des matchs de betting tips Ivory Coast",
         "country": "Ivory Coast",
+        "result": "written",
+        "slug": "coupe-caf-betting-tips-ivory-coast"
+      },
+      {
+        "keyword": "Coupe CAF le programme complet des matchs de betting tips Cameroon",
+        "country": "Cameroon",
         "result": "failed",
-        "reason": "quality_gate: final line was 'Matchday 3 group stage fixtures take place on 18, 19, and 20 December 2026, followed by Matchday 4 matches around 8 and 9 January 2027 and Matchday 5 around 15 January 2027. Bettors in Ivory Coast should verify exact kick-off times and team news close to matchday, and remember that no bet is ever a guaranteed win.', must be exactly '*18+ | Bet Responsibly | T&Cs Apply*'"
+        "reason": "quality_gate: final line was 'BetPawa Cameroon offers weekly jackpots with stakes starting from CFA 100. Other listed bookmakers such as 1xBet Cameroun, Melbet Cameroun, PMUC Cameroun, and FairPari Cameroon start from a CFA 200 minimum deposit, while WinWinBet Cameroun terms vary by country and require confirmation on its site.', must be exactly '*18+ | Bet Responsibly | T&Cs Apply*'"
       }
     ]
   }
