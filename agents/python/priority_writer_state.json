@@ -3316,31 +3316,35 @@
     "Coupe CAF le programme complet des matchs de betting tips Zimbabwe": {
       "slug": "coupe-caf-programme-complet-des-matchs-betting-tips-zimbabwe",
       "posted_at": "2026-12-19T23:06:05.007315+00:00"
+    },
+    "Coupe CAF le programme complet des matchs de betting tips Mozambique": {
+      "slug": "caf-cup-betting-tips-mozambique",
+      "posted_at": "2026-12-20T02:51:59.257349+00:00"
     }
   },
   "last_run": {
-    "checked_at": "2026-12-19T23:06:08.804927+00:00",
-    "candidates_available": 223,
+    "checked_at": "2026-12-20T02:52:42.265947+00:00",
+    "candidates_available": 221,
     "attempted": 3,
-    "written": 2,
+    "written": 1,
     "attempts": [
       {
         "keyword": "Coupe CAF le programme complet des matchs de betting tips Cameroon",
         "country": "Cameroon",
         "result": "failed",
-        "reason": "quality_gate: final line was 'No, no betting tips are guaranteed to win. Football is unpredictable, and upsets happen regularly. Use tips as a starting point for your research, not as a sure bet. Always manage your risk and never bet more than you can afford to lose.', must be exactly '*18+ | Bet Responsibly | T&Cs Apply*'"
+        "reason": "quality_gate: found a heading with 4+ '#' characters — FAQ questions must use exactly '### '; final line was 'WinWinBet holds a Curaçao licence reported by third‑party reviews, but it is not independently verified by the AMJ. Players seeking full regulatory protection should prefer AMJ‑licensed operators.', must be exactly '*18+ | Bet Responsibly | T&Cs Apply*'"
       },
       {
-        "keyword": "Coupe CAF le programme complet des matchs de betting tips Senegal",
-        "country": "Senegal",
+        "keyword": "Coupe CAF le programme complet des matchs de betting tips Mozambique",
+        "country": "Mozambique",
         "result": "written",
-        "slug": "coupe-caf-programme-complet-matchs-betting-tips-senegal"
+        "slug": "caf-cup-betting-tips-mozambique"
       },
       {
-        "keyword": "Coupe CAF le programme complet des matchs de betting tips Zimbabwe",
+        "keyword": "CAN féminine de handball 2026 le Congo bat betting tips Zimbabwe",
         "country": "Zimbabwe",
-        "result": "written",
-        "slug": "coupe-caf-programme-complet-des-matchs-betting-tips-zimbabwe"
+        "result": "failed",
+        "reason": "json_parse_error: Extra data: line 9 column 1 (char 478)"
       }
     ]
   }
