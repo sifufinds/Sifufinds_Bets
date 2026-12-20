@@ -3368,31 +3368,39 @@
     "Coupe CAF Tous les résultats de ce samedi betting tips Egypt": {
       "slug": "coupe-caf-saturday-results-betting-tips-egypt",
       "posted_at": "2026-12-20T11:29:54.889176+00:00"
+    },
+    "Identical twin sisters marry Yoruba, Igbo men joint betting tips Nigeria": {
+      "slug": "nigeria-betting-tips-yoruba-igbo-rivalry",
+      "posted_at": "2026-12-20T14:00:06.691259+00:00"
+    },
+    "Coupe CAF Tous les résultats de ce samedi betting tips Uganda": {
+      "slug": "caf-match-betting-tips-uganda",
+      "posted_at": "2026-12-20T14:00:52.068198+00:00"
     }
   },
   "last_run": {
-    "checked_at": "2026-12-20T11:30:00.416705+00:00",
-    "candidates_available": 219,
+    "checked_at": "2026-12-20T14:00:55.771181+00:00",
+    "candidates_available": 217,
     "attempted": 3,
     "written": 2,
     "attempts": [
       {
         "keyword": "Identical twin sisters marry Yoruba, Igbo men joint betting tips Nigeria",
         "country": "Nigeria",
+        "result": "written",
+        "slug": "nigeria-betting-tips-yoruba-igbo-rivalry"
+      },
+      {
+        "keyword": "Coupe CAF Tous les résultats de ce samedi betting tips Morocco",
+        "country": "Morocco",
         "result": "failed",
-        "reason": "quality_gate: final line was 'Joint accounts must still comply with the same age, identity and wagering requirements as individual accounts. The twins should ensure they both read the T&Cs, especially the 30‑day expiry and minimum odds clauses, to avoid unexpected cancellations.', must be exactly '*18+ | Bet Responsibly | T&Cs Apply*'"
+        "reason": "json_parse_error: Extra data: line 9 column 1 (char 452)"
       },
       {
-        "keyword": "Coupe CAF Tous les résultats de ce samedi betting tips Tanzania",
-        "country": "Tanzania",
+        "keyword": "Coupe CAF Tous les résultats de ce samedi betting tips Uganda",
+        "country": "Uganda",
         "result": "written",
-        "slug": "caf-saturday-results-betting-tips-tanzania"
-      },
-      {
-        "keyword": "Coupe CAF Tous les résultats de ce samedi betting tips Egypt",
-        "country": "Egypt",
-        "result": "written",
-        "slug": "coupe-caf-saturday-results-betting-tips-egypt"
+        "slug": "caf-match-betting-tips-uganda"
       }
     ]
   }
