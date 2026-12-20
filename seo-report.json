@@ -1,31 +1,13 @@
 {
-  "date": "2026-12-19",
-  "total": 171,
+  "date": "2026-12-20",
+  "total": 168,
   "by_severity": {
     "CRITICAL": 0,
-    "HIGH": 3,
+    "HIGH": 0,
     "MEDIUM": 167,
     "INFO": 1
   },
   "issues": [
-    {
-      "severity": "HIGH",
-      "check": "title_length",
-      "page": "coupe-caf-programme-complet-matchs-betting-tips-senegal",
-      "detail": "Title 65 chars (max 60): 'Coupe CAF le programme complet des matchs de betting tips Senegal'"
-    },
-    {
-      "severity": "HIGH",
-      "check": "title_length",
-      "page": "coupe-caf-programme-complet-des-matchs-betting-tips-zimbabwe",
-      "detail": "Title 67 chars (max 60): 'Coupe CAF: Programme Complet des Matchs et Betting Tips au Zimbabwe'"
-    },
-    {
-      "severity": "HIGH",
-      "check": "meta_desc_length",
-      "page": "coupe-caf-programme-complet-des-matchs-betting-tips-zimbabwe",
-      "detail": "Excerpt 156 chars (max 155)"
-    },
     {
       "severity": "MEDIUM",
       "check": "potential_duplicate",
