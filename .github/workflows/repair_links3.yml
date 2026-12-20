@@ -1,0 +1,105 @@
+name: Repair nested markdown links v3 (one-off, self-removing)
+
+# 2026-12-20. The pre-deploy gate (validate_site CHECK 2) is failing on posts whose
+# body still contains a nested markdown link, e.g.
+#   [free betting tips]([https://sifufinds.com](https://sifufinds.com)
+# which renders an href containing literal markdown and counts as a broken internal
+# link with no redirect. Two posts block every import, so no article can be committed.
+# Earlier repairs caught the [text]([URL](URL) shape but missed instances where the
+# URL is truncated to https:/sifufinds.com or where the pattern runs into the next
+# paragraph. This version matches all of them generically.
+
+on:
+  push:
+    paths:
+      - ".github/workflows/repair_links3.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  repair:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install -r agents/python/requirements.txt
+
+      - name: Repair nested links in post bodies
+        run: |
+          python3 - <<'PYEOF'
+          import json, re
+          from pathlib import Path
+
+          p = Path("blog/posts.json")
+          data = json.loads(p.read_text(encoding="utf-8"))
+
+          nested = re.compile(
+              r"\[([^\]\[]+)\]\(\[(https?:/+[^\]\s]+)\]\((https?:/+[^)\s]*)\)?"
+          )
+
+          fixed = 0
+          for post in data["posts"]:
+              body = post.get("body") or ""
+              new = nested.sub(
+                  lambda m: "[%s](%s)" % (
+                      m.group(1),
+                      m.group(3) if len(m.group(3)) > 10 else m.group(2),
+                  ),
+                  body,
+              )
+              new = new.replace("]([https:/sifufinds.com](https:/sifufinds.com", "](https://sifufinds.com")
+              new = new.replace("]([https://sifufinds.com](https://sifufinds.com", "](https://sifufinds.com")
+              new = new.replace("[https:/sifufinds.com](https:/sifufinds.com", "https://sifufinds.com")
+              new = new.replace("[https://sifufinds.com](https://sifufinds.com", "https://sifufinds.com")
+              if new != body:
+                  post["body"] = new
+                  fixed += 1
+                  print("repaired:", post.get("slug"))
+
+          p.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
+          print("posts repaired:", fixed)
+          PYEOF
+
+      - name: Regenerate blog pages
+        run: python3 gen_blog_post_pages.py --force
+
+      - name: Pre-deploy gates
+        run: |
+          python3 scripts/validate_site.py
+          python3 scripts/audit_titles.py
+          python3 scripts/check_indexability.py
+          python3 scripts/seo_check.py
+          python3 scripts/compliance_check.py
+          python3 scripts/check_country_count.py
+
+      - name: Commit and push
+        run: |
+          git config user.name "SifuFinds Agent"
+          git config user.email "agents@sifufinds.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Nothing to commit"
+            exit 0
+          fi
+          git commit -m "fix: repair remaining nested markdown links blocking the pre-deploy gates"
+          for i in 1 2 3 4 5; do
+            if git push; then echo "pushed on attempt $i"; exit 0; fi
+            git pull --rebase origin main
+          done
+          exit 1
+
+      - name: Remove this workflow
+        run: |
+          git rm -q .github/workflows/repair_links3.yml
+          git commit -m "chore: remove one-off link repair workflow v3"
+          git push
