@@ -1,13 +1,19 @@
 {
   "date": "2026-12-20",
-  "total": 168,
+  "total": 169,
   "by_severity": {
     "CRITICAL": 0,
     "HIGH": 0,
-    "MEDIUM": 167,
+    "MEDIUM": 168,
     "INFO": 1
   },
   "issues": [
+    {
+      "severity": "MEDIUM",
+      "check": "potential_duplicate",
+      "page": "nigeria-nff-seals-two-match-friendly-super-falcons-against-betting-tips-ethiopia",
+      "detail": "High title overlap (5 meaningful tokens) with 'nigeria-nff-two-match-friendly-super-falcons-zambia-betting-tips' \u2014 consider noindex"
+    },
     {
       "severity": "MEDIUM",
       "check": "potential_duplicate",
