@@ -1,13 +1,25 @@
 {
   "date": "2026-12-20",
-  "total": 169,
+  "total": 171,
   "by_severity": {
     "CRITICAL": 0,
-    "HIGH": 0,
+    "HIGH": 2,
     "MEDIUM": 168,
     "INFO": 1
   },
   "issues": [
+    {
+      "severity": "HIGH",
+      "check": "meta_desc_length",
+      "page": "caf-match-betting-tips-uganda",
+      "detail": "Excerpt 157 chars (max 155)"
+    },
+    {
+      "severity": "HIGH",
+      "check": "meta_desc_length",
+      "page": "nigeria-betting-tips-yoruba-igbo-rivalry",
+      "detail": "Excerpt 157 chars (max 155)"
+    },
     {
       "severity": "MEDIUM",
       "check": "potential_duplicate",
