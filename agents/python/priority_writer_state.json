@@ -3376,31 +3376,43 @@
     "Coupe CAF Tous les résultats de ce samedi betting tips Uganda": {
       "slug": "caf-match-betting-tips-uganda",
       "posted_at": "2026-12-20T14:00:52.068198+00:00"
+    },
+    "Coupe CAF Tous les résultats de ce samedi betting tips Morocco": {
+      "slug": "coupe-caf-samedi-tous-les-resultats-betting-tips-maroc",
+      "posted_at": "2026-12-20T16:00:00.626324+00:00"
+    },
+    "Coupe CAF Tous les résultats de ce samedi betting tips Zambia": {
+      "slug": "coupe-caf-saturday-results-betting-tips-zambia",
+      "posted_at": "2026-12-20T16:00:49.553281+00:00"
+    },
+    "Coupe CAF Tous les résultats de ce samedi betting tips Ethiopia": {
+      "slug": "ethiopia-afcon-saturday-betting-tips-guide",
+      "posted_at": "2026-12-20T16:01:03.840528+00:00"
     }
   },
   "last_run": {
-    "checked_at": "2026-12-20T14:00:55.771181+00:00",
-    "candidates_available": 217,
+    "checked_at": "2026-12-20T16:01:08.158147+00:00",
+    "candidates_available": 215,
     "attempted": 3,
-    "written": 2,
+    "written": 3,
     "attempts": [
-      {
-        "keyword": "Identical twin sisters marry Yoruba, Igbo men joint betting tips Nigeria",
-        "country": "Nigeria",
-        "result": "written",
-        "slug": "nigeria-betting-tips-yoruba-igbo-rivalry"
-      },
       {
         "keyword": "Coupe CAF Tous les résultats de ce samedi betting tips Morocco",
         "country": "Morocco",
-        "result": "failed",
-        "reason": "json_parse_error: Extra data: line 9 column 1 (char 452)"
+        "result": "written",
+        "slug": "coupe-caf-samedi-tous-les-resultats-betting-tips-maroc"
       },
       {
-        "keyword": "Coupe CAF Tous les résultats de ce samedi betting tips Uganda",
-        "country": "Uganda",
+        "keyword": "Coupe CAF Tous les résultats de ce samedi betting tips Zambia",
+        "country": "Zambia",
         "result": "written",
-        "slug": "caf-match-betting-tips-uganda"
+        "slug": "coupe-caf-saturday-results-betting-tips-zambia"
+      },
+      {
+        "keyword": "Coupe CAF Tous les résultats de ce samedi betting tips Ethiopia",
+        "country": "Ethiopia",
+        "result": "written",
+        "slug": "ethiopia-afcon-saturday-betting-tips-guide"
       }
     ]
   }
