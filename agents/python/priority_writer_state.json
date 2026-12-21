@@ -3432,11 +3432,15 @@
     "Coupe CAF Tous les résultats de ce samedi betting tips Liberia": {
       "slug": "caf-confederation-cup-saturday-betting-tips-liberia",
       "posted_at": "2026-12-21T05:26:25.429348+00:00"
+    },
+    "Coupe CAF Tous les résultats de ce samedi betting tips Sierra Leone": {
+      "slug": "coupe-caf-tous-les-resultats-de-ce-samedi-betting-tips-sierra-leone",
+      "posted_at": "2026-12-21T07:30:33.350403+00:00"
     }
   },
   "last_run": {
-    "checked_at": "2026-12-21T05:26:29.000789+00:00",
-    "candidates_available": 202,
+    "checked_at": "2026-12-21T07:37:51.403993+00:00",
+    "candidates_available": 201,
     "attempted": 3,
     "written": 1,
     "attempts": [
@@ -3444,19 +3448,19 @@
         "keyword": "Senate passes Protect College Sports Act; NCAA calls betting tips Namibia",
         "country": "Namibia",
         "result": "failed",
-        "reason": "quality_gate: final line was 'You can use FNB Namibia, Standard Bank Namibia, Bank Transfer, Visa, or Mastercard. Each bookmaker accepts all of these methods, though some may charge a small fee for card payments.', must be exactly '*18+ | Bet Responsibly | T&Cs Apply*'"
+        "reason": "missing_output_markers"
       },
       {
         "keyword": "Coupe CAF Tous les résultats de ce samedi betting tips Sierra Leone",
         "country": "Sierra Leone",
-        "result": "failed",
-        "reason": "json_parse_error: Extra data: line 9 column 1 (char 473)"
+        "result": "written",
+        "slug": "coupe-caf-tous-les-resultats-de-ce-samedi-betting-tips-sierra-leone"
       },
       {
-        "keyword": "Coupe CAF Tous les résultats de ce samedi betting tips Liberia",
-        "country": "Liberia",
-        "result": "written",
-        "slug": "caf-confederation-cup-saturday-betting-tips-liberia"
+        "keyword": "Coupe CAF Tous les résultats de ce samedi betting tips Rwanda",
+        "country": "Rwanda",
+        "result": "failed",
+        "reason": "quality_gate: only 731 words (minimum 1000); final line was 'You can contact the Rwanda Gaming Commission (RGC) for support by visiting their website or contacting them directly.', must be exactly '*18+ | Bet Responsibly | T&Cs Apply*'"
       }
     ]
   }
