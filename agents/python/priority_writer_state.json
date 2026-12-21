@@ -3440,31 +3440,39 @@
     "Euromatch NPFL Barau FC Coach Shrugs Off Katsina betting tips Nigeria": {
       "slug": "euromatch-npfl-barau-fc-katsina-betting-tips",
       "posted_at": "2026-12-21T11:26:42.848345+00:00"
+    },
+    "EXCLUSIVE PSL club suspend head coach betting tips South Africa": {
+      "slug": "psl-club-suspend-head-coach-betting-tips",
+      "posted_at": "2026-12-21T13:26:59.643365+00:00"
+    },
+    "Nigeria NPFL - Rivers United Overtake Rangers As betting tips Tanzania": {
+      "slug": "nigeria-npfl-rivers-united-overtake-rangers-betting-tips-tanzania",
+      "posted_at": "2026-12-21T13:27:27.337413+00:00"
     }
   },
   "last_run": {
-    "checked_at": "2026-12-21T11:28:21.680680+00:00",
-    "candidates_available": 212,
+    "checked_at": "2026-12-21T13:27:31.824641+00:00",
+    "candidates_available": 211,
     "attempted": 3,
-    "written": 1,
+    "written": 2,
     "attempts": [
-      {
-        "keyword": "Euromatch NPFL Barau FC Coach Shrugs Off Katsina betting tips Nigeria",
-        "country": "Nigeria",
-        "result": "written",
-        "slug": "euromatch-npfl-barau-fc-katsina-betting-tips"
-      },
       {
         "keyword": "Leopards skin Mathare United end winless run betting tips Kenya",
         "country": "Kenya",
         "result": "failed",
-        "reason": "quality_gate: final line was 'No. Only bookmakers holding a BCLB licence are guaranteed to follow Kenyan regulations. Unlicensed sites lack consumer protection and may expose you to fraud.', must be exactly '*18+ | Bet Responsibly | T&Cs Apply*'"
+        "reason": "quality_gate: final line was 'WinWinBet Kenya’s licence is reported as Curaçao by third‑party reviews and is not independently verified by the BCLB, so bettors should verify its status before playing.', must be exactly '*18+ | Bet Responsibly | T&Cs Apply*'"
       },
       {
         "keyword": "EXCLUSIVE PSL club suspend head coach betting tips South Africa",
         "country": "South Africa",
-        "result": "failed",
-        "reason": "json_parse_error: Extra data: line 9 column 1 (char 490)"
+        "result": "written",
+        "slug": "psl-club-suspend-head-coach-betting-tips"
+      },
+      {
+        "keyword": "Nigeria NPFL - Rivers United Overtake Rangers As betting tips Tanzania",
+        "country": "Tanzania",
+        "result": "written",
+        "slug": "nigeria-npfl-rivers-united-overtake-rangers-betting-tips-tanzania"
       }
     ]
   }
