@@ -3436,31 +3436,35 @@
     "Coupe CAF Tous les résultats de ce samedi betting tips Sierra Leone": {
       "slug": "coupe-caf-tous-les-resultats-de-ce-samedi-betting-tips-sierra-leone",
       "posted_at": "2026-12-21T07:30:33.350403+00:00"
+    },
+    "Euromatch NPFL Barau FC Coach Shrugs Off Katsina betting tips Nigeria": {
+      "slug": "euromatch-npfl-barau-fc-katsina-betting-tips",
+      "posted_at": "2026-12-21T11:26:42.848345+00:00"
     }
   },
   "last_run": {
-    "checked_at": "2026-12-21T07:37:51.403993+00:00",
-    "candidates_available": 201,
+    "checked_at": "2026-12-21T11:28:21.680680+00:00",
+    "candidates_available": 212,
     "attempted": 3,
     "written": 1,
     "attempts": [
       {
-        "keyword": "Senate passes Protect College Sports Act; NCAA calls betting tips Namibia",
-        "country": "Namibia",
-        "result": "failed",
-        "reason": "missing_output_markers"
-      },
-      {
-        "keyword": "Coupe CAF Tous les résultats de ce samedi betting tips Sierra Leone",
-        "country": "Sierra Leone",
+        "keyword": "Euromatch NPFL Barau FC Coach Shrugs Off Katsina betting tips Nigeria",
+        "country": "Nigeria",
         "result": "written",
-        "slug": "coupe-caf-tous-les-resultats-de-ce-samedi-betting-tips-sierra-leone"
+        "slug": "euromatch-npfl-barau-fc-katsina-betting-tips"
       },
       {
-        "keyword": "Coupe CAF Tous les résultats de ce samedi betting tips Rwanda",
-        "country": "Rwanda",
+        "keyword": "Leopards skin Mathare United end winless run betting tips Kenya",
+        "country": "Kenya",
         "result": "failed",
-        "reason": "quality_gate: only 731 words (minimum 1000); final line was 'You can contact the Rwanda Gaming Commission (RGC) for support by visiting their website or contacting them directly.', must be exactly '*18+ | Bet Responsibly | T&Cs Apply*'"
+        "reason": "quality_gate: final line was 'No. Only bookmakers holding a BCLB licence are guaranteed to follow Kenyan regulations. Unlicensed sites lack consumer protection and may expose you to fraud.', must be exactly '*18+ | Bet Responsibly | T&Cs Apply*'"
+      },
+      {
+        "keyword": "EXCLUSIVE PSL club suspend head coach betting tips South Africa",
+        "country": "South Africa",
+        "result": "failed",
+        "reason": "json_parse_error: Extra data: line 9 column 1 (char 490)"
       }
     ]
   }
