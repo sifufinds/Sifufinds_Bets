@@ -1,31 +1,13 @@
 {
   "date": "2026-12-21",
-  "total": 175,
+  "total": 174,
   "by_severity": {
     "CRITICAL": 0,
-    "HIGH": 5,
-    "MEDIUM": 169,
+    "HIGH": 1,
+    "MEDIUM": 172,
     "INFO": 1
   },
   "issues": [
-    {
-      "severity": "HIGH",
-      "check": "title_length",
-      "page": "nfl-playoff-exits-gerwyn-price-darts-news",
-      "detail": "Title 66 chars (max 60): 'NFL Playoff Eliminations & Gerwyn Price Darts Exit: Betting Impact'"
-    },
-    {
-      "severity": "HIGH",
-      "check": "title_length",
-      "page": "nigeria-npfl-rivers-united-rangers-betting-tips-zambia",
-      "detail": "Title 68 chars (max 60): 'Nigeria NPFL Betting Tips: Rivers United vs Rangers Guide for Zambia'"
-    },
-    {
-      "severity": "HIGH",
-      "check": "title_length",
-      "page": "nigeria-npfl-rivers-united-overtake-rangers-betting-tips-uganda",
-      "detail": "Title 68 chars (max 60): 'Nigeria NPFL: Rivers United Overtake Rangers Betting Tips for Uganda'"
-    },
     {
       "severity": "HIGH",
       "check": "title_length",
@@ -33,10 +15,22 @@
       "detail": "Title too short (5 chars)"
     },
     {
-      "severity": "HIGH",
-      "check": "meta_desc_length",
+      "severity": "MEDIUM",
+      "check": "potential_duplicate",
       "page": "nigeria-npfl-rivers-united-rangers-betting-tips-zambia",
-      "detail": "Excerpt 159 chars (max 155)"
+      "detail": "High title overlap (5 meaningful tokens) with 'nigeria-npfl-rivers-united-overtake-rangers-betting-tips-uganda' \u2014 consider noindex"
+    },
+    {
+      "severity": "MEDIUM",
+      "check": "potential_duplicate",
+      "page": "nigeria-npfl-rivers-united-rangers-betting-tips-zambia",
+      "detail": "High title overlap (5 meaningful tokens) with 'nigeria-npfl-rivers-united-overtake-rangers-betting-tips-tanzania' \u2014 consider noindex"
+    },
+    {
+      "severity": "MEDIUM",
+      "check": "potential_duplicate",
+      "page": "nigeria-npfl-rivers-united-overtake-rangers-betting-tips-uganda",
+      "detail": "High title overlap (6 meaningful tokens) with 'nigeria-npfl-rivers-united-overtake-rangers-betting-tips-tanzania' \u2014 consider noindex"
     },
     {
       "severity": "MEDIUM",
