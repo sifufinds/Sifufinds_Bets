@@ -1,25 +1,13 @@
 {
   "date": "2026-12-21",
-  "total": 174,
+  "total": 171,
   "by_severity": {
     "CRITICAL": 0,
-    "HIGH": 5,
-    "MEDIUM": 168,
+    "HIGH": 1,
+    "MEDIUM": 169,
     "INFO": 1
   },
   "issues": [
-    {
-      "severity": "HIGH",
-      "check": "title_length",
-      "page": "stick-banned-erasmus-betting-tips-ivory-coast",
-      "detail": "Title 81 chars (max 60): 'Springboks assistant coach Stick banned like Erasmus betting tips for '"
-    },
-    {
-      "severity": "HIGH",
-      "check": "title_length",
-      "page": "springboks-assistant-coach-stick-banned-like-erasmus-betting-tips-zimbabwe",
-      "detail": "Title 76 chars (max 60): 'Springboks assistant coach Stick banned like Erasmus betting tips \u2013 Zi'"
-    },
     {
       "severity": "HIGH",
       "check": "title_length",
@@ -27,16 +15,10 @@
       "detail": "Title too short (5 chars)"
     },
     {
-      "severity": "HIGH",
-      "check": "meta_desc_length",
-      "page": "stick-banned-erasmus-betting-tips-ivory-coast",
-      "detail": "Excerpt 182 chars (max 155)"
-    },
-    {
-      "severity": "HIGH",
-      "check": "meta_desc_length",
-      "page": "springboks-stick-ban-betting-tips-mozambique",
-      "detail": "Excerpt 169 chars (max 155)"
+      "severity": "MEDIUM",
+      "check": "potential_duplicate",
+      "page": "springboks-assistant-coach-stick-banned-like-erasmus-betting-tips-zimbabwe",
+      "detail": "High title overlap (7 meaningful tokens) with 'stick-banned-erasmus-betting-tips-ivory-coast' \u2014 consider noindex"
     },
     {
       "severity": "MEDIUM",
