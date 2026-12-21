@@ -3396,31 +3396,43 @@
     "Coupe CAF Tous les résultats de ce samedi betting tips Senegal": {
       "slug": "coupe-caf-tous-les-resultats-de-ce-samedi-betting-tips-senegal",
       "posted_at": "2026-12-20T18:20:03.571439+00:00"
+    },
+    "Coupe CAF Tous les résultats de ce samedi betting tips Cameroon": {
+      "slug": "coupe-caf-samedi-resultats-conseils-pari-cameroun",
+      "posted_at": "2026-12-21T01:13:33.824047+00:00"
+    },
+    "Coupe CAF Tous les résultats de ce samedi betting tips Zimbabwe": {
+      "slug": "caf-conference-cup-saturday-betting-tips-zimbabwe",
+      "posted_at": "2026-12-21T01:13:48.905408+00:00"
+    },
+    "Coupe CAF Tous les résultats de ce samedi betting tips Mozambique": {
+      "slug": "caf-coupe-de-la-confederation-betting-tips-mozambique",
+      "posted_at": "2026-12-21T01:14:12.005460+00:00"
     }
   },
   "last_run": {
-    "checked_at": "2026-12-20T18:20:08.289154+00:00",
-    "candidates_available": 212,
+    "checked_at": "2026-12-21T01:14:15.720764+00:00",
+    "candidates_available": 210,
     "attempted": 3,
-    "written": 2,
+    "written": 3,
     "attempts": [
-      {
-        "keyword": "Coupe CAF Tous les résultats de ce samedi betting tips Ivory Coast",
-        "country": "Ivory Coast",
-        "result": "written",
-        "slug": "coupe-caf-betting-tips-ivory-coast"
-      },
       {
         "keyword": "Coupe CAF Tous les résultats de ce samedi betting tips Cameroon",
         "country": "Cameroon",
-        "result": "failed",
-        "reason": "quality_gate: final line was 'Betting in Cameroon falls under the Autorité des Marchés des Jeux (AMJ). PMUC Cameroun, 1xBet Cameroun, Melbet Cameroun, FairPari Cameroon, and BetPawa Cameroon are AMJ Licensed, whereas WinWinBet Cameroun has a Curaçao licence reported by third-party reviews that is not independently verified.', must be exactly '*18+ | Bet Responsibly | T&Cs Apply*'"
+        "result": "written",
+        "slug": "coupe-caf-samedi-resultats-conseils-pari-cameroun"
       },
       {
-        "keyword": "Coupe CAF Tous les résultats de ce samedi betting tips Senegal",
-        "country": "Senegal",
+        "keyword": "Coupe CAF Tous les résultats de ce samedi betting tips Zimbabwe",
+        "country": "Zimbabwe",
         "result": "written",
-        "slug": "coupe-caf-tous-les-resultats-de-ce-samedi-betting-tips-senegal"
+        "slug": "caf-conference-cup-saturday-betting-tips-zimbabwe"
+      },
+      {
+        "keyword": "Coupe CAF Tous les résultats de ce samedi betting tips Mozambique",
+        "country": "Mozambique",
+        "result": "written",
+        "slug": "caf-coupe-de-la-confederation-betting-tips-mozambique"
       }
     ]
   }
