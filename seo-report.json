@@ -1,13 +1,19 @@
 {
   "date": "2026-12-21",
-  "total": 174,
+  "total": 175,
   "by_severity": {
     "CRITICAL": 0,
-    "HIGH": 4,
+    "HIGH": 5,
     "MEDIUM": 169,
     "INFO": 1
   },
   "issues": [
+    {
+      "severity": "HIGH",
+      "check": "title_length",
+      "page": "nfl-ravens-officiating-bayern-kane-sports-news",
+      "detail": "Title 70 chars (max 60): \"NFL & EPL Sports News: Ravens Official Controversy & Bayern's Kane Bet\""
+    },
     {
       "severity": "HIGH",
       "check": "title_length",
