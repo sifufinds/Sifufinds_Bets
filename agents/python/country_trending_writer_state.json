@@ -906,7 +906,7 @@
     }
   },
   "last_run": {
-    "checked_at": "2026-12-21T11:39:24.596635+00:00",
+    "checked_at": "2026-12-21T13:38:07.346560+00:00",
     "candidates_available": 388,
     "attempted": 3,
     "written": 0,
@@ -915,19 +915,19 @@
         "keyword": "Euromatch NPFL Barau FC Coach Shrugs Off Katsina betting tips Nigeria",
         "country": "Nigeria",
         "result": "failed",
-        "reason": "fact_check: Barau FC sits mid‑table, 12th out of 20, while Katsina United remains just above the drop zone.; The next game for Barau is against Enugu Rangers; 22Bet – 100 % first deposit bonus up to ₦207,500, wagering x5, minimum stake ₦100. Payment methods include OPay, Bank Transfer, Visa, Mastercard, MTN MoMo.; 1xBet – 300 % first deposit bonus up to ₦1,200,000, wagering x5 on accumulators at min odds 1.40. Payments accepted are OPay, PalmPay, Bank Transfer, Visa, Mastercard, MTN MoMo.; Melbet – 200 % first deposit bonus up to ₦480,000, wagering x5 at min odds 1.40. Supports OPay, Bank Transfer, Visa, Mastercard, MTN MoMo.; Paripesa – 200 % first deposit bonus up to ₦200,000, wagering x5 at min odds 1.40. Payments include OPay, PalmPay, Bank Transfer, Visa, Mastercard.; Linebet – 100 % first deposit bonus up to ₦180,000, wagering x5 at min odds 1.40. Payment options are OPay, PalmPay, Bank Transfer, Visa, Mastercard, MTN MoMo.; WinWinBet – Welcome offer with promo code SIFUKAI, licence from Curaçao.; 1xBet offers a 300 % match up to ₦1,200,000, which is the highest available among the listed operators."
+        "reason": "json_parse_error: Extra data: line 9 column 1 (char 480)"
       },
       {
         "keyword": "Leopards skin Mathare United end winless run betting tips Kenya",
         "country": "Kenya",
         "result": "failed",
-        "reason": "fact_check: The match, played at the Nairobi City Stadium; lifted the team back into the top tier of the Kenya Premier League; next fixtures against Bandari and Tusker; SportPesa Kenya | 300 % Karibu Gift on first deposit | KSh 10 | M‑Pesa, Airtel Money, Bank Transfer, Visa, Mastercard; 22Bet Kenya | 100 % first‑deposit bonus up to KSh 19 000 | KSh 100 | M‑Pesa, Airtel Money, Visa, Mastercard; 1xBet Kenya | 200 % first‑deposit bonus up to KSh 20 000 | KSh 50 | M‑Pesa, Airtel Money, Visa, Mastercard; HelaBet Kenya | 100 % welcome bonus up to KSh 5 000 | KSh 10 | M‑Pesa, Airtel Money, Bank Transfer; Melbet Kenya | 300 % first‑deposit bonus up to KSh 1 500 | KSh 50 | M‑Pesa, Airtel Money, Visa, Mastercard; Equitel, and the USSD *644# service; SportPesa Kenya typically offers slightly higher odds for a Leopards win compared to other local bookmakers such as 22Bet"
+        "reason": "fact_check: SportPesa Kenya provides a 300% Welcome Karibu Gift on your first deposit.; 22Bet Kenya offers a 100% first deposit bonus up to KSh 19,000.; 1xBet Kenya matches the 200% first deposit bonus up to KSh 20,000.; Melbet Kenya offers a 300% first deposit bonus but caps it at KSh 1,500.; HelaBet Kenya provides a 100% welcome bonus up to KSh 5,000."
       },
       {
         "keyword": "EXCLUSIVE PSL club suspend head coach betting tips South Africa",
         "country": "South Africa",
         "result": "failed",
-        "reason": "fact_check: 100% First Deposit Bonus up to €100 (wagering applies; not valid for crypto); R10; wager x5 accumulators at min odds 1.40, 30 days; R20; 200% First Deposit Bonus up to R2,340 with code WBONUS1 (wager x5 at min odds 1.40, 30 days); 200% First Deposit Bonus up to R4,500 with code SIFUKAI (wager x5 at min odds 1.40, 30 days); FairPari South Africa lists an NGB licence and starts from a R10 minimum deposit, while Linebet South Africa lists a Curaçao licence and requires a R20 minimum deposit with accumulator wagering conditions."
+        "reason": "AIProvidersExhausted"
       }
     ]
   }
