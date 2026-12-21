@@ -906,7 +906,7 @@
     }
   },
   "last_run": {
-    "checked_at": "2026-12-21T13:38:07.346560+00:00",
+    "checked_at": "2026-12-21T15:42:02.223554+00:00",
     "candidates_available": 388,
     "attempted": 3,
     "written": 0,
@@ -915,17 +915,11 @@
         "keyword": "Euromatch NPFL Barau FC Coach Shrugs Off Katsina betting tips Nigeria",
         "country": "Nigeria",
         "result": "failed",
-        "reason": "json_parse_error: Extra data: line 9 column 1 (char 480)"
+        "reason": "missing_output_markers"
       },
       {
         "keyword": "Leopards skin Mathare United end winless run betting tips Kenya",
         "country": "Kenya",
-        "result": "failed",
-        "reason": "fact_check: SportPesa Kenya provides a 300% Welcome Karibu Gift on your first deposit.; 22Bet Kenya offers a 100% first deposit bonus up to KSh 19,000.; 1xBet Kenya matches the 200% first deposit bonus up to KSh 20,000.; Melbet Kenya offers a 300% first deposit bonus but caps it at KSh 1,500.; HelaBet Kenya provides a 100% welcome bonus up to KSh 5,000."
-      },
-      {
-        "keyword": "EXCLUSIVE PSL club suspend head coach betting tips South Africa",
-        "country": "South Africa",
         "result": "failed",
         "reason": "AIProvidersExhausted"
       }
