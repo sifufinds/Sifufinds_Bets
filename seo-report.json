@@ -1,24 +1,42 @@
 {
-  "date": "2026-12-20",
-  "total": 171,
+  "date": "2026-12-21",
+  "total": 174,
   "by_severity": {
     "CRITICAL": 0,
-    "HIGH": 2,
+    "HIGH": 5,
     "MEDIUM": 168,
     "INFO": 1
   },
   "issues": [
     {
       "severity": "HIGH",
-      "check": "meta_desc_length",
-      "page": "caf-match-betting-tips-uganda",
-      "detail": "Excerpt 157 chars (max 155)"
+      "check": "title_length",
+      "page": "stick-banned-erasmus-betting-tips-ivory-coast",
+      "detail": "Title 81 chars (max 60): 'Springboks assistant coach Stick banned like Erasmus betting tips for '"
+    },
+    {
+      "severity": "HIGH",
+      "check": "title_length",
+      "page": "springboks-assistant-coach-stick-banned-like-erasmus-betting-tips-zimbabwe",
+      "detail": "Title 76 chars (max 60): 'Springboks assistant coach Stick banned like Erasmus betting tips \u2013 Zi'"
+    },
+    {
+      "severity": "HIGH",
+      "check": "title_length",
+      "page": "coupe-caf-tous-les-resultats-de-ce-samedi-betting-tips-senegal",
+      "detail": "Title too short (5 chars)"
     },
     {
       "severity": "HIGH",
       "check": "meta_desc_length",
-      "page": "nigeria-betting-tips-yoruba-igbo-rivalry",
-      "detail": "Excerpt 157 chars (max 155)"
+      "page": "stick-banned-erasmus-betting-tips-ivory-coast",
+      "detail": "Excerpt 182 chars (max 155)"
+    },
+    {
+      "severity": "HIGH",
+      "check": "meta_desc_length",
+      "page": "springboks-stick-ban-betting-tips-mozambique",
+      "detail": "Excerpt 169 chars (max 155)"
     },
     {
       "severity": "MEDIUM",
@@ -1031,8 +1049,8 @@
     {
       "severity": "INFO",
       "check": "formulaic_opener",
-      "page": "51 posts",
-      "detail": "51 posts still open with a banned formulaic phrase (see CLAUDE.md Voice & Language Rules) \u2014 queued in agent_content_backfill.py's rewrite pipeline, not auto-fixable here"
+      "page": "50 posts",
+      "detail": "50 posts still open with a banned formulaic phrase (see CLAUDE.md Voice & Language Rules) \u2014 queued in agent_content_backfill.py's rewrite pipeline, not auto-fixable here"
     }
   ]
 }
