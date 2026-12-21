@@ -906,7 +906,7 @@
     }
   },
   "last_run": {
-    "checked_at": "2026-12-21T03:22:03.257806+00:00",
+    "checked_at": "2026-12-21T04:00:41.708156+00:00",
     "candidates_available": 389,
     "attempted": 3,
     "written": 0,
@@ -915,19 +915,19 @@
         "keyword": "Netflix wins US rights 2030 & 2034 World betting tips Ghana",
         "country": "Ghana",
         "result": "failed",
-        "reason": "fact_check: fact-checker response was not valid JSON"
+        "reason": "fact_check: Netflix’s $4 billion US deal for the 2030 and 2034 men’s World Cups; Netflix will stream matches live, meaning the feed will be available in real time.; 150 % Free Bet up to GH₵500; 50 % Match up to GH₵200; 100 % Match up to GH₵1,491; 200 % Match up to GH₵2,846; 300 % Match up to GH₵1,500; Promo code SIFUKAI (terms vary); Minimum Deposit GH₵1; Minimum Deposit GH₵2; Minimum Deposit GH₵5; Minimum Odds for Bonus 3.15; Minimum Odds for Bonus 1.40; Bonus Expiry 7 days"
       },
       {
         "keyword": "Identical twin sisters marry Yoruba, Igbo men joint betting tips Nigeria",
         "country": "Nigeria",
         "result": "failed",
-        "reason": "json_parse_error: Extra data: line 9 column 1 (char 422)"
+        "reason": "quality_gate: only 439 words (minimum 600); no '## FAQ' section heading found; fewer than 3 '### ' FAQ question headings found; final line was 'In conclusion, the joint wedding ceremony of identical twin sisters, Taiwo and Kehinde Awelewa, and their husbands was a historic event that marked a significant milestone in the lives of the twins and their husbands. The ceremony was a beautiful blend of cultures, and it brought together two different ethnic groups in a union of love.', must be exactly '*18+ | Bet Responsibly | T&Cs Apply*'"
       },
       {
         "keyword": "Real Madrid vs Deportivo betting tips Kenya",
         "country": "Kenya",
         "result": "failed",
-        "reason": "fact_check: Kylian Mbappe reached a major La Liga milestone ahead of Real Madrid vs Deportivo as Real Madrid chased league leaders Barcelona.; Kenya bettors review Kylian Mbappe's milestone in Real Madrid vs Deportivo"
+        "reason": "missing_output_markers"
       }
     ]
   }
