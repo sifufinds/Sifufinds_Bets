@@ -3428,31 +3428,35 @@
     "Ligue des champions CAF Anthony Mligo forfait pour betting tips Ethiopia": {
       "slug": "ligue-des-champions-caf-anthony-mligo-forfait-pour-betting-tips-ethiopia",
       "posted_at": "2026-12-21T03:40:55.257899+00:00"
+    },
+    "Coupe CAF Tous les résultats de ce samedi betting tips Liberia": {
+      "slug": "caf-confederation-cup-saturday-betting-tips-liberia",
+      "posted_at": "2026-12-21T05:26:25.429348+00:00"
     }
   },
   "last_run": {
-    "checked_at": "2026-12-21T03:47:28.459154+00:00",
-    "candidates_available": 204,
+    "checked_at": "2026-12-21T05:26:29.000789+00:00",
+    "candidates_available": 202,
     "attempted": 3,
-    "written": 2,
+    "written": 1,
     "attempts": [
-      {
-        "keyword": "Ligue des champions CAF Anthony Mligo forfait pour betting tips Zambia",
-        "country": "Zambia",
-        "result": "written",
-        "slug": "caf-champions-league-anthony-mligo-injury-betting-tips-zambia"
-      },
-      {
-        "keyword": "Ligue des champions CAF Anthony Mligo forfait pour betting tips Ethiopia",
-        "country": "Ethiopia",
-        "result": "written",
-        "slug": "ligue-des-champions-caf-anthony-mligo-forfait-pour-betting-tips-ethiopia"
-      },
       {
         "keyword": "Senate passes Protect College Sports Act; NCAA calls betting tips Namibia",
         "country": "Namibia",
         "result": "failed",
-        "reason": "quality_gate: only 627 words (minimum 1000); no '## FAQ' section heading found; fewer than 3 '### ' FAQ question headings found; final line was 'The Protect College Sports Act is a landmark bill that will have far-reaching implications for college athletes, coaches, and fans. As the sports world continues to evolve, one thing is certain: college sports will never be the same again.', must be exactly '*18+ | Bet Responsibly | T&Cs Apply*'"
+        "reason": "quality_gate: final line was 'You can use FNB Namibia, Standard Bank Namibia, Bank Transfer, Visa, or Mastercard. Each bookmaker accepts all of these methods, though some may charge a small fee for card payments.', must be exactly '*18+ | Bet Responsibly | T&Cs Apply*'"
+      },
+      {
+        "keyword": "Coupe CAF Tous les résultats de ce samedi betting tips Sierra Leone",
+        "country": "Sierra Leone",
+        "result": "failed",
+        "reason": "json_parse_error: Extra data: line 9 column 1 (char 473)"
+      },
+      {
+        "keyword": "Coupe CAF Tous les résultats de ce samedi betting tips Liberia",
+        "country": "Liberia",
+        "result": "written",
+        "slug": "caf-confederation-cup-saturday-betting-tips-liberia"
       }
     ]
   }
