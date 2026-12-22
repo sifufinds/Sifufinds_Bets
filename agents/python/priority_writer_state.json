@@ -3504,31 +3504,35 @@
     "Afrique Foot Pyramids FC à l’honneur en Premier betting tips Egypt": {
       "slug": "egypt-betting-tips-pyramids-fc-premier-league",
       "posted_at": "2026-12-22T12:59:57.955916+00:00"
+    },
+    "Afrique Foot Pyramids FC à l’honneur en Premier betting tips Uganda": {
+      "slug": "pyramides-fc-premier-league-betting-uganda",
+      "posted_at": "2026-12-22T15:00:51.529130+00:00"
     }
   },
   "last_run": {
-    "checked_at": "2026-12-22T13:00:01.865667+00:00",
-    "candidates_available": 212,
+    "checked_at": "2026-12-22T15:00:55.514097+00:00",
+    "candidates_available": 210,
     "attempted": 3,
-    "written": 2,
+    "written": 1,
     "attempts": [
-      {
-        "keyword": "CONFIRMED Extended break Chiefs fixture changes betting tips South Africa",
-        "country": "South Africa",
-        "result": "written",
-        "slug": "chiefs-extended-break-fixture-changes-betting-tips-south-africa"
-      },
       {
         "keyword": "Afrique Foot Pyramids FC à l’honneur en Premier betting tips Tanzania",
         "country": "Tanzania",
         "result": "failed",
-        "reason": "quality_gate: final line was 'WinWinBet lists a Curaçao licence reported by third‑party reviews, but the licence is not independently verified, so players should confirm its status on the operator’s website before depositing.', must be exactly '*18+ | Bet Responsibly | T&Cs Apply*'"
+        "reason": "quality_gate: final line was 'Not always. SportPesa’s 250% Karibu Gift is usually applied automatically to new accounts. 1xBet and 22Bet may also apply their first deposit bonuses automatically. However, WinWinBet requires the code SIFUKAI. Always check the specific terms and conditions on the bookmaker’s website before depositing.', must be exactly '*18+ | Bet Responsibly | T&Cs Apply*'"
       },
       {
-        "keyword": "Afrique Foot Pyramids FC à l’honneur en Premier betting tips Egypt",
-        "country": "Egypt",
+        "keyword": "Afrique Foot Pyramids FC à l’honneur en Premier betting tips Morocco",
+        "country": "Morocco",
+        "result": "failed",
+        "reason": "json_parse_error: Extra data: line 9 column 1 (char 456)"
+      },
+      {
+        "keyword": "Afrique Foot Pyramids FC à l’honneur en Premier betting tips Uganda",
+        "country": "Uganda",
         "result": "written",
-        "slug": "egypt-betting-tips-pyramids-fc-premier-league"
+        "slug": "pyramides-fc-premier-league-betting-uganda"
       }
     ]
   }
