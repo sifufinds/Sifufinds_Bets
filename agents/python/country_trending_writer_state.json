@@ -906,7 +906,7 @@
     }
   },
   "last_run": {
-    "checked_at": "2026-12-23T17:03:23.736490+00:00",
+    "checked_at": "2026-12-23T19:04:05.693187+00:00",
     "candidates_available": 389,
     "attempted": 3,
     "written": 0,
@@ -915,19 +915,19 @@
         "keyword": "Don’t give up Nigeria, better days ahead, Makinde betting tips Nigeria",
         "country": "Nigeria",
         "result": "failed",
-        "reason": "fact_check: fact-checker response was not valid JSON"
+        "reason": "json_parse_error: Extra data: line 9 column 1 (char 423)"
       },
       {
         "keyword": "How Many Wins Do Newcastle Need Qualify Europe? betting tips Kenya",
         "country": "Kenya",
         "result": "failed",
-        "reason": "fact_check: BetSifuFinds data shows that the path to Europe is not just about winning every game. It depends on results from rivals like Liverpool and Aston Villa.; If Newcastle wins their next five games, they likely secure their spot.; If they win four and draw one, they are still in the mix.; SportPesa Kenya stands out with its 300% Karibu Gift.; If SportPesa offers 1.60 and 1xBet offers 1.62, the latter is better.; Use USSD *644# to check balances and place bets quickly."
+        "reason": "json_parse_error: Extra data: line 9 column 1 (char 448)"
       },
       {
         "keyword": "Yussif Saidu scores four five as tactical switch betting tips Ghana",
         "country": "Ghana",
         "result": "failed",
-        "reason": "fact_check: Sportybet offers a 150% welcome bonus up to GH₵500 as a free bet.; To claim this, you need a minimum deposit of GH₵1.; The free bet gifts have a minimum odds requirement of 3.15 and expire after seven days.; Betway Ghana provides a 50% welcome bonus up to GH₵200.; Their minimum deposit is GH₵2.; 1xBet Ghana offers a 200% first deposit bonus up to GH₵2,846.; The minimum deposit here is GH₵5.; The wagering requirement is 5x at minimum odds of 1.40, valid for 30 days.; The minimum odds requirement for the Sportybet Ghana free bet is 3.15.; The 21-year-old winger"
+        "reason": "fact_check: Sportybet Ghana lists the 2‑1 win at a lower figure than Betway Ghana; Sportybet’s 150 % welcome bonus or Betway’s 50 % bonus; minimum deposit is just GH₵1 or GH₵2; Sportybet Ghana offers a 150 % welcome bonus up to GH₵500 as a free bet; Betway gives a 50 % bonus up to GH₵200; all the GCA‑licensed bookmakers listed – Sportybet, Betway, 22Bet, 1xBet and Melbet – accept MTN MoMo, Vodafone Cash, AirtelTigo Money, Visa and Mastercard for deposits"
       }
     ]
   }
