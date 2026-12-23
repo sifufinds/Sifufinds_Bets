@@ -1,10 +1,10 @@
 {
   "date": "2026-12-23",
-  "total": 199,
+  "total": 200,
   "by_severity": {
     "CRITICAL": 0,
     "HIGH": 1,
-    "MEDIUM": 197,
+    "MEDIUM": 198,
     "INFO": 1
   },
   "issues": [
@@ -13,6 +13,12 @@
       "check": "title_length",
       "page": "coupe-caf-tous-les-resultats-de-ce-samedi-betting-tips-senegal",
       "detail": "Title too short (5 chars)"
+    },
+    {
+      "severity": "MEDIUM",
+      "check": "potential_duplicate",
+      "page": "tanzania-afcon-2027-cultural-centres-ethiopia-betting",
+      "detail": "High title overlap (6 meaningful tokens) with 'tanzania-cultural-centres-afcon-2027-betting-insights-zambia' \u2014 consider noindex"
     },
     {
       "severity": "MEDIUM",
