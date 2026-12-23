@@ -1,9 +1,9 @@
 {
   "date": "2026-12-23",
-  "total": 199,
+  "total": 202,
   "by_severity": {
     "CRITICAL": 0,
-    "HIGH": 1,
+    "HIGH": 4,
     "MEDIUM": 197,
     "INFO": 1
   },
@@ -11,8 +11,26 @@
     {
       "severity": "HIGH",
       "check": "title_length",
+      "page": "ngezanas-return-action-south-africa-betting-tips",
+      "detail": "Title 64 chars (max 60): \"Ngezana's Return Action: South Africa Betting Tips & Top Bonuses\""
+    },
+    {
+      "severity": "HIGH",
+      "check": "title_length",
+      "page": "tanzania-afcon-2027-betting-tips",
+      "detail": "Title 61 chars (max 60): 'Tanzania AFCON 2027 Betting Tips & Best Bookmakers Comparison'"
+    },
+    {
+      "severity": "HIGH",
+      "check": "title_length",
       "page": "coupe-caf-tous-les-resultats-de-ce-samedi-betting-tips-senegal",
       "detail": "Title too short (5 chars)"
+    },
+    {
+      "severity": "HIGH",
+      "check": "meta_desc_length",
+      "page": "tanzania-afcon-2027-betting-tips",
+      "detail": "Excerpt 156 chars (max 155)"
     },
     {
       "severity": "MEDIUM",
