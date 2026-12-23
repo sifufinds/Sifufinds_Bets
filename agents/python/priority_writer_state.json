@@ -3560,31 +3560,42 @@
     "Afrique Foot Pyramids FC à l’honneur en Premier betting tips Malawi": {
       "slug": "africa-foot-pyramids-fc-premier-betting-tips-malawi",
       "posted_at": "2026-12-23T04:08:31.893270+00:00"
+    },
+    "best betting bonus Rwanda 2026": {
+      "skipped": "already_covered_by_existing_post"
+    },
+    "Afrique Foot Pyramids FC à l’honneur en Premier betting tips Liberia": {
+      "slug": "liberia-football-tips-pyramids-fc-premier-betting-offers",
+      "posted_at": "2026-12-23T08:09:02.095176+00:00"
+    },
+    "Afrique Foot Pyramids FC à l’honneur en Premier betting tips Angola": {
+      "slug": "pyramids-fc-premier-betting-tips-angola",
+      "posted_at": "2026-12-23T08:10:01.006653+00:00"
     }
   },
   "last_run": {
-    "checked_at": "2026-12-23T04:08:35.152624+00:00",
-    "candidates_available": 198,
+    "checked_at": "2026-12-23T08:10:05.151254+00:00",
+    "candidates_available": 196,
     "attempted": 3,
     "written": 2,
     "attempts": [
       {
+        "keyword": "safest betting apps Ivory Coast",
+        "country": "Ivory Coast",
+        "result": "failed",
+        "reason": "json_parse_error: Extra data: line 9 column 1 (char 428)"
+      },
+      {
         "keyword": "Afrique Foot Pyramids FC à l’honneur en Premier betting tips Liberia",
         "country": "Liberia",
-        "result": "failed",
-        "reason": "quality_gate: found a heading with 4+ '#' characters — FAQ questions must use exactly '### '"
+        "result": "written",
+        "slug": "liberia-football-tips-pyramids-fc-premier-betting-offers"
       },
       {
-        "keyword": "Afrique Foot Pyramids FC à l’honneur en Premier betting tips Rwanda",
-        "country": "Rwanda",
+        "keyword": "Afrique Foot Pyramids FC à l’honneur en Premier betting tips Angola",
+        "country": "Angola",
         "result": "written",
-        "slug": "pyramids-fc-betting-tips-rwanda"
-      },
-      {
-        "keyword": "Afrique Foot Pyramids FC à l’honneur en Premier betting tips Malawi",
-        "country": "Malawi",
-        "result": "written",
-        "slug": "africa-foot-pyramids-fc-premier-betting-tips-malawi"
+        "slug": "pyramids-fc-premier-betting-tips-angola"
       }
     ]
   }
