@@ -1,9 +1,9 @@
 {
-  "date": "2026-12-22",
-  "total": 201,
+  "date": "2026-12-23",
+  "total": 199,
   "by_severity": {
     "CRITICAL": 0,
-    "HIGH": 3,
+    "HIGH": 1,
     "MEDIUM": 197,
     "INFO": 1
   },
@@ -13,18 +13,6 @@
       "check": "title_length",
       "page": "coupe-caf-tous-les-resultats-de-ce-samedi-betting-tips-senegal",
       "detail": "Title too short (5 chars)"
-    },
-    {
-      "severity": "HIGH",
-      "check": "meta_desc_length",
-      "page": "pyramids-fc-betting-tips-senegal",
-      "detail": "Excerpt 167 chars (max 155)"
-    },
-    {
-      "severity": "HIGH",
-      "check": "meta_desc_length",
-      "page": "pyramids-fc-betting-tips-zimbabwe",
-      "detail": "Excerpt 159 chars (max 155)"
     },
     {
       "severity": "MEDIUM",
