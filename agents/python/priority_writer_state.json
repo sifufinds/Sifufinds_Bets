@@ -3643,31 +3643,39 @@
     "Transfert le Camerounais Brice Ambina signe en MLS betting tips Egypt": {
       "slug": "transfert-le-camerounais-brice-ambina-signe-en-mls-betting-tips-egypt",
       "posted_at": "2026-12-24T15:12:52.996336+00:00"
+    },
+    "Transfert le Camerounais Brice Ambina signe en MLS betting tips Morocco": {
+      "slug": "brice-ambina-mls-betting-tips-morocco",
+      "posted_at": "2026-12-24T17:02:19.579852+00:00"
+    },
+    "Transfert le Camerounais Brice Ambina signe en MLS betting tips Uganda": {
+      "slug": "brice-ambina-mls-transfer-betting-tips-uganda",
+      "posted_at": "2026-12-24T17:02:44.939789+00:00"
     }
   },
   "last_run": {
-    "checked_at": "2026-12-24T15:12:56.976460+00:00",
-    "candidates_available": 206,
+    "checked_at": "2026-12-24T17:02:48.874061+00:00",
+    "candidates_available": 204,
     "attempted": 3,
     "written": 2,
     "attempts": [
       {
-        "keyword": "World Cup boost can’t stop changing nature Portuguese betting tips Kenya",
-        "country": "Kenya",
-        "result": "written",
-        "slug": "world-cup-boost-cant-stop-changing-nature-portuguese-betting-tips-kenya"
-      },
-      {
         "keyword": "Transfert le Camerounais Brice Ambina signe en MLS betting tips Tanzania",
         "country": "Tanzania",
         "result": "failed",
-        "reason": "missing_output_markers"
+        "reason": "quality_gate: final line was 'Betting on MLS is allowed for all GBT‑licensed operators. Players must be 18 years or older and comply with each site’s terms and conditions.', must be exactly '*18+ | Bet Responsibly | T&Cs Apply*'"
       },
       {
-        "keyword": "Transfert le Camerounais Brice Ambina signe en MLS betting tips Egypt",
-        "country": "Egypt",
+        "keyword": "Transfert le Camerounais Brice Ambina signe en MLS betting tips Morocco",
+        "country": "Morocco",
         "result": "written",
-        "slug": "transfert-le-camerounais-brice-ambina-signe-en-mls-betting-tips-egypt"
+        "slug": "brice-ambina-mls-betting-tips-morocco"
+      },
+      {
+        "keyword": "Transfert le Camerounais Brice Ambina signe en MLS betting tips Uganda",
+        "country": "Uganda",
+        "result": "written",
+        "slug": "brice-ambina-mls-transfer-betting-tips-uganda"
       }
     ]
   }
