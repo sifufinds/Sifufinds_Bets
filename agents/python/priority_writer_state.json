@@ -3663,31 +3663,43 @@
     "Transfert le Camerounais Brice Ambina signe en MLS betting tips Ivory Coast": {
       "slug": "brice-ambina-joins-mls-betting-tips-ivory-coast",
       "posted_at": "2026-12-24T21:47:25.799496+00:00"
+    },
+    "Transfert le Camerounais Brice Ambina signe en MLS betting tips Ethiopia": {
+      "slug": "brice-ambina-mls-betting-tips-ethiopia",
+      "posted_at": "2026-12-24T23:46:50.837699+00:00"
+    },
+    "Transfert le Camerounais Brice Ambina signe en MLS betting tips Cameroon": {
+      "slug": "brice-ambina-mls-transfer-betting-tips-cameroon",
+      "posted_at": "2026-12-24T23:47:21.351878+00:00"
+    },
+    "Transfert le Camerounais Brice Ambina signe en MLS betting tips Senegal": {
+      "slug": "brice-ambina-mls-betting-tips-senegal",
+      "posted_at": "2026-12-24T23:47:52.741412+00:00"
     }
   },
   "last_run": {
-    "checked_at": "2026-12-24T21:48:14.645521+00:00",
-    "candidates_available": 200,
+    "checked_at": "2026-12-24T23:47:57.135585+00:00",
+    "candidates_available": 199,
     "attempted": 3,
-    "written": 1,
+    "written": 3,
     "attempts": [
       {
         "keyword": "Transfert le Camerounais Brice Ambina signe en MLS betting tips Ethiopia",
         "country": "Ethiopia",
-        "result": "failed",
-        "reason": "quality_gate: final line was 'Yes, betting on MLS is permitted under the National Lottery Administration’s licensing framework. All operators listed have obtained the necessary local permission to offer MLS markets to Ethiopian bettors.', must be exactly '*18+ | Bet Responsibly | T&Cs Apply*'"
-      },
-      {
-        "keyword": "Transfert le Camerounais Brice Ambina signe en MLS betting tips Ivory Coast",
-        "country": "Ivory Coast",
         "result": "written",
-        "slug": "brice-ambina-joins-mls-betting-tips-ivory-coast"
+        "slug": "brice-ambina-mls-betting-tips-ethiopia"
       },
       {
         "keyword": "Transfert le Camerounais Brice Ambina signe en MLS betting tips Cameroon",
         "country": "Cameroon",
-        "result": "failed",
-        "reason": "json_parse_error: Extra data: line 9 column 1 (char 402)"
+        "result": "written",
+        "slug": "brice-ambina-mls-transfer-betting-tips-cameroon"
+      },
+      {
+        "keyword": "Transfert le Camerounais Brice Ambina signe en MLS betting tips Senegal",
+        "country": "Senegal",
+        "result": "written",
+        "slug": "brice-ambina-mls-betting-tips-senegal"
       }
     ]
   }
