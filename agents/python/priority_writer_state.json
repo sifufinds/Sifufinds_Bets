@@ -3635,31 +3635,39 @@
     "Centurion McCann leads charge as Ulster host revamped betting tips South Africa": {
       "slug": "centurion-mccann-ulster-host-betting-tips-south-africa",
       "posted_at": "2026-12-24T13:03:00.798515+00:00"
+    },
+    "World Cup boost can’t stop changing nature Portuguese betting tips Kenya": {
+      "slug": "world-cup-boost-cant-stop-changing-nature-portuguese-betting-tips-kenya",
+      "posted_at": "2026-12-24T15:02:20.841328+00:00"
+    },
+    "Transfert le Camerounais Brice Ambina signe en MLS betting tips Egypt": {
+      "slug": "transfert-le-camerounais-brice-ambina-signe-en-mls-betting-tips-egypt",
+      "posted_at": "2026-12-24T15:12:52.996336+00:00"
     }
   },
   "last_run": {
-    "checked_at": "2026-12-24T13:03:05.215635+00:00",
-    "candidates_available": 208,
+    "checked_at": "2026-12-24T15:12:56.976460+00:00",
+    "candidates_available": 206,
     "attempted": 3,
     "written": 2,
     "attempts": [
       {
-        "keyword": "Man Utd Linked Move Ex-Liverpool Striker January betting tips Nigeria",
-        "country": "Nigeria",
-        "result": "written",
-        "slug": "man-utd-linked-move-ex-liverpool-striker-january-betting-tips-nigeria"
-      },
-      {
         "keyword": "World Cup boost can’t stop changing nature Portuguese betting tips Kenya",
         "country": "Kenya",
-        "result": "failed",
-        "reason": "quality_gate: found a heading with 4+ '#' characters — FAQ questions must use exactly '### '; final line was 'Portugal often opens as a slight favourite, with odds around 1.80 to 2.20. Comparing bookmaker margins and using bonus credit can improve value on this market.', must be exactly '*18+ | Bet Responsibly | T&Cs Apply*'"
+        "result": "written",
+        "slug": "world-cup-boost-cant-stop-changing-nature-portuguese-betting-tips-kenya"
       },
       {
-        "keyword": "Centurion McCann leads charge as Ulster host revamped betting tips South Africa",
-        "country": "South Africa",
+        "keyword": "Transfert le Camerounais Brice Ambina signe en MLS betting tips Tanzania",
+        "country": "Tanzania",
+        "result": "failed",
+        "reason": "missing_output_markers"
+      },
+      {
+        "keyword": "Transfert le Camerounais Brice Ambina signe en MLS betting tips Egypt",
+        "country": "Egypt",
         "result": "written",
-        "slug": "centurion-mccann-ulster-host-betting-tips-south-africa"
+        "slug": "transfert-le-camerounais-brice-ambina-signe-en-mls-betting-tips-egypt"
       }
     ]
   }
