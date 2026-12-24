@@ -3659,31 +3659,35 @@
     "Transfert le Camerounais Brice Ambina signe en MLS betting tips Zambia": {
       "slug": "brice-ambina-mls-betting-tips-zambia",
       "posted_at": "2026-12-24T19:48:16.413405+00:00"
+    },
+    "Transfert le Camerounais Brice Ambina signe en MLS betting tips Ivory Coast": {
+      "slug": "brice-ambina-joins-mls-betting-tips-ivory-coast",
+      "posted_at": "2026-12-24T21:47:25.799496+00:00"
     }
   },
   "last_run": {
-    "checked_at": "2026-12-24T20:03:07.700248+00:00",
-    "candidates_available": 202,
+    "checked_at": "2026-12-24T21:48:14.645521+00:00",
+    "candidates_available": 200,
     "attempted": 3,
-    "written": 2,
+    "written": 1,
     "attempts": [
-      {
-        "keyword": "Transfert le Camerounais Brice Ambina signe en MLS betting tips Tanzania",
-        "country": "Tanzania",
-        "result": "written",
-        "slug": "brice-ambina-mls-transfer-betting-tips-tanzania"
-      },
-      {
-        "keyword": "Transfert le Camerounais Brice Ambina signe en MLS betting tips Zambia",
-        "country": "Zambia",
-        "result": "written",
-        "slug": "brice-ambina-mls-betting-tips-zambia"
-      },
       {
         "keyword": "Transfert le Camerounais Brice Ambina signe en MLS betting tips Ethiopia",
         "country": "Ethiopia",
         "result": "failed",
-        "reason": "quality_gate: final line was 'Check the minimum deposit, wagering multiple, minimum odds, and time limit before opting into any promotion. For example, 1xBet Ethiopia and Linebet Ethiopia specify x5 wagering at minimum odds of 1.40 within 30 days, while FairPari Ethiopia notes that crypto deposits are not valid for its bonus.', must be exactly '*18+ | Bet Responsibly | T&Cs Apply*'"
+        "reason": "quality_gate: final line was 'Yes, betting on MLS is permitted under the National Lottery Administration’s licensing framework. All operators listed have obtained the necessary local permission to offer MLS markets to Ethiopian bettors.', must be exactly '*18+ | Bet Responsibly | T&Cs Apply*'"
+      },
+      {
+        "keyword": "Transfert le Camerounais Brice Ambina signe en MLS betting tips Ivory Coast",
+        "country": "Ivory Coast",
+        "result": "written",
+        "slug": "brice-ambina-joins-mls-betting-tips-ivory-coast"
+      },
+      {
+        "keyword": "Transfert le Camerounais Brice Ambina signe en MLS betting tips Cameroon",
+        "country": "Cameroon",
+        "result": "failed",
+        "reason": "json_parse_error: Extra data: line 9 column 1 (char 402)"
       }
     ]
   }
