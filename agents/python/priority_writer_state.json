@@ -3651,31 +3651,39 @@
     "Transfert le Camerounais Brice Ambina signe en MLS betting tips Uganda": {
       "slug": "brice-ambina-mls-transfer-betting-tips-uganda",
       "posted_at": "2026-12-24T17:02:44.939789+00:00"
+    },
+    "Transfert le Camerounais Brice Ambina signe en MLS betting tips Tanzania": {
+      "slug": "brice-ambina-mls-transfer-betting-tips-tanzania",
+      "posted_at": "2026-12-24T19:47:13.829175+00:00"
+    },
+    "Transfert le Camerounais Brice Ambina signe en MLS betting tips Zambia": {
+      "slug": "brice-ambina-mls-betting-tips-zambia",
+      "posted_at": "2026-12-24T19:48:16.413405+00:00"
     }
   },
   "last_run": {
-    "checked_at": "2026-12-24T17:02:48.874061+00:00",
-    "candidates_available": 204,
+    "checked_at": "2026-12-24T20:03:07.700248+00:00",
+    "candidates_available": 202,
     "attempted": 3,
     "written": 2,
     "attempts": [
       {
         "keyword": "Transfert le Camerounais Brice Ambina signe en MLS betting tips Tanzania",
         "country": "Tanzania",
+        "result": "written",
+        "slug": "brice-ambina-mls-transfer-betting-tips-tanzania"
+      },
+      {
+        "keyword": "Transfert le Camerounais Brice Ambina signe en MLS betting tips Zambia",
+        "country": "Zambia",
+        "result": "written",
+        "slug": "brice-ambina-mls-betting-tips-zambia"
+      },
+      {
+        "keyword": "Transfert le Camerounais Brice Ambina signe en MLS betting tips Ethiopia",
+        "country": "Ethiopia",
         "result": "failed",
-        "reason": "quality_gate: final line was 'Betting on MLS is allowed for all GBT‑licensed operators. Players must be 18 years or older and comply with each site’s terms and conditions.', must be exactly '*18+ | Bet Responsibly | T&Cs Apply*'"
-      },
-      {
-        "keyword": "Transfert le Camerounais Brice Ambina signe en MLS betting tips Morocco",
-        "country": "Morocco",
-        "result": "written",
-        "slug": "brice-ambina-mls-betting-tips-morocco"
-      },
-      {
-        "keyword": "Transfert le Camerounais Brice Ambina signe en MLS betting tips Uganda",
-        "country": "Uganda",
-        "result": "written",
-        "slug": "brice-ambina-mls-transfer-betting-tips-uganda"
+        "reason": "quality_gate: final line was 'Check the minimum deposit, wagering multiple, minimum odds, and time limit before opting into any promotion. For example, 1xBet Ethiopia and Linebet Ethiopia specify x5 wagering at minimum odds of 1.40 within 30 days, while FairPari Ethiopia notes that crypto deposits are not valid for its bonus.', must be exactly '*18+ | Bet Responsibly | T&Cs Apply*'"
       }
     ]
   }
