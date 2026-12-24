@@ -1,11 +1,12 @@
 {
   "date": "2026-12-24",
-  "fixes_applied": 4,
+  "fixes_applied": 5,
   "warnings": 2,
   "fixes": [
+    "llms.txt: Last Updated \u2192 2026-12-24, blog post count refreshed",
     "Blog HTML: refreshed dateModified on 1900 stale pages",
-    "Blog HTML regenerated: \u2705 blog archive: 2599 posts across 26 pages; hub updated=False",
-    "Sitemap regenerated:   \u2713  sitemap.xml (index) \u2014 7 child sitemaps, 3305 total URLs",
+    "Blog HTML regenerated: \u2705 blog archive: 2601 posts across 27 pages; hub updated=False",
+    "Sitemap regenerated:   \u2713  sitemap.xml (index) \u2014 7 child sitemaps, 3307 total URLs",
     "Crawler pings sent (Google, Bing, Yandex)"
   ],
   "warnings_list": [
