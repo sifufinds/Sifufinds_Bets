@@ -3773,26 +3773,26 @@
     }
   },
   "last_run": {
-    "checked_at": "2026-12-25T22:11:09.302590+00:00",
-    "candidates_available": 187,
+    "checked_at": "2026-12-25T23:51:41.825268+00:00",
+    "candidates_available": 186,
     "attempted": 3,
-    "written": 1,
+    "written": 0,
     "attempts": [
       {
         "keyword": "Uganda AFCON 2027 - Uganda Urged Tap Halal betting tips Zimbabwe",
         "country": "Zimbabwe",
         "result": "failed",
-        "reason": "quality_gate: final line was 'Uganda automatically qualifies for the group stage and enjoys home advantage, which typically improves their odds by roughly 0.2. Compare the boosted price on one site with the base price on another to locate value.', must be exactly '*18+ | Bet Responsibly | T&Cs Apply*'"
-      },
-      {
-        "keyword": "Uganda AFCON 2027 - Uganda Urged Tap Halal betting tips Mozambique",
-        "country": "Mozambique",
-        "result": "written",
-        "slug": "uganda-afcon-2027-betting-tips-mozambique"
+        "reason": "quality_gate: only 911 words (minimum 1000); found a heading with 4+ '#' characters — FAQ questions must use exactly '### '; final line was 'The bookmakers have responsible gambling policies and resources available, including setting limits, monitoring spending, and seeking help if needed.', must be exactly '*18+ | Bet Responsibly | T&Cs Apply*'"
       },
       {
         "keyword": "U.S. sports Where all 50 states stand online betting tips Benin",
         "country": "Benin",
+        "result": "failed",
+        "reason": "unknown_country_code"
+      },
+      {
+        "keyword": "Uganda AFCON 2027 - Uganda Urged Tap Halal betting tips Burkina Faso",
+        "country": "Burkina Faso",
         "result": "failed",
         "reason": "unknown_country_code"
       }
