@@ -1,9 +1,9 @@
 {
   "date": "2026-12-25",
-  "total": 205,
+  "total": 203,
   "by_severity": {
     "CRITICAL": 0,
-    "HIGH": 5,
+    "HIGH": 3,
     "MEDIUM": 199,
     "INFO": 1
   },
@@ -11,32 +11,20 @@
     {
       "severity": "HIGH",
       "check": "title_length",
-      "page": "brice-ambina-mls-betting-tips-sierra-leone",
-      "detail": "Title 79 chars (max 60): 'Brice Ambina MLS Transfer Betting Tips for Sierra Leone \u2013 Best Bonuses'"
+      "page": "euromatch-npfl-musa-departs-pillars-nepalese-club-birgunj-betting-tips-nigeria",
+      "detail": "Title 78 chars (max 60): 'Euromatch NPFL Musa Departs Pillars Nepalese Club Birgunj Betting Tips'"
+    },
+    {
+      "severity": "HIGH",
+      "check": "title_length",
+      "page": "sportiff-vs-youngsters-fc-nyalenya-super-cup-betting-tips-kenya",
+      "detail": "Title 63 chars (max 60): 'Sportiff vs Youngsters FC Nyalenya Super Cup Betting Tips Kenya'"
     },
     {
       "severity": "HIGH",
       "check": "title_length",
       "page": "coupe-caf-tous-les-resultats-de-ce-samedi-betting-tips-senegal",
       "detail": "Title too short (5 chars)"
-    },
-    {
-      "severity": "HIGH",
-      "check": "meta_desc_length",
-      "page": "brice-ambina-mls-betting-tips-sierra-leone",
-      "detail": "Excerpt 169 chars (max 155)"
-    },
-    {
-      "severity": "HIGH",
-      "check": "meta_desc_length",
-      "page": "brice-ambina-mls-betting-tips-liberia",
-      "detail": "Excerpt 168 chars (max 155)"
-    },
-    {
-      "severity": "HIGH",
-      "check": "meta_desc_length",
-      "page": "brice-ambina-mls-betting-tips-rwanda",
-      "detail": "Excerpt 163 chars (max 155)"
     },
     {
       "severity": "MEDIUM",
