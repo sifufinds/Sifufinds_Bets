@@ -139,6 +139,9 @@ RewriteRule ^blog/pepeta-review(-sw)?/?$ /best-betting-in-kenya/ [R=301,L,NC]
 RewriteRule ^blog/global-sports-roundup-from-college-football-to-rugby-and-cycling/?$ /blog/global-sports-roundup-college-football-boxing/ [R=301,L,NC]
 # MostBet affiliate link (updated 2026-10-23). Every MostBet CTA on the site routes through this one rule.
 RewriteRule ^mostbet/?$ "https://omxbjm.com/ct7U?sub2=africa" [R=301,L,NC]
+RewriteRule ^mostbet/post1/?$ "https://omxbjm.com/ct7U/0/post1" [R=301,L,NC]
+RewriteRule ^mostbet/post2/?$ "https://omxbjm.com/ct7U/0/post2" [R=301,L,NC]
+RewriteRule ^mostbet/post3/?$ "https://omxbjm.com/ct7U/0/post3" [R=301,L,NC]
 # WinWinBet affiliate link (added 2026-11-09). Every WinWinBet CTA on the site routes through this one rule.
 RewriteRule ^winwinbet/?$ "https://refpa49781.com/L?tag=d_6330538m_126158c_&site=6330538&ad=126158" [R=301,L,NC]
 # MegaPari affiliate links (added 2026-11-13): registration, Android APK and iOS PWA. Promo code SIFUKAI.

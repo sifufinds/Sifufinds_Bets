@@ -524,7 +524,7 @@ async def _login_x(page) -> None:
     print(f"✓ Login complete — URL: {page.url}")
 
 
-async def _post_playwright(text: str) -> bool:
+async def _post_playwright(text: str, image_path: str | None = None) -> bool:
     import base64
     import tempfile
     from playwright.async_api import async_playwright, TimeoutError as PWTimeout
@@ -707,6 +707,14 @@ async def _post_playwright(text: str) -> bool:
         if not typed_ok:
             print("  ✗ Compose box still empty after retry — proceeding anyway so diagnostics below capture the real state")
 
+        if image_path:
+            # A failed upload must not lose the post: it goes out as text.
+            try:
+                await page.locator('input[data-testid="fileInput"]').first.set_input_files(image_path)
+                await page.wait_for_timeout(6_000)
+            except Exception as e:
+                print(f"  ⚠ Image upload failed, posting text only: {e}")
+
         # Locate the Post button up front so we can poll its enabled state
         # instead of guessing a fixed wait. X keeps aria-disabled='true'
         # until its own client-side validation settles (char count including
@@ -839,10 +847,10 @@ async def _post_playwright(text: str) -> bool:
         return True
 
 
-def _post_playwright_sync(text: str) -> bool:
+def _post_playwright_sync(text: str, image_path: str | None = None) -> bool:
     import asyncio
     try:
-        return asyncio.run(_post_playwright(text))
+        return asyncio.run(_post_playwright(text, image_path))
     except Exception as e:
         print(f"✗ Playwright error: {e}")
         return False

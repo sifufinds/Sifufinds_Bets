@@ -1,0 +1,99 @@
+name: Mostbet festive social posts
+
+on:
+  schedule:
+    # Early cron per slot (waits for the exact time) plus one 30 min after
+    # that resends only the platforms that failed.
+    - cron: '30 18 25 12 *'
+    - cron: '30 3 26 12 *'
+    - cron: '30 8 26 12 *'
+    - cron: '0 7 26 12 *'
+    - cron: '0 12 26 12 *'
+    - cron: '0 8 26 12 *'
+    - cron: '0 13 26 12 *'
+    - cron: '30 3 30 12 *'
+    - cron: '30 8 30 12 *'
+    - cron: '0 8 30 12 *'
+    - cron: '0 13 30 12 *'
+    - cron: '0 14 30 12 *'
+    - cron: '0 19 30 12 *'
+    - cron: '30 3 1 1 *'
+    - cron: '30 8 1 1 *'
+    - cron: '0 8 1 1 *'
+    - cron: '0 13 1 1 *'
+    - cron: '30 14 1 1 *'
+    - cron: '30 19 1 1 *'
+  workflow_dispatch:
+    inputs:
+      slot:
+        description: "Slot to send (d25-1800, d26-0800, d26-1130, d26-1230, d30-0800, d30-1230, d30-1830, j01-0800, j01-1230, j01-1900); waits if up to 6h early"
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r agents/python/requirements.txt
+      - run: playwright install --with-deps chromium
+      - name: Pick the slot
+        id: slot
+        env:
+          SCHEDULE: ${{ github.event.schedule }}
+          INPUT_SLOT: ${{ inputs.slot }}
+        run: |
+          case "$SCHEDULE" in
+            "30 18 25 12 *") slot=d25-1800 ;;
+            "30 3 26 12 *") slot=d26-0800 ;;
+            "30 8 26 12 *") slot=d26-0800 ;;
+            "0 7 26 12 *") slot=d26-1130 ;;
+            "0 12 26 12 *") slot=d26-1130 ;;
+            "0 8 26 12 *") slot=d26-1230 ;;
+            "0 13 26 12 *") slot=d26-1230 ;;
+            "30 3 30 12 *") slot=d30-0800 ;;
+            "30 8 30 12 *") slot=d30-0800 ;;
+            "0 8 30 12 *") slot=d30-1230 ;;
+            "0 13 30 12 *") slot=d30-1230 ;;
+            "0 14 30 12 *") slot=d30-1830 ;;
+            "0 19 30 12 *") slot=d30-1830 ;;
+            "30 3 1 1 *") slot=j01-0800 ;;
+            "30 8 1 1 *") slot=j01-0800 ;;
+            "0 8 1 1 *") slot=j01-1230 ;;
+            "0 13 1 1 *") slot=j01-1230 ;;
+            "30 14 1 1 *") slot=j01-1900 ;;
+            "30 19 1 1 *") slot=j01-1900 ;;
+            *) slot="$INPUT_SLOT" ;;
+          esac
+          echo "name=$slot" >> "$GITHUB_OUTPUT"
+      - name: Restore what this slot has already sent
+        uses: actions/cache/restore@v4
+        with:
+          path: agents/python/mostbet_festive/.sent.json
+          key: mostbet-${{ steps.slot.outputs.name }}-${{ github.run_id }}
+          restore-keys: mostbet-${{ steps.slot.outputs.name }}-
+      - name: Wait for the slot, then post
+        working-directory: agents/python
+        env:
+          SLOT: ${{ steps.slot.outputs.name }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHANNEL_USERNAME: ${{ secrets.TELEGRAM_CHANNEL_USERNAME }}
+          FACEBOOK_PAGE_ID: ${{ secrets.FACEBOOK_PAGE_ID }}
+          FACEBOOK_PAGE_ACCESS_TOKEN: ${{ secrets.FACEBOOK_PAGE_ACCESS_TOKEN }}
+          TWITTER_SESSION: ${{ secrets.TWITTER_SESSION }}
+          X_USERNAME: ${{ secrets.X_USERNAME }}
+          X_PASSWORD: ${{ secrets.X_PASSWORD }}
+          X_EMAIL: ${{ secrets.X_EMAIL }}
+        run: python agent_mostbet_festive.py --slot "$SLOT"
+      - name: Remember what was sent
+        if: always() && hashFiles('agents/python/mostbet_festive/.sent.json') != ''
+        uses: actions/cache/save@v4
+        with:
+          path: agents/python/mostbet_festive/.sent.json
+          key: mostbet-${{ steps.slot.outputs.name }}-${{ github.run_id }}
