@@ -14,6 +14,7 @@ countries/<slug>/<city>/ sub-pages still live inside that same directory.
 import json
 import os
 import prerender_bookmakers
+import page_blocks
 from seo_meta import current_month_year, current_year, seo_meta_description
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -273,6 +274,10 @@ BONUS_TYPE_LINKS = [
 ]
 
 
+import re as _re
+_SHARED = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'assets', 'shared.js'), encoding='utf-8').read()
+CURRENCIES = {m[0]: (m[2], m[1]) for m in _re.findall(r"^\s*([A-Z]{2}):\{name:'.*?currency:'([A-Z]+)',symbol:'([^']+)'", _SHARED, _re.M)}
+
 def make_faqs(c):
     name = c['name']
     top_book = c['top_bookmaker']
@@ -283,15 +288,15 @@ def make_faqs(c):
     return [
         {
             'q': f'What types of betting bonuses are available in {name}?',
-            'a': f'Licensed betting sites in {name} offer welcome bonuses (first-deposit matches), no-deposit bonuses, free bets, cashback on losses, and weekly reload bonuses. Welcome bonuses are the largest and most common, with the current top offer at {top_bonus}.',
+            'a': f'Betting sites in {name} offer welcome bonuses (first-deposit matches), no-deposit bonuses, free bets, cashback on losses, and weekly reload bonuses. Welcome bonuses are the largest and most common, with the current top offer at {top_bonus}.',
         },
         {
             'q': f'Which betting site has the biggest bonus in {name}?',
-            'a': f'{top_book} currently offers one of the biggest bonuses in {name} at {top_bonus}. Bonus offers change frequently, so SifuFinds verifies and updates these figures daily — use the Highest Bonus sort above to see the current leader.',
+            'a': f'{top_book} currently offers one of the biggest bonuses in {name} at {top_bonus}. Bonus offers change frequently, so confirm the figure with the operator. Use the Highest Bonus sort above to see the current leader.',
         },
         {
             'q': f'How do I claim a betting bonus in {name}?',
-            'a': f'Register at a licensed bookmaker, complete KYC verification, make a qualifying first deposit (minimum {min_dep} at some sites), and the bonus is credited automatically or via a promo code. Always read the specific terms before depositing.',
+            'a': f'Register with a bookmaker whose licence you have checked, complete KYC verification, make a qualifying first deposit (minimum {min_dep} at some sites), and the bonus is credited automatically or via a promo code. Always read the specific terms before depositing.',
         },
         {
             'q': f'Are there wagering requirements on bonuses in {name}?',
@@ -338,7 +343,8 @@ def generate_page(code, c):
     leagues = c['leagues']
     top_bonus = c['top_bonus']
     top_bookmaker = c['top_bookmaker']
-    books_count = c['books_count']
+    books_count = page_blocks.listed_count(code, c['books_count'])
+    currency_symbol, currency_code = CURRENCIES[code]
     key_payment = payments[0]
 
     faqs = make_faqs(c)
@@ -359,7 +365,7 @@ def generate_page(code, c):
     pay_str = ', '.join(payments[:2])
     meta_desc = (
         f'Compare the best betting bonus sites in {name} {YEAR} — welcome offers, no-deposit '
-        f'bonuses, free bets and cashback at {books_count} licensed bookmakers. Verified daily.'
+        f'bonuses, free bets and cashback at {books_count} bookmakers. Compare side by side. 18+.'
     )
     title = f'Best Bonus Sites in {name} {YEAR} | SifuFinds'
     canonical = f'{DOMAIN}/{OUT_PREFIX}{slug}/'
@@ -442,8 +448,8 @@ def generate_page(code, c):
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png?v=3">
 <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png?v=2">
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png?v=3">
-<link rel="preload" href="../assets/shared.css?v=16" as="style">
-<link rel="stylesheet" href="../assets/shared.css?v=16">
+<link rel="preload" href="../assets/shared.css?v=17" as="style">
+<link rel="stylesheet" href="../assets/shared.css?v=17">
 <style>
 .reg-badge{{display:inline-block;background:#edf7f0;border:1px solid #c8e6c9;border-radius:6px;padding:5px 12px;font-size:12px;font-weight:700;color:#1a6b35;margin-bottom:10px}}
 .pay-grid{{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}}
@@ -510,16 +516,16 @@ def generate_page(code, c):
 <!-- HERO -->
 <div class="hero"><div class="wrap">
   <h1>{h1}</h1>
-  <p>Looking for the best betting bonus in {name}? {top_bookmaker} currently leads with a {top_bonus} welcome offer. SifuFinds tracks welcome bonuses, no-deposit offers, free bets, cashback and reload promotions across all {books_count} licensed bookmakers in {name} — verified and updated daily. {about}</p>
+  <p>Looking for the best betting bonus in {name}? {top_bookmaker} currently leads with a {top_bonus} welcome offer. SifuFinds tracks welcome bonuses, no-deposit offers, free bets, cashback and reload promotions across {books_count} bookmakers listed for {name}. Tick Compare on up to three to see them side by side. {about}</p>
   <div class="ctrs">
     <div class="ctr"><div class="ctr-n">{top_bonus}</div><div class="ctr-l">largest welcome bonus</div></div>
-    <div class="ctr"><div class="ctr-n">{books_count}</div><div class="ctr-l">licensed bookmakers</div></div>
-    <div class="ctr"><div class="ctr-n" id="today-d"></div><div class="ctr-l">last updated</div></div>
+    <div class="ctr"><div class="ctr-n" id="bk-n">{books_count}</div><div class="ctr-l">bookmakers listed</div></div>
+    <div class="ctr"><div class="ctr-n">{currency_symbol}</div><div class="ctr-l">local currency ({currency_code})</div></div>
   </div>
   <div class="trust">
-    <div class="tb">✅ Verified Bonuses</div>
+    <div class="tb">⚖️ Side-by-Side Compare</div>
     <div class="tb">📱 Mobile-First</div>
-    <div class="tb">🔄 Updated Daily</div>
+    <div class="tb">🔞 18+ Only</div>
     <div class="tb">💳 {key_payment}</div>
   </div>
 </div></div>
@@ -536,7 +542,7 @@ def generate_page(code, c):
     <a href="../">Home</a><span>›</span><a href="../bonuses/">Bonuses</a><span>›</span>{name} Bonus Sites
   </div>
 
-  <div class="adv">📢 <strong>Advertiser Disclosure:</strong> We may earn commission from bookmaker links. All bonuses independently verified. Always check the bookmaker's official site for current T&amp;Cs.</div>
+  <div class="adv">📢 <strong>Advertiser Disclosure:</strong> We may earn commission from bookmaker links. Offers can change. Always check the bookmaker's official site for current T&amp;Cs.</div>
 
   <!-- Bonus types -->
   <div class="sec-lbl">TYPES OF BONUSES · {name.upper()} · {YEAR}</div>
@@ -549,13 +555,13 @@ def generate_page(code, c):
   <div class="cbox2">
     <h2>Is Online Betting Legal in {name}?</h2>
     <div class="reg-badge">✅ Regulated Market — {YEAR}</div>
-    <p>Yes. Sports betting is <strong>legal and regulated</strong> in {name}. The licensing authority is the <strong>{regulator}</strong>. All bookmakers listed on SifuFinds hold valid licences for the {name} market — we do not list unlicensed operators.</p>
+    <p>Yes. Sports betting is <strong>legal and regulated</strong> in {name}. The licensing authority is the <strong>{regulator}</strong>. Not every bookmaker listed here is confirmed as locally licensed. Each card shows the licence status as listed.</p>
     <p>Always verify a bookmaker's licence before depositing. The {regulator} maintains a register of approved operators.</p>
   </div>
 
   <!-- Bookmaker listings -->
-  <div class="sec-lbl">VERIFIED BONUS OFFERS · {name.upper()} · {YEAR}</div>
-  <h2 style="font-size:17px;font-weight:800;color:#111;margin-bottom:9px">{books_count} Best Bonus Sites in {name} — Verified {YEAR}</h2>
+  <div class="sec-lbl">BONUS OFFERS · {name.upper()} · {YEAR}</div>
+  <h2 style="font-size:17px;font-weight:800;color:#111;margin-bottom:9px">Bonus Sites in {name}: Compare {YEAR}</h2>
 
   <div class="fbar"><div class="fr">
     <span class="fr-label">Sort:</span>
@@ -578,7 +584,7 @@ def generate_page(code, c):
   <!-- Payment Methods -->
   <div class="cbox2">
     <h2>How to Deposit at {name} Betting Sites</h2>
-    <p>These payment methods are accepted at licensed {name} betting sites in {YEAR}:</p>
+    <p>Payment methods used by {name} bettors. Support varies by bookmaker, so use the payment filter above and confirm at the cashier:</p>
     <div class="pay-grid">{pay_chips}</div>
     <p style="margin-top:12px">Most bookmakers process <strong>withdrawals within 24 hours</strong> to mobile money accounts. Bank transfers may take 1–3 business days.</p>
   </div>
@@ -598,6 +604,7 @@ def generate_page(code, c):
 {faq_block}
   </div>
 
+{page_blocks.related_block(name, slug, payments, ("best-betting-in-", "Compare all betting sites in " + name))}
   <div class="resp">⚠️ Gambling involves risk. Only bet what you can afford to lose.
     <a href="../responsible/">GamCare</a> ·
     <a href="../responsible/">BeGambleAware</a> ·
@@ -620,7 +627,7 @@ def generate_page(code, c):
   </div>
 </div>
 
-<script src="../assets/shared.js?v=44"></script>
+<script src="../assets/shared.js?v=45"></script>
 <script>
 const SITE={{home:'../',tips:'../tips/',casino:'../casino/',odds:'../odds/',countries:'../countries/'
 }};
@@ -668,6 +675,7 @@ const bookCard=(b,i,rank)=>{{
     </div>
     <div class="bk-act">
       <div class="bk-stars">${{stars(b.stars)}}</div>
+      ${{cmpBox(b)}}
       <a class="gbtn${{b.nodep?' gold':''}}" href="${{b.url}}" target="_blank" rel="noopener noreferrer sponsored">Claim Bonus →</a>
       <div class="tc-n">T&amp;Cs Apply · 18+</div>
     </div>
@@ -690,11 +698,12 @@ const bookCard=(b,i,rank)=>{{
 }};
 
 function renderBooks(){{
-  const books=filterBooks(sortBooks(BOOKS[_PAGE_CTY]||[]));
+  const books=filterBooks(sortBooks(BOOKS[_PAGE_CTY]||[])).filter(payMatch);
   const el=document.getElementById('bk-cards');
   if(!books.length){{el.innerHTML='<div class="no-results">No bookmakers match this filter.</div>';return;}}
   el.innerHTML=books.map((b,i)=>bookCard(b,i,i)).join('');
   H('mcount',`Showing ${{books.length}} bonus offer${{books.length!==1?'s':''}}`);
+  H('bk-n',(BOOKS[_PAGE_CTY]||[]).length);
 }}
 
 function renderFeatCards(){{
@@ -716,9 +725,9 @@ function renderFeatCards(){{
 function init(){{
   const sel=document.getElementById('ctySel');
   if(sel)sel.value=_PAGE_CTY;
-  H('today-d',SHORT_DATE);
   H('foot-date',DATE_STR);
   H('foot-yr',NOW.getFullYear());
+  initPayFilter(_PAGE_CTY);
   renderBooks();
   renderFeatCards();
 }}

@@ -13,8 +13,8 @@
   gtag('config', 'G-0B51MX2ZKE');
 </script>
 <meta charset="UTF-8">
-<link rel="preload" href="../assets/shared.js?v=44" as="script">
-<link rel="preload" href="../assets/shared.css?v=16" as="style">
+<link rel="preload" href="../assets/shared.js?v=45" as="script">
+<link rel="preload" href="../assets/shared.css?v=17" as="style">
 <link rel="preconnect" href="https://ipapi.co">
 <link rel="preconnect" href="https://www.google-analytics.com">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -111,7 +111,7 @@
 }
 </script>
 
-<link rel="stylesheet" href="../assets/shared.css?v=16">
+<link rel="stylesheet" href="../assets/shared.css?v=17">
 <link rel="icon" type="image/x-icon" href="/favicon.ico?v=3">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png?v=3">
 <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png?v=2">
@@ -295,7 +295,7 @@
 <script>
 const SITE={home:'../',tips:'../tips/',casino:'../casino/',odds:'../odds/',countries:'./'};
 </script>
-<script src="../assets/shared.js?v=44"></script>
+<script src="../assets/shared.js?v=45"></script>
 <script>
 const CTY_SLUG={NG:'nigeria',KE:'kenya',GH:'ghana',ZA:'south-africa',TZ:'tanzania',UG:'uganda',ZM:'zambia',ET:'ethiopia',CI:'ivory-coast',CM:'cameroon',SN:'senegal',RW:'rwanda',ZW:'zimbabwe',MW:'malawi',MZ:'mozambique',AO:'angola',CD:'dr-congo',BW:'botswana',NA:'namibia',EG:'egypt',MA:'morocco',SL:'sierra-leone',LR:'liberia',BJ:'benin',BF:'burkina-faso',GM:'gambia',TG:'togo',CG:'congo-brazzaville',DZ:'algeria',LY:'libya',MR:'mauritania',SO:'somalia',TN:'tunisia'};
 let _activeRegion='all';
@@ -316,7 +316,7 @@ async function fetchLiveData(){
           // Match by exact name or by name prefix (e.g. "1xBet" matches "1xBet Nigeria")
           const ld=live.bookmakers[bk.name]||
                     live.bookmakers[Object.keys(live.bookmakers).find(k=>bk.name.startsWith(k)||k.startsWith(bk.name))||''];
-          if(ld&&ld.top&&_liveTopFits(ld.top,_sym)){
+          if(_liveFresh(ld)&&ld.top&&_liveTopFits(ld.top,_sym)){
             bk.top=ld.top;
             bk._live=true;
           }

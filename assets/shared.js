@@ -15,6 +15,9 @@ const PM_C={'M-Pesa':'#4CAF50|#fff','M-Pesa (Vodacom)':'#4CAF50|#fff','M-Pesa DR
 // Returns false when a live offer string contains a currency symbol that belongs
 // to a different country, preventing Nigerian ₦ values from polluting Kenya,
 // Ghana, etc. pages when bookmaker names match across countries.
+// Scraped offers older than 14 days are ignored: a stale "live" figure is worse
+// than the curated one already in BOOKS.
+function _liveFresh(ld){return !!ld&&Date.now()-Date.parse(ld.last_verified||0)<14*864e5;}
 function _liveTopFits(val,sym){
   if(!val||!sym)return true;
   const known=['₦','KSh','GH₵','TSh','USh','ZK','Br','CFA','RWF','MWK','MZN','AOA','CDF','BWP','NAD','EGP','MAD','Le'];
@@ -1000,6 +1003,11 @@ function getCurrentCountry(){
     ||'NG';
 }
 function changeCountry(code){
+  if(window.sfTrack)sfTrack('country_select',{country:code,page:location.pathname});
+  _payFilt='';
+  if(_cmpList.length)clearCompare();
+  _payFilt='';
+  if(_cmpList.length)clearCompare();
   localStorage.setItem(_CTY_LS,code);
   localStorage.setItem(_CTY_MANUAL_LS,'1');
   // Let the new country's default language (COUNTRY_LANG) take over unless the
@@ -1224,45 +1232,103 @@ function toggleDet(btn){
 }
 
 // ── COMPARE ───────────────────────────────────────────────────────────────────
+// Selections are keyed by bookmaker name, never by list position: sorting or
+// filtering a page reorders the cards, so an index would compare the wrong brands.
+const CMP_MAX=3;
 let _cmpList=[];
-function toggleCmp(idx,name,bg,tc,abbr,url){
-  const ex=_cmpList.findIndex(c=>c.idx===idx);
-  if(ex>=0){_cmpList.splice(ex,1);}
-  else if(_cmpList.length<4){_cmpList.push({idx,name,bg,tc,abbr,url:url||''});}
+function _attr(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');}
+function cmpBox(b){
+  const on=_cmpList.some(c=>c.name===b.name)?' checked':'';
+  return `<label class="cmp-wrap"><input type="checkbox" class="cmp-chk" data-name="${_attr(b.name)}"${on}> Compare</label>`;
+}
+function _ensureCmpUI(){
+  if(!document.getElementById('cmp-bar')){
+    document.body.insertAdjacentHTML('beforeend','<div class="cmp-bar" id="cmp-bar"><span class="cmp-bar-label">Compare:</span><div class="cmp-items" id="cmp-items"></div><button class="cmp-now" onclick="openCompare()">Compare Now →</button><button class="cmp-clr" onclick="clearCompare()">Clear</button></div>');
+  }
+  if(!document.getElementById('cmp-modal')){
+    document.body.insertAdjacentHTML('beforeend','<div class="modal-bg" id="cmp-modal"><div class="modal"><button class="modal-close" aria-label="Close" onclick="document.getElementById(\'cmp-modal\').classList.remove(\'open\')">×</button><h2 class="cmp-h2">Compare Bookmakers Side by Side</h2><div id="cmp-table-wrap" class="cmp-table-wrap"></div></div></div>');
+  }
+}
+function toggleCmp(_idx,name){
+  const ex=_cmpList.findIndex(c=>c.name===name);
+  if(ex>=0)_cmpList.splice(ex,1);
+  else if(_cmpList.length<CMP_MAX){
+    const b=(BOOKS[getCurrentCountry()]||BOOKS.NG).find(x=>x.name===name);
+    if(b)_cmpList.push(b);
+  }
   _renderCmpBar();
 }
-function removeCmp(idx){_cmpList=_cmpList.filter(c=>c.idx!==idx);_renderCmpBar();}
+function removeCmp(i){_cmpList.splice(i,1);_renderCmpBar();}
 function clearCompare(){_cmpList=[];_renderCmpBar();}
 function _renderCmpBar(){
+  _ensureCmpUI();
+  document.querySelectorAll('.cmp-chk').forEach(el=>{el.checked=_cmpList.some(c=>c.name===el.dataset.name);});
   const bar=document.getElementById('cmp-bar');
-  if(!bar)return;
-  if(_cmpList.length===0){bar.classList.remove('show');return;}
-  bar.classList.add('show');
-  document.getElementById('cmp-items').innerHTML=_cmpList.map(c=>
-    `<div class="cmp-chip"><div style="width:18px;height:18px;border-radius:3px;background:${c.bg};overflow:hidden;flex-shrink:0;position:relative">${logoImg(c.url,c.name,c.abbr,c.tc,16,2,true)}</div>${c.name}<button onclick="removeCmp(${c.idx})">×</button></div>`
-  ).join('');
+  bar.classList.toggle('show',_cmpList.length>0);
+  document.getElementById('cmp-items').innerHTML=_cmpList.map((c,i)=>
+    `<div class="cmp-chip">${c.name}<button aria-label="Remove ${_attr(c.name)}" onclick="removeCmp(${i})">×</button></div>`
+  ).join('')+(_cmpList.length<2?'<span class="cmp-bar-label">Pick one more</span>':_cmpList.length===CMP_MAX?'<span class="cmp-bar-label">Maximum 3</span>':'');
 }
 function openCompare(){
-  const cty=getCurrentCountry();
-  const books=BOOKS[cty]||BOOKS.NG;
-  const sel=_cmpList.map(c=>books[c.idx]).filter(Boolean);
+  const sel=_cmpList;
   if(sel.length<2)return;
-  const fields=[['Bonus Offer','off'],['Min Deposit','min'],['Cash Out','cashout'],['Live Stream','stream'],['Instant Pay','instant'],['No Deposit','nodep'],['Sports','sports'],['Licence','lic']];
-  let html=`<table class="cmp-table"><thead><tr><th>Feature</th>${sel.map(b=>`<th><div class="cmp-logo-cell"><div class="cmp-mini-logo" style="background:${b.bg};overflow:hidden">${logoImg(b.url,b.name,b.abbr,b.tc,28,4,true)}</div>${b.name}</div></th>`).join('')}</tr></thead><tbody>`;
-  fields.forEach(([label,key])=>{
-    html+=`<tr><td><strong>${label}</strong></td>${sel.map(b=>{
-      const v=b[key];
-      if(typeof v==='boolean')return`<td class="${v?'yes':'no'}">${v?'✓ Yes':'✗ No'}</td>`;
-      return`<td>${v}</td>`;
-    }).join('')}</tr>`;
-  });
-  html+=`</tbody></table>`;
+  _ensureCmpUI();
+  const cty=getCurrentCountry(), c=COUNTRY_DATA[cty]||{};
+  const unknown='Not yet verified';
+  const yn=k=>b=>b[k]?'✓ Yes':'✗ No';
+  const rows=[
+    ['Welcome offer',b=>b.off],
+    ['Terms',b=>b.terms||unknown],
+    ['Local currency',()=>c.currency?`${c.currency} (${c.symbol})`:unknown],
+    ['Minimum deposit',b=>b.min||unknown],
+    ['Minimum withdrawal',()=>unknown],
+    ['Payment methods listed',b=>(b.pms||[]).join(', ')||unknown],
+    ['Withdrawal time',()=>unknown],
+    ['Sports markets',b=>b.sports?b.sports+'+':unknown],
+    ['Cash out',yn('cashout')],['Live streaming',yn('stream')],['Instant pay',yn('instant')],['No-deposit offer',yn('nodep')],
+    ['Licence (as listed)',b=>b.lic||unknown]
+  ];
+  let html=`<table class="cmp-table"><thead><tr><th>Feature</th>${sel.map(b=>`<th>${b.name}</th>`).join('')}</tr></thead><tbody>`;
+  rows.forEach(([label,get])=>{html+=`<tr><td><strong>${label}</strong></td>${sel.map(b=>`<td>${get(b)}</td>`).join('')}</tr>`;});
+  html+=`<tr><td></td>${sel.map(b=>`<td><a class="gbtn" href="${b.url}" data-bk="${_attr(b.name)}" target="_blank" rel="noopener noreferrer sponsored">Visit →</a></td>`).join('')}</tr></tbody></table>`;
+  html+=`<p class="trms">Offers and features can change and may not be available to you. Check the operator's current terms and your regulator's licence register before depositing. 18+ only. BeGambleAware.org</p>`;
   document.getElementById('cmp-table-wrap').innerHTML=html;
   document.getElementById('cmp-modal').classList.add('open');
+  if(window.sfTrack)sfTrack('compare_view',{country:cty,brands:sel.map(b=>b.name).join('|')});
 }
+document.addEventListener('change',e=>{
+  const el=e.target;
+  if(el.classList&&el.classList.contains('cmp-chk'))toggleCmp(0,el.dataset.name);
+});
 document.addEventListener('click',e=>{
   if(e.target.id==='cmp-modal')document.getElementById('cmp-modal').classList.remove('open');
 });
+
+// ── PAYMENT METHOD FILTER ─────────────────────────────────────────────────────
+// Options come only from the payment methods listed against this country's books.
+let _payFilt='';
+function payMatch(b){return !_payFilt||(b.pms||[]).indexOf(_payFilt)>-1;}
+function initPayFilter(cty){
+  const row=document.querySelector('.fbar .fr');
+  if(!row)return;
+  const counts={};
+  (BOOKS[cty]||[]).forEach(b=>(b.pms||[]).forEach(p=>{counts[p]=(counts[p]||0)+1;}));
+  let sel=document.getElementById('payf');
+  if(!sel){
+    sel=document.createElement('select');sel.id='payf';sel.className='fsel';
+    sel.setAttribute('aria-label','Filter by payment method');
+    row.appendChild(sel);
+    sel.addEventListener('change',()=>{
+      _payFilt=sel.value;renderBooks();
+      if(window.sfTrack)sfTrack('payment_filter',{method:sel.value||'all',country:getCurrentCountry()});
+    });
+  }
+  const want=_payFilt||new URLSearchParams(location.search).get('pay')||'';
+  _payFilt=counts[want]?want:'';
+  sel.innerHTML='<option value="">Any payment method</option>'+Object.keys(counts).sort((x,y)=>counts[y]-counts[x])
+    .map(p=>`<option value="${_attr(p)}">${p} (${counts[p]})</option>`).join('');
+  sel.value=_payFilt;
+}
 
 // ── HEADER BRANDS BAR ─────────────────────────────────────────────────────────
 // FairPari first (per 2026-08-10 direction — top affiliate placement in every
@@ -1469,6 +1535,8 @@ document.addEventListener('DOMContentLoaded',function(){
   function track(name,params){
     logLocal(name,params);
     gtag('event',name,params||{});
+    // GoatCounter is cookieless, so these are counted even without GA consent
+    if(/^(compare_view|payment_filter|country_select|calculator_use)$/.test(name))gcEvent(name+'/'+((params&&params.country)||'all'),name);
   }
   window.sfTrack=track; // exposed so other modules (e.g. exit-intent engine) share one event pipe
 
@@ -1482,11 +1550,15 @@ document.addEventListener('DOMContentLoaded',function(){
     var href=a.href||'';
     var ext=a.target==='_blank'||(href.indexOf('http')===0&&href.indexOf('sifufinds.com')===-1);
     if(!ext)return;
-    var card=a.closest('.hbrand,.bk-card,.feat-card,.gs-item');
-    var bkName=card?(card.querySelector('.hbrand-name,.bk-name,.feat-name,.gs-name')||{}).textContent:null;
-    bkName=(bkName||a.textContent||'').trim().slice(0,60)||'unknown';
-    var aff=typeof AFFILIATE_DOMAINS!=='undefined'&&AFFILIATE_DOMAINS.some(function(d){return href.indexOf(d)>-1;});
-    track('outbound_click',{link:href.slice(0,200),bk:bkName,affiliate:aff,page:location.pathname});
+    var card=a.closest('.hbrand,.bkcard,.fc,.gs-item');
+    var nm=card&&card.querySelector('.hbrand-name,.bk-nm,.fc-nm,.gs-name');
+    // .bk-nm also holds the NEW/HOT badge, so read only its own text node
+    var bkName=a.dataset.bk||(nm?(nm.childNodes[0]||nm).textContent:a.textContent);
+    bkName=(bkName||'').trim().slice(0,60)||'unknown';
+    var aff=/\bsponsored\b/.test(a.rel||'')||(typeof AFFILIATE_DOMAINS!=='undefined'&&AFFILIATE_DOMAINS.some(function(d){return href.indexOf(d)>-1;}));
+    var place=a.closest('#cmp-modal')?'compare':!card?'other':card.classList.contains('hbrand')?'header_bar':card.classList.contains('fc')?'top_picks':'list';
+    var cty=typeof getCurrentCountry==='function'?getCurrentCountry():'';
+    track('outbound_click',{link:href.slice(0,200),bk:bkName,affiliate:aff,country:cty,placement:place,page:location.pathname});
     gcEvent('click/'+bkName.toLowerCase().replace(/\s+/g,'-'),bkName+' click');
   },true);
 

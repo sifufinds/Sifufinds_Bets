@@ -385,7 +385,9 @@ select.csel option{color:#222;background:#fff}
     margin-top:4px;
     border-top:1px solid #f0f0f0
   }
-  .bk-stars,.cmp-wrap,.tc-n{display:none}
+  .bk-stars,.tc-n{display:none}
+  .cmp-wrap{min-height:44px;color:#555;flex-shrink:0}
+  .tbar-r{flex-wrap:wrap;justify-content:flex-end}
   .bk-act .gbtn{flex:1;font-size:13px;padding:11px 14px;text-align:center}
 
   /* Payment chips: full width (no indent) */
@@ -461,3 +463,6 @@ body:not(.sf-ad-ready) #hbrands{margin-bottom:110px}
 .sf-hero-biglbl{position:relative;font-size:clamp(20px,3vw,34px);font-weight:900;letter-spacing:.12em;color:#fff;text-shadow:0 3px 10px rgba(0,0,0,.4)}
 .sf-hero-ball{position:absolute;right:0;bottom:-6px;font-size:clamp(48px,7vw,84px);transform:rotate(-14deg);filter:drop-shadow(0 6px 8px rgba(0,0,0,.4))}
 @media(max-width:760px){.sf-ad-hero{max-width:100%;grid-template-columns:1fr;padding:18px 16px;min-height:0}.sf-hero-art{min-height:110px}.sf-hero-big{font-size:64px}}
+
+a.pay-chip{text-decoration:none;color:var(--g);font-weight:700;display:inline-flex;align-items:center;min-height:36px}
+a.pay-chip:hover{border-color:var(--g)}

@@ -2015,3 +2015,17 @@ While following up on the blog-pipeline work above (checking whether the 3-5 pos
 - Fix: `shared.css` reserves `margin-bottom:110px` (120px ≤760px) under `#hbrands` until `body.sf-ad-ready`, which `shared.js` sets when the banner is inserted, when there is no ad JSON, or when the fetch fails; `tips/index.html` gives `#pred-cards{min-height:100vh}`. Local desktop CLS went 0.29 → 0; mobile 0. Any new async block inserted above the fold must reserve its height first.
 - Bumped `shared.css?v=15→16` and `shared.js?v=43→44` site-wide (assets are `immutable`-cached; a CSS/JS version mismatch would leave the 110px gap with no banner). `advertise/index.html` was stale at v13/v33 and was brought up too.
 - Still open: `/odds/` `.op-ext-sites` shifts ~0.21 locally when odds load late.
+
+## 2026-12-25 — Engagement audit fixes (no redesign)
+
+### Errors to Never Repeat
+- `update_countries_live.yml` installed no Python deps, so `update_countries.py` crashed on `import requests` every 5 hours while the run showed green (`continue-on-error`). `data/countries_live.json` was frozen at 2026-07-28. NOT re-enabled on purpose: its regex takes any amount on a promo page as the "bonus". Fix extraction and add review before installing the deps. Pages now ignore entries older than 14 days (`_liveFresh()` in shared.js).
+- CSP in `.htaccess` blocked GoatCounter entirely and GA4 regional endpoints. After adding any third-party script, load a live page and read the console.
+- Click tracking looked for `.bk-card`/`.feat-card`; real classes are `.bkcard`/`.fc`, so clicks were logged as the button text.
+- Compare selected by list index (wrong brand after sort/filter) and `.cmp-wrap` was `display:none` under 700px, so phones had no comparison.
+- Never write "all listed bookmakers are licensed", "verified daily" or a "last updated = today" counter. The data does not support them.
+
+### Code Patterns That Work
+- Comparison, payment filter: shared.js `cmpBox()`, `initPayFilter()`, `payMatch()`. Related links and real listing counts: `page_blocks.py`.
+- Analytics events: compare_view, payment_filter, country_select, calculator_use, outbound_click (bk, country, placement).
+- Local clone had git corruption: a `--depth 1` clone in scratch space is a safe way to work and push.

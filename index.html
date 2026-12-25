@@ -71,8 +71,8 @@
   }).catch(function(){/* no redirect — render this generic homepage as-is */});
 })();
 </script>
-<link rel="preload" href="assets/shared.js?v=44" as="script">
-<link rel="preload" href="assets/shared.css?v=16" as="style">
+<link rel="preload" href="assets/shared.js?v=45" as="script">
+<link rel="preload" href="assets/shared.css?v=17" as="style">
 <!-- Critical-path connections -->
 <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin>
 <link rel="preconnect" href="https://www.google-analytics.com" crossorigin>
@@ -225,7 +225,7 @@
           "name": "Are the betting bonuses on SifuFinds verified?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. All bonuses listed on SifuFinds are independently verified and updated daily. We only list bookmakers licensed by the relevant African regulatory authorities, including the NLRC (Nigeria), BCLB (Kenya), GCA (Ghana) and WCGRB (South Africa)."
+            "text": "Offers are researched from operator and third-party sources and can change without notice. Licence status differs between operators and is shown on each listing, so confirm the current terms and check your regulator's register before depositing."
           }
         },
         {
@@ -299,7 +299,7 @@
 }
 </script>
 
-<link rel="stylesheet" href="assets/shared.css?v=16">
+<link rel="stylesheet" href="assets/shared.css?v=17">
 <link rel="icon" type="image/x-icon" href="/favicon.ico?v=3">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png?v=3">
 <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png?v=2">
@@ -448,16 +448,16 @@
 <!-- HERO -->
 <div class="hero"><div class="wrap">
   <h1 id="hero-h1">Best Betting Sites in Africa · <span id="hero-mon">August 2026</span></h1>
-  <p>SifuFinds ranks licensed bookmakers across Africa on what actually matters: licensing &amp; trust, odds quality, payout speed, and welcome bonuses — not bonus size alone. All offers shown in your local currency and checked daily.</p>
+  <p>Compare bookmakers across Africa by welcome offer, minimum deposit, payment methods, cash out and listed licence, in your local currency. Tick Compare on up to three to see them side by side.</p>
   <div class="ctrs">
     <div class="ctr"><div class="ctr-n" id="top-bonus">₦1.2M</div><div class="ctr-l">largest welcome bonus</div></div>
-    <div class="ctr"><div class="ctr-n" id="bk-count">14</div><div class="ctr-l">licensed bookmakers</div></div>
-    <div class="ctr"><div class="ctr-n" id="today-d">15 Jun</div><div class="ctr-l">last updated</div></div>
+    <div class="ctr"><div class="ctr-n" id="bk-count">14</div><div class="ctr-l">bookmakers listed</div></div>
+    <div class="ctr"><div class="ctr-n">18+</div><div class="ctr-l">adults only</div></div>
   </div>
   <div class="trust">
-    <div class="tb">✅ Licensed &amp; Verified</div>
+    <div class="tb">🔎 Licence Status Shown</div>
     <div class="tb">📱 Mobile-First</div>
-    <div class="tb">🔄 Updated Daily</div>
+    <div class="tb">⚖️ Side-by-Side Compare</div>
     <div class="tb">💳 Local Payments</div>
   </div>
 </div></div>
@@ -477,7 +477,7 @@
     <h2>How We Rank the Best Betting Sites in Africa</h2>
     <p>Every bookmaker listed on SifuFinds is scored across four factors, not just bonus size:</p>
     <div class="rank-grid">
-      <div class="rank-card"><h3>🛡️ Licensing &amp; Trust</h3><p>Only operators licensed by a recognised African regulator (NLRC, BCLB, GCA, WCGRB and others) are listed.</p></div>
+      <div class="rank-card"><h3>🛡️ Licensing &amp; Trust</h3><p>Each card shows the licence status as listed. Some operators are offshore or not independently verified, so check your regulator’s register.</p></div>
       <div class="rank-card"><h3>📊 Odds Quality</h3><p>How competitive a bookmaker's odds are on African football, CAF competitions, and major global leagues.</p></div>
       <div class="rank-card"><h3>⚡ Payout Speed</h3><p>How quickly verified withdrawals process via local payment methods like OPay, M-Pesa, and MTN MoMo.</p></div>
       <div class="rank-card"><h3>🎁 Welcome Bonus</h3><p>Real, verified sign-up offers and ongoing promotions — one factor among several, not the only one.</p></div>
@@ -543,7 +543,7 @@
         <tr><td>Paripesa Nigeria</td><td>200% Up to ₦200,000</td><td>₦100</td><td>NLRC Licensed</td><td>OPay, PalmPay, Bank Transfer</td></tr>
       </tbody>
     </table>
-    <p>All bookmakers listed above are licensed by the National Lottery Regulatory Commission (NLRC) of Nigeria. T&amp;Cs apply. 18+ only. Bet responsibly.</p>
+    <p>Licence status differs between operators: check the National Lottery Regulatory Commission (NLRC) register before depositing. T&amp;Cs apply. 18+ only. Bet responsibly.</p>
     <p>Compare betting bonuses for Kenya, Ghana, South Africa and 20 more African countries at <a href="https://sifufinds.com/countries/">SifuFinds Country Pages</a>.</p>
   </noscript>
 
@@ -680,7 +680,7 @@
 <script>
 const SITE={home:'/',tips:'tips/',casino:'casino/',odds:'odds/',countries:'countries/'};
 </script>
-<script src="assets/shared.js?v=44"></script>
+<script src="assets/shared.js?v=45"></script>
 <script>
 // ── PAGE-SPECIFIC JS ──────────────────────────────────────────────────────────
 const CTY_NAMES={NG:'Nigeria',KE:'Kenya',GH:'Ghana',ZA:'South Africa',TZ:'Tanzania',UG:'Uganda',ZM:'Zambia',ET:'Ethiopia',CI:'Ivory Coast',CM:'Cameroon',SN:'Senegal',RW:'Rwanda',ZW:'Zimbabwe',MW:'Malawi',MZ:'Mozambique',AO:'Angola',CD:'DR Congo',BW:'Botswana',NA:'Namibia',EG:'Egypt',MA:'Morocco',SL:'Sierra Leone',LR:'Liberia'};
@@ -732,7 +732,7 @@ function bookCard(b,i,rank){
     </div>
     <div class="bk-act">
       <div class="bk-stars">${stars(b.stars)}</div>
-      <label class="cmp-wrap"><input type="checkbox" onchange="toggleCmp(${i},'${b.name.replace(/'/g,"\\'")}','${b.bg}','${b.tc}','${b.abbr}','${b.url}')"> Compare</label>
+      ${cmpBox(b)}
       <a class="gbtn${b.nodep?' gold':''}" href="${b.url}" target="_blank" rel="noopener noreferrer sponsored">Claim Bonus →</a>
       <div class="tc-n">T&Cs Apply · 18+</div>
     </div>
@@ -757,7 +757,8 @@ function bookCard(b,i,rank){
 function renderBooks(){
   const cty=getCurrentCountry();
   const allBooks=BOOKS[cty]||BOOKS.NG;
-  let books=filterBooks(sortBooks(allBooks));
+  initPayFilter(cty);
+  let books=filterBooks(sortBooks(allBooks)).filter(payMatch);
   const container=document.getElementById('bk-cards');
   if(!allBooks.length){
     container.innerHTML='<div class="no-results">No bookmakers listed for this country yet — check back soon!</div>';
@@ -819,7 +820,7 @@ function renderFAQ(){
   const name=cd.name;
   H('faq-h',`FAQ – Betting in ${name}`);
   const faqs=[
-    {q:`Are these betting bonuses really free in ${name}?`,a:`Yes – all bonuses listed for ${name} are from licensed, regulated operators. No-deposit bonuses require no payment. Deposit bonuses require a qualifying deposit but are otherwise free to claim. Always read the T&Cs.`},
+    {q:`Are these betting bonuses really free in ${name}?`,a:`Licence status differs between operators and is shown on each listing, so check the regulator's register first. No-deposit bonuses require no payment. Deposit bonuses require a qualifying deposit but are otherwise free to claim. Always read the T&Cs.`},
     {q:`What payment methods work for betting in ${name}?`,a:`The most popular payment methods in ${name} are: ${cd.payments.join(', ')}. Most operators support instant deposits and same-day withdrawals.`},
     {q:'How do I claim a no-deposit bonus?',a:'Register an account, complete any required verification (usually phone number or ID), and the bonus is credited automatically. No deposit needed. Check the T&Cs for wagering requirements before withdrawing.'},
     {q:'Which bookmaker has the highest bonus?',a:`The highest welcome bonus varies by country. For ${name}, check the "Highest Bonus" sort option at the top of the page to see the current leader.`},
@@ -869,7 +870,7 @@ async function fetchLiveData(){
           const key=keys.find(k=>k===bk.name)||
                      keys.find(k=>bk.name.startsWith(k.split(' ')[0])||k.startsWith(bk.name.split(' ')[0]));
           const ld=key?live.bookmakers[key]:null;
-          if(ld){const _sym=COUNTRY_DATA[code]?.symbol;if(ld.top&&_liveTopFits(ld.top,_sym))bk.top=ld.top;if(ld.off&&_liveTopFits(ld.off,_sym))bk.off=ld.off;bk._live=true;}
+          if(_liveFresh(ld)){const _sym=COUNTRY_DATA[code]?.symbol;if(ld.top&&_liveTopFits(ld.top,_sym))bk.top=ld.top;if(ld.off&&_liveTopFits(ld.off,_sym))bk.off=ld.off;bk._live=true;}
         });
       });
     }

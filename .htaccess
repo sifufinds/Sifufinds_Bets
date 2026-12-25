@@ -34,7 +34,7 @@ AddDefaultCharset UTF-8
   # raw_html) embeds as an <iframe>; 'none' makes the browser render "This content
   # is blocked. Contact the site owner to fix the issue." in place of the ad.
   # scripts/validate_site.py CHECK 5 fails the deploy if a banner iframe origin is missing here.
-  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com https://ipapi.co https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https: blob:; connect-src 'self' https://ipapi.co https://www.google-analytics.com https://stats.g.doubleclick.net https://*.supabase.co https://api.emailjs.com https://formsubmit.co; frame-src https://combodef.com; object-src 'none'; base-uri 'self'"
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com https://ipapi.co https://cdn.jsdelivr.net https://gc.zgo.at; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https: blob:; connect-src 'self' https://ipapi.co https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://*.goatcounter.com https://stats.g.doubleclick.net https://*.supabase.co https://api.emailjs.com https://formsubmit.co; frame-src https://combodef.com; object-src 'none'; base-uri 'self'"
 
   # Agent discovery (RFC 8288): homepage advertises llms.txt, its Markdown
   # twin and the MCP server card. IS_HOME is set by SetEnvIf below; the
