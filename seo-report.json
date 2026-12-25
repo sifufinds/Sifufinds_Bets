@@ -1,9 +1,9 @@
 {
   "date": "2026-12-25",
-  "total": 204,
+  "total": 201,
   "by_severity": {
     "CRITICAL": 0,
-    "HIGH": 4,
+    "HIGH": 1,
     "MEDIUM": 199,
     "INFO": 1
   },
@@ -11,26 +11,8 @@
     {
       "severity": "HIGH",
       "check": "title_length",
-      "page": "manchester-united-nottingham-forest-betting-tips-ghana",
-      "detail": "Title 80 chars (max 60): 'Manchester United vs Nottingham Forest betting tips Ghana \u2013 offers & p'"
-    },
-    {
-      "severity": "HIGH",
-      "check": "title_length",
-      "page": "uganda-afcon-2027-tanzania-betting-guide",
-      "detail": "Title 62 chars (max 60): 'Uganda AFCON 2027 Betting Guide: Tanzania Bookmaker Comparison'"
-    },
-    {
-      "severity": "HIGH",
-      "check": "title_length",
       "page": "coupe-caf-tous-les-resultats-de-ce-samedi-betting-tips-senegal",
       "detail": "Title too short (5 chars)"
-    },
-    {
-      "severity": "HIGH",
-      "check": "meta_desc_length",
-      "page": "manchester-united-nottingham-forest-betting-tips-ghana",
-      "detail": "Excerpt 198 chars (max 155)"
     },
     {
       "severity": "MEDIUM",
