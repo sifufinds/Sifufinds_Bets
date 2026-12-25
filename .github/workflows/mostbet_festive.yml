@@ -2,26 +2,16 @@ name: Mostbet festive social posts
 
 on:
   schedule:
-    # Early cron per slot (waits for the exact time) plus one 30 min after
-    # that resends only the platforms that failed.
+    # Backup only: resends what the chained run failed to send.
     - cron: '30 18 25 12 *'
-    - cron: '30 3 26 12 *'
     - cron: '30 8 26 12 *'
-    - cron: '0 7 26 12 *'
     - cron: '0 12 26 12 *'
-    - cron: '0 8 26 12 *'
     - cron: '0 13 26 12 *'
-    - cron: '30 3 30 12 *'
     - cron: '30 8 30 12 *'
-    - cron: '0 8 30 12 *'
     - cron: '0 13 30 12 *'
-    - cron: '0 14 30 12 *'
     - cron: '0 19 30 12 *'
-    - cron: '30 3 1 1 *'
     - cron: '30 8 1 1 *'
-    - cron: '0 8 1 1 *'
     - cron: '0 13 1 1 *'
-    - cron: '30 14 1 1 *'
     - cron: '30 19 1 1 *'
   workflow_dispatch:
     inputs:
@@ -31,6 +21,7 @@ on:
 
 permissions:
   contents: read
+  actions: write
 
 jobs:
   send:
@@ -51,23 +42,14 @@ jobs:
         run: |
           case "$SCHEDULE" in
             "30 18 25 12 *") slot=d25-1800 ;;
-            "30 3 26 12 *") slot=d26-0800 ;;
             "30 8 26 12 *") slot=d26-0800 ;;
-            "0 7 26 12 *") slot=d26-1130 ;;
             "0 12 26 12 *") slot=d26-1130 ;;
-            "0 8 26 12 *") slot=d26-1230 ;;
             "0 13 26 12 *") slot=d26-1230 ;;
-            "30 3 30 12 *") slot=d30-0800 ;;
             "30 8 30 12 *") slot=d30-0800 ;;
-            "0 8 30 12 *") slot=d30-1230 ;;
             "0 13 30 12 *") slot=d30-1230 ;;
-            "0 14 30 12 *") slot=d30-1830 ;;
             "0 19 30 12 *") slot=d30-1830 ;;
-            "30 3 1 1 *") slot=j01-0800 ;;
             "30 8 1 1 *") slot=j01-0800 ;;
-            "0 8 1 1 *") slot=j01-1230 ;;
             "0 13 1 1 *") slot=j01-1230 ;;
-            "30 14 1 1 *") slot=j01-1900 ;;
             "30 19 1 1 *") slot=j01-1900 ;;
             *) slot="$INPUT_SLOT" ;;
           esac
@@ -97,3 +79,17 @@ jobs:
         with:
           path: agents/python/mostbet_festive/.sent.json
           key: mostbet-${{ steps.slot.outputs.name }}-${{ github.run_id }}
+      - name: Start the run for the next slot
+        if: ${{ !cancelled() && github.event_name == 'workflow_dispatch' }}
+        working-directory: agents/python
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SLOT: ${{ steps.slot.outputs.name }}
+        run: |
+          next=$(python agent_mostbet_festive.py --slot "$SLOT" --next)
+          [ -z "$next" ] && exit 0
+          for attempt in 1 2 3; do
+            gh workflow run mostbet_festive.yml -f slot="$next" && exit 0
+            sleep 60
+          done
+          exit 1
