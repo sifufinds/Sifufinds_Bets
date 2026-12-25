@@ -56,7 +56,7 @@ EMERGING_COUNTRIES = {
     'BF': {
         'slug': 'burkina-faso', 'name': 'Burkina Faso', 'flag': '🇧🇫', 'currency': 'XOF', 'symbol': 'CFA',
         'regulator': 'Commission Nationale des Jeux de Hasard (CNJH) / LONAB',
-        'about': "Burkina Faso's government ordered its telecoms regulator to block all online betting platforms not partnered with the state lottery LONAB from February 2025. Only LONAB's own platform and a small number of confirmed-compliant international partners operate legally — SifuFinds only lists operators with confirmed compliant status here.",
+        'about': "Burkina Faso's government ordered its telecoms regulator to block all online betting platforms not partnered with the state lottery LONAB from February 2025. Only LONAB's own platform and a small number of confirmed-compliant international partners operate legally — SifuFinds has not verified a LONAB partnership for every operator listed here, including DB Bet, so check before you register.",
         'payments': ['Orange Money', 'Moov Money', 'Coris Money'],
         'leagues': ['Burkinabé Premier League', 'CAF Champions League', 'Premier League', 'AFCON'],
     },
@@ -472,7 +472,7 @@ def generate_page(code, c):
   </div>
 </div>
 
-<script src="../assets/shared.js?v=48"></script>
+<script src="../assets/shared.js?v=49"></script>
 <script>
 const SITE={{home:'../',tips:'../tips/',casino:'../casino/',odds:'../odds/',countries:'../countries/'
 }};
@@ -854,7 +854,7 @@ def generate_emerging_page(code, c):
   </div>
 </div>
 
-<script src="../assets/shared.js?v=48"></script>
+<script src="../assets/shared.js?v=49"></script>
 <script>
 const SITE={{home:'../',tips:'../tips/',casino:'../casino/',odds:'../odds/',countries:'../countries/'
 }};
@@ -1151,7 +1151,7 @@ def generate_restricted_page(code, c):
   © <span id="foot-yr"></span> SifuFinds. All rights reserved. 18+ only. Gambling can be addictive. Play responsibly.
 </div>
 
-<script src="../assets/shared.js?v=48"></script>
+<script src="../assets/shared.js?v=49"></script>
 <script>
 const SITE={{home:'../',tips:'../tips/',casino:'../casino/',odds:'../odds/',countries:'../countries/'
 }};

@@ -2050,6 +2050,6 @@ While following up on the blog-pipeline work above (checking whether the 3-5 pos
 
 ## 2026-12-25: DB Bet added (Errors to Never Repeat, Code Patterns)
 
-- DB Bet (abbr `DB`, masked `/dbbet` and `/dbbet-apk`, owner's promo code **SIFU**, not SIFUKAI) listed in KE, TZ, ET, GH. Burkina Faso (only LONAB-partnered operators are listed) and Somalia (gambling banned, `restricted`) were held pending owner confirmation; hidden from the header bar there.
+- DB Bet (abbr `DB`, masked `/dbbet` and `/dbbet-apk`, owner's promo code **SIFU**, not SIFUKAI). Owner rule: show it ONLY in KE, TZ, ET, GH, BF (header bar allow-list `_HEADER_BRANDS_ONLY`). BF card is labelled "LONAB partnership not verified". Somalia not listed: gambling is banned there.
 - The operator site is geo-blocked from US IPs (Firecrawl too). Its block page still exposes the official favicon logo. Licence/min deposit/sports count come from a third-party review only.
 - The Desktop clone stalls on `git status`/`fetch` (disk 99% full). A `--depth 1` clone with `-c http.version=HTTP/1.1` in scratch space worked.
