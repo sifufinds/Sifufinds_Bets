@@ -40,7 +40,7 @@ PAGES = [
     {
         'slug': 'welcome-bonus',
         'title': 'Best Betting Welcome Bonuses in Africa 2026 | 100% Match Bonus | SifuFinds',
-        'desc': 'Best welcome bonuses at licensed African bookmakers 2026. Claim 100% match bonuses, free bets, and deposit matches in Nigeria, Kenya, South Africa, Ghana and 19 more countries. Verified and updated daily.',
+        'desc': 'Best welcome bonuses at licensed African bookmakers 2026. Claim 100% match bonuses, free bets, and deposit matches in Nigeria, Kenya, South Africa, Ghana and 19 more countries. 18+.',
         'keywords': 'betting welcome bonus Africa, sports betting bonus Nigeria, welcome offer Kenya bookmakers, best welcome bonus Ghana, deposit match bonus South Africa, first deposit bonus Africa 2026',
         'og_title': 'Best Betting Welcome Bonuses Africa 2026 | SifuFinds',
         'h1': 'Best Betting Welcome Bonuses in Africa &middot; 2026',
@@ -62,7 +62,7 @@ PAGES = [
     {
         'slug': 'free-bet',
         'title': 'Best Free Bet Offers in Africa 2026 | Free Sports Betting | SifuFinds',
-        'desc': 'Best free bet offers at licensed African bookmakers 2026. Claim free bets in Nigeria, Kenya, South Africa, Ghana and more. No deposit and deposit free bets compared. Verified daily.',
+        'desc': 'Best free bet offers at licensed African bookmakers 2026. Claim free bets in Nigeria, Kenya, South Africa, Ghana and more. No deposit and deposit free bets compared. 18+.',
         'keywords': 'free bet Africa, free bet Nigeria 2026, free bet Kenya bookmakers, free sports bet South Africa, free bet offer Ghana, free bet no deposit Africa, free bets African bookmakers 2026',
         'og_title': 'Best Free Bet Offers Africa 2026 | SifuFinds',
         'h1': 'Best Free Bet Offers in Africa &middot; 2026',
@@ -84,7 +84,7 @@ PAGES = [
     {
         'slug': 'cashback-bonus',
         'title': 'Best Cashback Betting Bonuses in Africa 2026 | Get Money Back | SifuFinds',
-        'desc': 'Best cashback and money-back betting bonuses in Africa 2026. Get a percentage of losses back at licensed bookmakers in Nigeria, Kenya, South Africa, Ghana and more. Updated daily.',
+        'desc': 'Best cashback and money-back betting bonuses in Africa 2026. Get a percentage of losses back at licensed bookmakers in Nigeria, Kenya, South Africa, Ghana and more. 18+.',
         'keywords': 'cashback betting bonus Africa, money back offer Nigeria, cashback sportsbook Kenya, refund bonus Africa 2026, cashback bookmaker South Africa, insurance bet Africa, bet refund Africa',
         'og_title': 'Best Cashback Betting Bonuses Africa 2026 | SifuFinds',
         'h1': 'Best Cashback Betting Bonuses in Africa &middot; 2026',
@@ -106,7 +106,7 @@ PAGES = [
     {
         'slug': 'reload-bonus',
         'title': 'Best Reload Bonuses for African Bettors 2026 | Deposit Bonus Every Week | SifuFinds',
-        'desc': 'Best weekly reload and re-deposit bonuses at licensed African bookmakers 2026. Get extra funds on your 2nd, 3rd and subsequent deposits in Nigeria, Kenya, South Africa and more. Updated daily.',
+        'desc': 'Best weekly reload and re-deposit bonuses at licensed African bookmakers 2026. Get extra funds on your 2nd, 3rd and subsequent deposits in Nigeria, Kenya, South Africa and more. 18+.',
         'keywords': 'reload bonus Africa, weekly deposit bonus Nigeria, re-deposit bonus Kenya, second deposit bonus Africa, reload offer South Africa 2026, recurring betting bonus Africa',
         'og_title': 'Best Reload Bonuses Africa 2026 | SifuFinds',
         'h1': 'Best Reload (Re-Deposit) Bonuses in Africa &middot; 2026',
@@ -114,7 +114,7 @@ PAGES = [
         'filter_default': 'all',
         'faq': [
             ('What is a reload bonus?', "A reload bonus is a deposit bonus for existing customers — not just new ones. Bookmakers award a percentage of your deposit (e.g., 50% up to ₦5,000) when you reload your account. The bonus is credited instantly alongside your deposit. Wagering requirements (usually 3–8×) apply before withdrawal. Reload bonuses are the most commonly recurring promotion across African bookmakers."),
-            ('How often can I claim a reload bonus in Africa?', "Most African bookmakers offer reload bonuses weekly. Some run daily deposit promotions (1xBet, Melbet). Others tie reload bonuses to specific events — a Champions League week or AFCON matchday reload. Check the promotions tab of each bookmaker for the current schedule. SifuFinds lists active reload promotions updated daily."),
+            ('How often can I claim a reload bonus in Africa?', "Most African bookmakers offer reload bonuses weekly. Some run daily deposit promotions (1xBet, Melbet). Others tie reload bonuses to specific events — a Champions League week or AFCON matchday reload. Check the promotions tab of each bookmaker for the current schedule. SifuFinds lists reload promotions, which can change or expire."),
             ('Are reload bonuses available on mobile money in Africa?', "Yes. Reload bonuses apply to all qualifying deposit methods including M-Pesa, MTN MoMo, OPay, and Airtel Money — not just card deposits. The minimum deposit to trigger a reload bonus varies (typically ₦500 / KSh 100) but mobile money deposits qualify at all major African bookmakers."),
             ('Do reload bonuses expire?', "Yes — typically within 7 days of being credited. Always check the expiry before depositing. Some bookmakers require you to opt-in to the reload bonus before making your deposit (especially at 1xBet and Melbet). The comparison above shows current T&Cs for each reload offer."),
         ],
@@ -206,8 +206,8 @@ def make_bonus_page(p):
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png?v=3">
 <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png?v=2">
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png?v=3">
-<link rel="preload" href="../../assets/shared.css?v=17" as="style">
-<link rel="stylesheet" href="../../assets/shared.css?v=17">
+<link rel="preload" href="../../assets/shared.css?v=18" as="style">
+<link rel="stylesheet" href="../../assets/shared.css?v=18">
 <style>
 .bonus-badge{{display:inline-block;background:#edf7f0;border:1px solid #c8e6c9;border-radius:6px;padding:5px 14px;font-size:12px;font-weight:700;color:{p['color']};margin-bottom:10px}}
 .faq-item{{border-bottom:1px solid #f0f0f0}}.faq-item:last-child{{border:none}}
@@ -262,7 +262,7 @@ def make_bonus_page(p):
   <div class="trust">
     <div class="tb">✅ Verified Bonuses</div>
     <div class="tb">📱 {TOTAL_COUNTRIES} African Countries</div>
-    <div class="tb">🔄 Updated Daily</div>
+    <div class="tb">🔄 Updated As Verified</div>
     <div class="tb">🏛 Licensed Only</div>
   </div>
 </div></div>
@@ -309,14 +309,14 @@ def make_bonus_page(p):
 
 <div class="page-modal-bg" id="page-modal"><div class="page-modal"><button class="page-modal-close" onclick="closePage()">×</button><div class="pm" id="page-content"></div></div></div>
 
-<script src="../../assets/shared.js?v=45"></script>
+<script src="../../assets/shared.js?v=46"></script>
 <script>
 const SITE={{home:'../../',tips:'../../tips/',casino:'../../casino/',odds:'../../odds/',countries:'../../countries/'}};
 let _activeFilt='{p['filter_default']}';
 function getCurrentCountry(){{const sel=document.getElementById('ctySel');return sel?sel.value:'NG';}}
 function setFilt(btn){{document.querySelectorAll('.fp').forEach(b=>b.classList.remove('on'));btn.classList.add('on');_activeFilt=btn.dataset.f;renderBooks();}}
 function filterBooks(books){{const f=_activeFilt;if(f==='all')return books;if(f==='nodep')return books.filter(b=>b.nodep);if(f==='cashout')return books.filter(b=>b.cashout);return books;}}
-function sortBooks(books){{const s=document.getElementById('srt')?.value||'default';if(s==='stars')return[...books].sort((a,b)=>b.stars-a.stars);if(s==='bonus')return[...books].sort((a,b)=>(b.nodep?1:0)-(a.nodep?1:0));return books;}}
+function sortBooks(books){{const s=document.getElementById('srt')?.value||'default';if(s==='stars')return[...books].sort((a,b)=>b.stars-a.stars);if(s==='bonus')return[...books].sort((a,b)=>bonusValue(b)-bonusValue(a));return books;}}
 const bookCard=(b,i,rank)=>{{
   const badge=b.badge==='new'?'<span class="badge-new">NEW</span>':b.badge==='hot'?'<span class="badge-hot">HOT</span>':b.nodep?'<span class="badge-nd">NO DEP</span>':'';
   return`<div class="bkcard ${{rank<3?'top3':''}} ${{b.nodep?'nodep-card':''}}"><div class="bk-main"><span class="bk-rk">#${{rank+1}}</span><div class="bk-logo" style="background:${{b.bg}}">${{logoImg(b.url,b.name,b.abbr,b.tc,60,8)}}</div><div><div class="bk-tag">${{b.tag}}</div><div class="bk-nm">${{b.name}}${{badge}}</div><div class="bk-off">${{b.off}}</div><div class="bk-meta"><span>Min: ${{b.min}}</span><span>${{b.sports}} sports</span><span>${{b.lic}}</span></div></div><div class="bk-act"><div class="bk-stars">${{stars(b.stars)}}</div><a class="gbtn${{b.nodep?' gold':''}}" href="${{b.url}}" target="_blank" rel="noopener noreferrer">Claim Bonus →</a><div class="tc-n">T&amp;Cs Apply · 18+</div></div></div><div class="pm-row">${{(b.pms||[]).map(pm).join('')}}</div></div>`;

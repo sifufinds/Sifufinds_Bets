@@ -845,7 +845,7 @@ def build_page(city_data):
     hreflang = f'en-{code}'
 
     title = f'Betting Sites in {city}, {country} 2026 | SifuFinds'
-    description = f'Best licensed betting sites in {city}, {country} 2026. Compare verified bonuses from {regulator} regulated bookmakers. {", ".join(payments[:2])} accepted. Updated daily.'
+    description = f'Best licensed betting sites in {city}, {country} 2026. Compare verified bonuses from {regulator} regulated bookmakers. {", ".join(payments[:2])} accepted. 18+.'
     keywords = f'betting sites {city.lower()}, {city.lower()} bookmakers 2026, sports betting {city.lower()}, best betting {city.lower()} {country.lower()}, online betting {city.lower()}'
 
     pay_chips = ''.join(f'<span class="pay-chip">{p}</span>' for p in payments)
@@ -854,7 +854,7 @@ def build_page(city_data):
 
     faq_items = [
         (f'Is sports betting legal in {city}?',
-         f'Yes. Sports betting is legal in {city}, {country}, regulated by the <strong>{regulator}</strong>. All bookmakers on SifuFinds hold valid licences for the {country} market.'),
+         f'Yes. Sports betting is legal in {city}, {country}, regulated by the <strong>{regulator}</strong>. Licence status differs between bookmakers, so check the register of the regulator before depositing.'),
         (f'What are the best betting sites in {city}?',
          f'The best licensed {city} betting sites are listed above. All are regulated by {regulator} and accept local payment methods including {", ".join(payments[:2])}. Use the Highest Bonus filter to find the top current offer.'),
         (f'What payment methods are accepted in {city}?',
@@ -956,8 +956,8 @@ def build_page(city_data):
 }}
 </script>
 
-<link rel="preload" href="{assets}assets/shared.css?v=17" as="style">
-<link rel="stylesheet" href="{assets}assets/shared.css?v=17">
+<link rel="preload" href="{assets}assets/shared.css?v=18" as="style">
+<link rel="stylesheet" href="{assets}assets/shared.css?v=18">
 <style>
 .reg-badge{{display:inline-block;background:#edf7f0;border:1px solid #c8e6c9;border-radius:6px;padding:5px 12px;font-size:12px;font-weight:700;color:#1a6b35;margin-bottom:10px}}
 .pay-grid{{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}}
@@ -1015,7 +1015,7 @@ def build_page(city_data):
   <div class="trust">
     <div class="tb">✅ Licensed &amp; Verified</div>
     <div class="tb">📱 Mobile-First</div>
-    <div class="tb">🔄 Updated Daily</div>
+    <div class="tb">🔄 Updated As Verified</div>
     <div class="tb">💳 {payments[0]}</div>
   </div>
 </div></div>
@@ -1033,7 +1033,7 @@ def build_page(city_data):
   <div class="cbox2">
     <h2>Is Betting Legal in {city}?</h2>
     <div class="reg-badge">✅ Regulated — {regulator}</div>
-    <p>Yes. Sports betting is <strong>legal and regulated</strong> in {city}, {country}. The licensing authority is the <strong>{regulator}</strong>. All bookmakers on SifuFinds are fully licensed for the {country} market.</p>
+    <p>Yes. Sports betting is <strong>legal and regulated</strong> in {city}, {country}. The licensing authority is the <strong>{regulator}</strong>. Licence status differs between bookmakers, so check the register of the regulator before depositing.</p>
   </div>
 
   <div class="sec-lbl" style="font-size:11px;font-weight:700;color:#aaa;text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px">LICENSED BOOKMAKERS · {city.upper()} · 2026</div>
@@ -1083,7 +1083,7 @@ def build_page(city_data):
 
 <div class="page-modal-bg" id="page-modal"><div class="page-modal"><button class="page-modal-close" onclick="closePage()">×</button><div class="pm" id="page-content"></div></div></div>
 
-<script src="{assets}assets/shared.js?v=45"></script>
+<script src="{assets}assets/shared.js?v=46"></script>
 <script>
 const SITE={{home:'{assets}',tips:'{assets}tips/',casino:'{assets}casino/',odds:'{assets}odds/',countries:'{assets}countries/'}};
 const _PAGE_CTY='{code}';
@@ -1091,7 +1091,7 @@ let _activeFilt='all';
 function getCurrentCountry(){{return _PAGE_CTY;}}
 function setFilt(btn){{document.querySelectorAll('.fp').forEach(b=>b.classList.remove('on'));btn.classList.add('on');_activeFilt=btn.dataset.f;renderBooks();}}
 function filterBooks(books){{const f=_activeFilt;if(f==='all')return books;if(f==='nodep')return books.filter(b=>b.nodep);if(f==='cashout')return books.filter(b=>b.cashout);return books;}}
-function sortBooks(books){{const s=document.getElementById('srt')?.value||'default';if(s==='stars')return[...books].sort((a,b)=>b.stars-a.stars);if(s==='bonus')return[...books].sort((a,b)=>(b.nodep?1:0)-(a.nodep?1:0));return books;}}
+function sortBooks(books){{const s=document.getElementById('srt')?.value||'default';if(s==='stars')return[...books].sort((a,b)=>b.stars-a.stars);if(s==='bonus')return[...books].sort((a,b)=>bonusValue(b)-bonusValue(a));return books;}}
 const bookCard=(b,i,rank)=>{{
   const badge=b.badge==='new'?'<span class="badge-new">NEW</span>':b.badge==='hot'?'<span class="badge-hot">HOT</span>':b.nodep?'<span class="badge-nd">NO DEP</span>':'';
   return`<div class="bkcard ${{rank<3?'top3':''}} ${{b.nodep?'nodep-card':''}}">

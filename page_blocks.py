@@ -50,7 +50,7 @@ def related_block(name, slug, payments, sibling):
                 pay.append((f'betting/{folder}/', label))
     local = [(f'{sibling[0]}{slug}/', sibling[1])] if sibling else []
     groups = [
-        (f'{name}', local + [('leagues/', 'Fixtures and league tables'), ('tips/', 'Match previews and tips')]),
+        (f'{name}', local + [('sports/', 'African sports hub'), ('leagues/', 'Fixtures and league tables'), ('tips/', 'Match previews and tips')]),
         ('Payments', pay + [('guides/how-to-withdraw-betting-winnings/', 'How withdrawals work')]),
         ('Calculators', [('tools/free-bet-calculator/', 'Free bet and returns calculator'),
                          ('tools/odds-calculator/', 'Odds converter'),

@@ -41,6 +41,7 @@ BASE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(BASE, "agents", "python"))
 
 from utils.site_data import load_bookmakers  # noqa: E402
+import licence_label  # noqa: E402
 
 _BOOKS_CACHE: dict[str, list[dict[str, Any]]] | None = None
 
@@ -57,7 +58,7 @@ def _stars(n: int) -> str:
     return "★" * n + "☆" * (5 - n)
 
 
-def _card_html(b: dict[str, Any], rank: int) -> str:
+def _card_html(b: dict[str, Any], rank: int, country: str = "") -> str:
     name = html.escape(str(b.get("name", "")))
     abbr = html.escape(str(b.get("abbr", name[:2])))
     bg = html.escape(str(b.get("bg", "#333")))
@@ -66,7 +67,7 @@ def _card_html(b: dict[str, Any], rank: int) -> str:
     off = html.escape(str(b.get("off", "")))
     min_dep = html.escape(str(b.get("min", "")))
     sports = html.escape(str(b.get("sports", "")))
-    lic = html.escape(str(b.get("lic", "")))
+    lic = html.escape(licence_label.label(str(b.get("lic", "")), str(b.get("name", "")), country))
     url = html.escape(str(b.get("url", "#")), quote=True)
     stars = _stars(b.get("stars", 0))
     badge = b.get("badge", "")
@@ -109,4 +110,4 @@ def bookmaker_cards_html(country_code: str, fallback_message: str = "No bookmake
     entries = _books().get(country_code.upper(), [])
     if not entries:
         return f'<p style="padding:16px;color:#666">{html.escape(fallback_message)}</p>'
-    return "\n".join(_card_html(b, i) for i, b in enumerate(entries))
+    return "\n".join(_card_html(b, i, country_code.upper()) for i, b in enumerate(entries))

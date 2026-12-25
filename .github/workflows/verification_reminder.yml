@@ -1,0 +1,26 @@
+name: Verification Reminder
+
+on:
+  schedule:
+    - cron: "0 7 * * 1"   # Mondays 07:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  remind:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Open or update the reminder issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if python3 scripts/check_verification_due.py > due.md; then exit 0; fi
+          title="Information due for re-verification"
+          num=$(gh issue list --state open --search "$title in:title" --json number -q '.[0].number')
+          if [ -n "$num" ]; then gh issue comment "$num" --body-file due.md
+          else gh issue create --title "$title" --body-file due.md; fi

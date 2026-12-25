@@ -466,3 +466,5 @@ body:not(.sf-ad-ready) #hbrands{margin-bottom:110px}
 
 a.pay-chip{text-decoration:none;color:var(--g);font-weight:700;display:inline-flex;align-items:center;min-height:36px}
 a.pay-chip:hover{border-color:var(--g)}
+
+@media(max-width:700px){body:has(.feat-bar):not(.sf-ad-ready) #hbrands{margin-bottom:0}}

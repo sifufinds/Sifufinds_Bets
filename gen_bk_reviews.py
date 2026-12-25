@@ -167,7 +167,7 @@ BOOKMAKERS = [
             'Website can be complex for beginners',
         ],
         'faqs': [
-            {'q': 'Is 1xBet licensed in Africa?', 'a': '1xBet holds an NLRC licence in Nigeria. In other African markets, it operates under a Curacao eGaming licence. Always verify local regulations before betting. In Nigeria, 1xBet is a fully licensed and regulated operator.'},
+            {'q': 'Is 1xBet licensed in Africa?', 'a': '1xBet holds an NLRC licence in Nigeria. In other African markets, it operates under a Curacao eGaming licence. Always verify local regulations before betting. In Nigeria, 1xBet operates here; confirm its current licence on the register of the regulator.'},
             {'q': 'What is the 1xBet bonus in Nigeria?', 'a': '1xBet Nigeria offers a 300% first deposit bonus up to ₦1,200,000 with code 1BONUSNG. You must wager the bonus amount x5 on accumulators at minimum odds 1.40 within 30 days to withdraw.'},
             {'q': 'Can I use M-Pesa to deposit on 1xBet in Kenya?', 'a': 'Yes. 1xBet Kenya accepts M-Pesa deposits. Go to Deposit → M-Pesa → enter your Safaricom number and amount → confirm with PIN. Minimum deposit is KSh 50. Withdrawals to M-Pesa process in 5–30 minutes.'},
             {'q': 'Which African countries does 1xBet cover?', 'a': '1xBet is available in all 21 African countries covered by SifuFinds: Nigeria, Kenya, Ghana, South Africa, Tanzania, Uganda, Zambia, Ethiopia, Ivory Coast, Cameroon, Senegal, Rwanda, Zimbabwe, Malawi, Mozambique, Angola, DR Congo, Botswana, Namibia, Egypt, and Morocco.'},
@@ -196,7 +196,7 @@ BOOKMAKERS = [
         'url': 'https://che.fluxbrox.com/redirect.aspx?pid=191766&lpid=224&bid=1484',
         'live_stream': False,
         'cashout': True,
-        'verdict': "22Bet is a Cyprus-based international operator running fully licensed local operations across seven of the African markets SifuFinds covers — Nigeria, Kenya, Ghana, Tanzania, Uganda, Zambia and Ivory Coast — rather than relying on a single offshore licence for the whole continent. The flat 100% first deposit bonus is easy to understand and repeats identically in every market, with 35+ sports and cash-out available throughout. It lacks the live streaming some rivals offer, but the straightforward 5x wagering requirement and consistently fast payout reputation make it a solid all-round pick, particularly for bettors who move between more than one of its live markets.",
+        'verdict': "22Bet is a Cyprus-based international operator running local operations across seven of the African markets SifuFinds covers — Nigeria, Kenya, Ghana, Tanzania, Uganda, Zambia and Ivory Coast — rather than relying on a single offshore licence for the whole continent. The flat 100% first deposit bonus is easy to understand and repeats identically in every market, with 35+ sports and cash-out available throughout. It lacks the live streaming some rivals offer, but the straightforward 5x wagering requirement and consistently fast payout reputation make it a solid all-round pick, particularly for bettors who move between more than one of its live markets.",
         'pros': [
             'Locally licensed in all 7 markets it operates in, not just a single offshore licence',
             '35+ sports including niche markets alongside football',
@@ -333,8 +333,8 @@ def make_html(bk):
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png?v=3">
 <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png?v=2">
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png?v=3">
-<link rel="preload" href="../../assets/shared.css?v=17" as="style">
-<link rel="stylesheet" href="../../assets/shared.css?v=17">
+<link rel="preload" href="../../assets/shared.css?v=18" as="style">
+<link rel="stylesheet" href="../../assets/shared.css?v=18">
 <style>
 .bkr-hero{{background:linear-gradient(135deg,{bk['hero_color']} 0%,{bk['hero_color2']} 100%);color:#fff;padding:28px 0}}
 .bkr-hero h1{{font-size:clamp(20px,3.5vw,30px);font-weight:900;margin-bottom:8px;letter-spacing:-.5px}}
@@ -494,7 +494,7 @@ def make_html(bk):
 
 <div class="page-modal-bg" id="page-modal"><div class="page-modal"><button class="page-modal-close" onclick="closePage()">×</button><div class="pm" id="page-content"></div></div></div>
 
-<script src="../../assets/shared.js?v=45"></script>
+<script src="../../assets/shared.js?v=46"></script>
 <script>
 const SITE={{home:'../../',tips:'../../tips/',casino:'../../casino/',odds:'../../odds/',countries:'../../countries/'}};
 const _BK_CTY='{compare_cty}';

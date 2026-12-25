@@ -159,7 +159,7 @@ def build_page(sport, country_slug, country_data):
     canonical = f'https://sifufinds.com/betting/{sport_slug}/{country_slug}/'
 
     title = seo_title(f'Best {sport_sport} Betting Sites {cname} {YEAR}')
-    description = f'Best {sport_sport.lower()} betting sites in {cname} {YEAR}. Compare verified bonuses, {sport_sport.lower()} odds and bookmaker reviews. All bookmakers licensed by {regulator}. Updated daily.'
+    description = f'Best {sport_sport.lower()} betting sites in {cname} {YEAR}. Compare verified bonuses, {sport_sport.lower()} odds and bookmaker reviews. All bookmakers licensed by {regulator}. 18+.'
     keywords = f'{sport_sport.lower()} betting {cname.lower()}, {sport_sport.lower()} betting sites {cname.lower()} {YEAR}, best {sport_sport.lower()} bookmakers {cname.lower()}, {sport_sport.lower()} odds {cname.lower()}'
 
     leagues_html = ''.join(f'<li>{lg}</li>' for lg in leagues)
@@ -173,7 +173,7 @@ def build_page(sport, country_slug, country_data):
         (f'How do I bet on {sport_sport.lower()} in {cname}?',
          f'To bet on {sport_sport.lower()} in {cname}: (1) Choose a licensed bookmaker from the list above, (2) Register and verify your account, (3) Deposit via {payments[0]}, (4) Navigate to {sport_sport} in the sportsbook, (5) Select your event and market, (6) Enter your stake and confirm your bet.'),
         (f'Is {sport_sport.lower()} betting legal in {cname}?',
-         f'Yes. {sport_sport} betting is legal in {cname}. All bookmakers listed on SifuFinds are licensed and regulated by <strong>{regulator}</strong>. Only bet with licensed bookmakers.'),
+         f'Yes. {sport_sport} betting is legal in {cname}. Licence status differs between bookmakers, so check the register of the regulator before depositing. Only bet with licensed bookmakers.'),
     ]
 
     faq_schema = ',\n'.join(
@@ -266,8 +266,8 @@ def build_page(sport, country_slug, country_data):
 }}
 </script>
 
-<link rel="preload" href="{assets}assets/shared.css?v=17" as="style">
-<link rel="stylesheet" href="{assets}assets/shared.css?v=17">
+<link rel="preload" href="{assets}assets/shared.css?v=18" as="style">
+<link rel="stylesheet" href="{assets}assets/shared.css?v=18">
 <style>
 .sport-hero{{background:linear-gradient(135deg,#0a3d1e 0%,#1a6b35 100%);color:#fff;padding:28px 0}}
 .sport-hero h1{{font-size:clamp(20px,3.5vw,28px);font-weight:900;margin-bottom:8px;letter-spacing:-.5px}}
@@ -396,7 +396,7 @@ def build_page(sport, country_slug, country_data):
 
 <div class="page-modal-bg" id="page-modal"><div class="page-modal"><button class="page-modal-close" onclick="closePage()">×</button><div class="pm" id="page-content"></div></div></div>
 
-<script src="{assets}assets/shared.js?v=45"></script>
+<script src="{assets}assets/shared.js?v=46"></script>
 <script>
 const SITE={{home:'{assets}',tips:'{assets}tips/',casino:'{assets}casino/',odds:'{assets}odds/',countries:'{assets}countries/'}};
 const _PAGE_CTY='{code}';
@@ -404,7 +404,7 @@ let _activeFilt='all';
 function getCurrentCountry(){{return _PAGE_CTY;}}
 function setFilt(btn){{document.querySelectorAll('.fp').forEach(b=>b.classList.remove('on'));btn.classList.add('on');_activeFilt=btn.dataset.f;renderBooks();}}
 function filterBooks(books){{const f=_activeFilt;if(f==='all')return books;if(f==='nodep')return books.filter(b=>b.nodep);if(f==='cashout')return books.filter(b=>b.cashout);return books;}}
-function sortBooks(books){{const s=document.getElementById('srt')?.value||'default';if(s==='stars')return[...books].sort((a,b)=>b.stars-a.stars);if(s==='bonus')return[...books].sort((a,b)=>(b.nodep?1:0)-(a.nodep?1:0));return books;}}
+function sortBooks(books){{const s=document.getElementById('srt')?.value||'default';if(s==='stars')return[...books].sort((a,b)=>b.stars-a.stars);if(s==='bonus')return[...books].sort((a,b)=>bonusValue(b)-bonusValue(a));return books;}}
 const bookCard=(b,i,rank)=>{{
   const badge=b.badge==='new'?'<span class="badge-new">NEW</span>':b.badge==='hot'?'<span class="badge-hot">HOT</span>':b.nodep?'<span class="badge-nd">NO DEP</span>':'';
   return`<div class="bkcard ${{rank<3?'top3':''}} ${{b.nodep?'nodep-card':''}}">

@@ -462,7 +462,7 @@ All top Kenya bookmakers accept M-Pesa deposits and withdrawals. Minimum M-Pesa 
 
 ## Is Betting Legal in Kenya?
 
-Yes. Sports betting is legal in Kenya under the Betting, Lotteries and Gaming Act. All bookmakers listed above are licensed by the **BCLB (Betting Control and Licensing Board)**. Only use BCLB-licensed bookmakers.
+Yes. Sports betting is legal in Kenya under the Betting, Lotteries and Gaming Act. Licence status differs between bookmakers, so check the register of the regulator before depositing.
 
 *18+ | Bet Responsibly | T&Cs Apply | BCLB Licensed*''',
         'author': 'Sifu Kai',
@@ -512,7 +512,7 @@ Dial *170# → "Mobile Money" → "Pay Bills" → Enter bookmaker merchant code 
 
 ## Is Betting Legal in Ghana?
 
-Yes. All bookmakers above are licensed by the **Ghana Gaming Commission (GCA)**. Betting is regulated and legal for Ghanaians aged 18+.
+Yes. Licence status differs between bookmakers, so check the register of the regulator before depositing. Betting is regulated and legal for Ghanaians aged 18+.
 
 *18+ | Bet Responsibly | T&Cs Apply | GCA Licensed*''',
         'author': 'Sifu Kai',
@@ -2148,8 +2148,8 @@ def build_post_page(post: dict, locale: str = 'en', translations: dict | None = 
 }}{faq_schema}]
 </script>
 
-<link rel="preload" href="../../assets/shared.css?v=17" as="style">
-<link rel="stylesheet" href="../../assets/shared.css?v=17">
+<link rel="preload" href="../../assets/shared.css?v=18" as="style">
+<link rel="stylesheet" href="../../assets/shared.css?v=18">
 <style>
 .post-hero{{position:relative;overflow:hidden;background:linear-gradient(135deg,#0a3d1e 0%,#1a6b35 100%);color:#fff;padding:32px 0}}
 .post-hero-img{{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.4}}
@@ -2301,7 +2301,7 @@ def build_post_page(post: dict, locale: str = 'en', translations: dict | None = 
 
 <div class="page-modal-bg" id="page-modal"><div class="page-modal"><button class="page-modal-close" onclick="closePage()">×</button><div class="pm" id="page-content"></div></div></div>
 
-<script src="../../assets/shared.js?v=45"></script>
+<script src="../../assets/shared.js?v=46"></script>
 <script>
 const SITE={{home:'../../',tips:'../../tips/',casino:'../../casino/',odds:'../../odds/',countries:'../../countries/'}};
 function copyPostLink(btn,url){{

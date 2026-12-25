@@ -150,7 +150,7 @@ def make_faqs(c):
         },
         {
             'q': f'Which betting site has the highest bonus in {name}?',
-            'a': f'{top_book} currently offers one of the highest welcome bonuses in {name} at {top_bonus}. Offers change often, so confirm the figure on the operator\'s site. Use the Highest Bonus sort to see the current leader.',
+            'a': 'Offers change often, so this page does not name a fixed winner. Choose Highest Bonus in the Sort menu to order the listings by the largest local-currency amount, then confirm the terms with the operator.'
         },
         {
             'q': f'What is the minimum deposit at {name} betting sites?',
@@ -293,8 +293,8 @@ def generate_page(code, c):
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png?v=3">
 <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png?v=2">
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png?v=3">
-<link rel="preload" href="../assets/shared.css?v=17" as="style">
-<link rel="stylesheet" href="../assets/shared.css?v=17">
+<link rel="preload" href="../assets/shared.css?v=18" as="style">
+<link rel="stylesheet" href="../assets/shared.css?v=18">
 <style>
 .reg-badge{{display:inline-block;background:#edf7f0;border:1px solid #c8e6c9;border-radius:6px;padding:5px 12px;font-size:12px;font-weight:700;color:#1a6b35;margin-bottom:10px}}
 .pay-grid{{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}}
@@ -368,7 +368,7 @@ def generate_page(code, c):
   <h1>{h1}</h1>
   <p>Compare betting sites available to bettors in {name} by welcome offer, minimum deposit, payment method, cash out and listed licence. Tick Compare on up to three to see them side by side. {about}</p>
   <div class="ctrs">
-    <div class="ctr"><div class="ctr-n">{top_bonus}</div><div class="ctr-l">largest welcome bonus</div></div>
+    <div class="ctr"><div class="ctr-n" id="bk-top">–</div><div class="ctr-l">largest welcome bonus</div></div>
     <div class="ctr"><div class="ctr-n" id="bk-n">{books_count}</div><div class="ctr-l">bookmakers listed</div></div>
     <div class="ctr"><div class="ctr-n">{currency_symbol}</div><div class="ctr-l">local currency ({currency_code})</div></div>
   </div>
@@ -472,7 +472,7 @@ def generate_page(code, c):
   </div>
 </div>
 
-<script src="../assets/shared.js?v=45"></script>
+<script src="../assets/shared.js?v=46"></script>
 <script>
 const SITE={{home:'../',tips:'../tips/',casino:'../casino/',odds:'../odds/',countries:'../countries/'
 }};
@@ -502,7 +502,7 @@ function sortBooks(books){{
   const s=document.getElementById('srt')?.value||'default';
   if(s==='stars')return[...books].sort((a,b)=>b.stars-a.stars);
   if(s==='sports')return[...books].sort((a,b)=>b.sports-a.sports);
-  if(s==='bonus')return[...books].sort((a,b)=>(b.nodep?1:0)-(a.nodep?1:0));
+  if(s==='bonus')return[...books].sort((a,b)=>bonusValue(b)-bonusValue(a));
   return books;
 }}
 
@@ -549,6 +549,7 @@ function renderBooks(){{
   el.innerHTML=books.map((b,i)=>bookCard(b,i,i)).join('');
   H('mcount',`Showing ${{books.length}} betting site${{books.length!==1?'s':''}}`);
   H('bk-n',(BOOKS[_PAGE_CTY]||[]).length);
+  H('bk-top',fmtTopBonus(_PAGE_CTY));
 }}
 
 function renderFeatCards(){{
@@ -708,8 +709,8 @@ def generate_emerging_page(code, c):
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png?v=3">
 <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png?v=2">
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png?v=3">
-<link rel="preload" href="../assets/shared.css?v=17" as="style">
-<link rel="stylesheet" href="../assets/shared.css?v=17">
+<link rel="preload" href="../assets/shared.css?v=18" as="style">
+<link rel="stylesheet" href="../assets/shared.css?v=18">
 <style>
 .reg-badge{{display:inline-block;background:#fff3e0;border:1px solid #ffcc80;border-radius:6px;padding:5px 12px;font-size:12px;font-weight:700;color:#8a5600;margin-bottom:10px}}
 .pay-grid{{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}}
@@ -853,7 +854,7 @@ def generate_emerging_page(code, c):
   </div>
 </div>
 
-<script src="../assets/shared.js?v=45"></script>
+<script src="../assets/shared.js?v=46"></script>
 <script>
 const SITE={{home:'../',tips:'../tips/',casino:'../casino/',odds:'../odds/',countries:'../countries/'
 }};
@@ -875,6 +876,7 @@ const bookCard=(b,i,rank)=>{{
     </div>
     <div class="bk-act">
       <div class="bk-stars">${{stars(b.stars)}}</div>
+      ${{(BOOKS[_PAGE_CTY]||[]).length>1?cmpBox(b):''}}
       <a class="gbtn" href="${{b.url}}" target="_blank" rel="noopener noreferrer sponsored">Visit Site →</a>
       <div class="tc-n">T&amp;Cs Apply · 18+</div>
     </div>
@@ -1030,8 +1032,8 @@ def generate_restricted_page(code, c):
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png?v=3">
 <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png?v=2">
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png?v=3">
-<link rel="preload" href="../assets/shared.css?v=17" as="style">
-<link rel="stylesheet" href="../assets/shared.css?v=17">
+<link rel="preload" href="../assets/shared.css?v=18" as="style">
+<link rel="stylesheet" href="../assets/shared.css?v=18">
 <style>
 .reg-badge{{display:inline-block;background:#fdecea;border:1px solid #f5b7b1;border-radius:6px;padding:5px 12px;font-size:12px;font-weight:700;color:#a12a1f;margin-bottom:10px}}
 .pay-grid{{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}}
@@ -1149,7 +1151,7 @@ def generate_restricted_page(code, c):
   © <span id="foot-yr"></span> SifuFinds. All rights reserved. 18+ only. Gambling can be addictive. Play responsibly.
 </div>
 
-<script src="../assets/shared.js?v=45"></script>
+<script src="../assets/shared.js?v=46"></script>
 <script>
 const SITE={{home:'../',tips:'../tips/',casino:'../casino/',odds:'../odds/',countries:'../countries/'
 }};

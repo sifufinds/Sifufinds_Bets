@@ -2029,3 +2029,11 @@ While following up on the blog-pipeline work above (checking whether the 3-5 pos
 - Comparison, payment filter: shared.js `cmpBox()`, `initPayFilter()`, `payMatch()`. Related links and real listing counts: `page_blocks.py`.
 - Analytics events: compare_view, payment_filter, country_select, calculator_use, outbound_click (bk, country, placement).
 - Local clone had git corruption: a `--depth 1` clone in scratch space is a safe way to work and push.
+
+## 2026-12-25 (later) — Claims, licence labels, review-only offer updater
+
+- Licence: a "<X> Licensed" string in BOOKS now displays as "(unverified)". Only brands on a list in `data/licence_register.json` (mirrored in shared.js `LICENCE_REGISTER`, python twin `licence_label.py`) are labelled as listed. Ghana's list expires 2026-12-31: add the 2027 list or Ghana cards revert to unverified.
+- Official registers: gamingcommission.gov.gh readable; lgrb.go.ug publishes PDFs; gra.go.ke and bclb.go.ke had certificate errors; nlrc.gov.ng is the Law Reform Commission, not a gambling regulator.
+- Offer updater now only writes `agents/python/offer_candidates.json`. Publish with `python3 scripts/offers.py approve "<name>"`. This replaces CLAUDE.md's "every 5 hours" auto-update of countries_live.json.
+- `scripts/check_verification_due.py` + `verification_reminder.yml` open a GitHub issue when re-checks are due.
+- New pages come from `gen_education_pages.py` (5 guides + /sports/). Country header bonus is calculated (`fmtTopBonus`), jackpots excluded.

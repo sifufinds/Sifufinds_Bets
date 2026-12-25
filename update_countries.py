@@ -31,6 +31,7 @@ BASE_DIR = Path(__file__).parent
 DATA_DIR = BASE_DIR / "data"
 SCRAPER_STATE = BASE_DIR / "agents" / "python" / "scraper_state.json"
 LIVE_OUT = DATA_DIR / "countries_live.json"
+CANDIDATES = BASE_DIR / "agents" / "python" / "offer_candidates.json"
 
 NOW = datetime.now(timezone.utc).isoformat()
 
@@ -206,98 +207,35 @@ STATIC_COUNTS = {
 
 
 def main() -> None:
-    print(f"\n🔄  SifuFinds Live Data Updater")
-    print(f"    {NOW}\n")
+    """Collect offer candidates for human review. Publishes nothing.
 
-    live = load_live()
-
-    apify_token = os.getenv("APIFY_API_TOKEN") or os.getenv("APIFY_TOKEN", "")
-
-    # ── Phase 1 · Bookmaker promo pages (free-first scrape) ───────────────────
-    print("📡  Phase 1 · Bookmaker promo pages")
+    The patterns above take the first amount that looks like a bonus, which is
+    not reliable enough to put on the site. Approve one with:
+        python3 scripts/offers.py approve "<bookmaker name>"
+    """
+    print(f"\n🔄  SifuFinds offer candidate collector\n    {NOW}\n")
+    queue = json.loads(CANDIDATES.read_text(encoding="utf-8")) if CANDIDATES.exists() else {}
+    scraped = 0
     for name, url in BOOKMAKER_PAGES:
         slug = re.sub(r"[^\w]", "-", name.lower())
         print(f"    Scraping {name} …", end=" ", flush=True)
         content = fc_scrape(url, slug)
-        bk = live["bookmakers"].setdefault(name, {})
-        bk["url"] = url
-        if content:
-            bonus = extract_bonus(content)
-            bk["status"] = "live"
-            bk["last_verified"] = NOW
-            if bonus:
-                bk["top"] = bonus
-                print(f"✓  ({bonus[:50]})")
-            else:
-                print("✓  (no bonus extracted)")
-        else:
-            bk["status"] = "error"
-            bk["last_attempt"] = NOW
+        if not content:
             print("✗  scrape failed")
+            continue
+        scraped += 1
+        bonus = extract_bonus(content)
+        known = queue.get(name, {})
+        if bonus and bonus != known.get("offer"):
+            queue[name] = {"offer": bonus, "source": url, "first_seen": NOW,
+                           "status": "Verification pending"}
+            print(f"✓  new candidate: {bonus[:50]}")
+        else:
+            print("✓  nothing new")
         time.sleep(1)  # be polite
-
-    # ── Phase 2 · Merge scraper_state.json (free bonus lookup) ────────────────
-    print("\n🔗  Phase 2 · Merge existing scraper_state data")
-    merge_scraper_state(live)
-
-    # ── Phase 3 · Apify Google Search (if token available) ────────────────────
-    if apify_token:
-        print("\n🔍  Phase 3 · Apify Google Search — country keyword intelligence")
-        for code, query in APIFY_QUERIES:
-            print(f"    [{code}] {query} …", end=" ", flush=True)
-            try:
-                # Use RAG browser for richer content extraction
-                text = apify_rag_browser(query, apify_token)
-                if text:
-                    country = live["countries"].setdefault(code, {})
-                    country["last_verified"] = NOW
-                    # Try to extract bonus from SERP content
-                    bonus = extract_bonus(text)
-                    if bonus:
-                        country["serp_top_offer"] = bonus
-                    print(f"✓  ({len(text)} chars)")
-                else:
-                    print("✗  no content")
-            except Exception as e:
-                print(f"✗  {e}")
-            time.sleep(2)
-    else:
-        print("\n⚠️   Phase 3 · Apify skipped — set APIFY_API_TOKEN to enable")
-        print("     Add to .env: APIFY_API_TOKEN=your_token_here")
-
-    # ── Phase 4 · Seed country stats from static counts + live offers ─────────
-    print("\n🌍  Phase 4 · Country stats")
-    for code, count in STATIC_COUNTS.items():
-        c = live["countries"].setdefault(code, {})
-        c.setdefault("count", count)  # preserve any Apify-discovered count
-        c.setdefault("last_verified", NOW)
-
-    # Map top bookmakers per country with live offers
-    COUNTRY_TOP = {
-        "NG": "1xBet Nigeria", "KE": "SportPesa Kenya", "GH": "Sportybet Ghana",
-        "ZA": "Hollywoodbets", "TZ": "1xBet Nigeria",   "UG": "1xBet Nigeria",
-        "ZM": "Paripesa",      "RW": "Betway Kenya",    "ZW": "Betway Nigeria",
-        "ET": "Betway Nigeria","CI": "Melbet Nigeria",   "CM": "Melbet Nigeria",
-        "SN": "Paripesa",      "MW": "Betway Nigeria",  "MZ": "Hollywoodbets",
-        "AO": "Melbet Nigeria","CD": "Melbet Nigeria",   "BW": "Hollywoodbets",
-        "NA": "Hollywoodbets", "EG": "1xBet Nigeria",   "MA": "1xBet Nigeria",
-        "SL": "Betway Nigeria","LR": "Betway Nigeria",
-    }
-    for code, bk_name in COUNTRY_TOP.items():
-        c = live["countries"].setdefault(code, {})
-        c["top_bookmaker"] = bk_name
-        top_offer = live["bookmakers"].get(bk_name, {}).get("top", "")
-        if top_offer:
-            c["top_offer"] = top_offer
-
-    # ── Save ──────────────────────────────────────────────────────────────────
-    print()
-    save_live(live)
-
-    bk_count = len(live["bookmakers"])
-    ct_count = len(live["countries"])
-    verified = sum(1 for b in live["bookmakers"].values() if b.get("status") == "live")
-    print(f"\n✅  Done — {verified}/{bk_count} bookmakers verified, {ct_count} countries updated\n")
+    if not scraped:
+        sys.exit("Every scrape failed - treating this run as broken.")
+    CANDIDATES.write_text(json.dumps(queue, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":

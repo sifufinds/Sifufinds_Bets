@@ -66,7 +66,7 @@ GUIDES = [
 </ol>"""),
         ],
         'faq': [
-            ('Which African bookmakers have the best live betting?', "The best live betting bookmakers in Africa are Betway (live streaming + 1,000+ daily live markets), 1xBet (most live markets), Sportybet (fastest odds updates on African leagues), and Hollywoodbets (South Africa — best local league live coverage). All offer Cash Out on live bets. All are fully licensed in their respective African markets."),
+            ('Which African bookmakers have the best live betting?', "The best live betting bookmakers in Africa are Betway (live streaming + 1,000+ daily live markets), 1xBet (most live markets), Sportybet (fastest odds updates on African leagues), and Hollywoodbets (South Africa — best local league live coverage). All offer Cash Out on live bets. Licence status differs between bookmakers, so check the register of the regulator before depositing."),
             ('Can I live bet on AFCON and CAF Champions League?', "Yes. All major licensed African bookmakers cover AFCON and CAF Champions League with live markets including 1X2, Over/Under, Next Goal Scorer, and Correct Score. Live streaming is available for select CAF matches at Betway Africa and 1xBet. Most bookmakers also cover the Nigeria Premier League (NPFL), Kenya Premier League, and South African PSL live."),
             ('What is Cash Out in live betting?', "Cash Out lets you settle your bet before the match ends — at a value reflecting the current match situation. If your team is winning, you can Cash Out for a guaranteed (smaller) profit without waiting for the final whistle. If your bet is going badly, you can Cash Out for a partial refund. Available at Betway, 1xBet, Bet9ja, and most other major African bookmakers."),
             ('Is live betting different from virtual sports betting?', "Yes. Live betting is on real matches happening in real time. Virtual sports are computer-generated simulations that run every few minutes and are independent of actual sports. Live betting requires the match to be in progress. Both are available at major African bookmakers but are entirely separate products."),
@@ -314,8 +314,8 @@ def make_guide_page(g):
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png?v=3">
 <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png?v=2">
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png?v=3">
-<link rel="preload" href="../../assets/shared.css?v=17" as="style">
-<link rel="stylesheet" href="../../assets/shared.css?v=17">
+<link rel="preload" href="../../assets/shared.css?v=18" as="style">
+<link rel="stylesheet" href="../../assets/shared.css?v=18">
 <style>
 .faq-item{{border-bottom:1px solid #f0f0f0}}.faq-item:last-child{{border:none}}
 .faq-q{{width:100%;text-align:left;background:none;border:none;padding:13px 0;font-size:14px;font-weight:700;color:#1a1a1a;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px;line-height:1.4}}
@@ -418,14 +418,14 @@ def make_guide_page(g):
 
 <div class="page-modal-bg" id="page-modal"><div class="page-modal"><button class="page-modal-close" onclick="closePage()">×</button><div class="pm" id="page-content"></div></div></div>
 
-<script src="../../assets/shared.js?v=45"></script>
+<script src="../../assets/shared.js?v=46"></script>
 <script>
 const SITE={{home:'../../',tips:'../../tips/',casino:'../../casino/',odds:'../../odds/',countries:'../../countries/'}};
 let _activeFilt='all';
 function getCurrentCountry(){{const sel=document.getElementById('ctySel');return sel?sel.value:'NG';}}
 function setFilt(btn){{document.querySelectorAll('.fp').forEach(b=>b.classList.remove('on'));btn.classList.add('on');_activeFilt=btn.dataset.f;renderBooks();}}
 function filterBooks(books){{const f=_activeFilt;if(f==='all')return books;if(f==='nodep')return books.filter(b=>b.nodep);if(f==='cashout')return books.filter(b=>b.cashout);return books;}}
-function sortBooks(books){{const s=document.getElementById('srt')?.value||'default';if(s==='stars')return[...books].sort((a,b)=>b.stars-a.stars);if(s==='bonus')return[...books].sort((a,b)=>(b.nodep?1:0)-(a.nodep?1:0));return books;}}
+function sortBooks(books){{const s=document.getElementById('srt')?.value||'default';if(s==='stars')return[...books].sort((a,b)=>b.stars-a.stars);if(s==='bonus')return[...books].sort((a,b)=>bonusValue(b)-bonusValue(a));return books;}}
 const bookCard=(b,i,rank)=>{{
   const badge=b.badge==='new'?'<span class="badge-new">NEW</span>':b.badge==='hot'?'<span class="badge-hot">HOT</span>':b.nodep?'<span class="badge-nd">NO DEP</span>':'';
   return`<div class="bkcard ${{rank<3?'top3':''}} ${{b.nodep?'nodep-card':''}}"><div class="bk-main"><span class="bk-rk">#${{rank+1}}</span><div class="bk-logo" style="background:${{b.bg}}">${{logoImg(b.url,b.name,b.abbr,b.tc,60,8)}}</div><div><div class="bk-tag">${{b.tag}}</div><div class="bk-nm">${{b.name}}${{badge}}</div><div class="bk-off">${{b.off}}</div><div class="bk-meta"><span>Min: ${{b.min}}</span><span>${{b.sports}} sports</span><span>${{b.lic}}</span></div></div><div class="bk-act"><div class="bk-stars">${{stars(b.stars)}}</div><a class="gbtn${{b.nodep?' gold':''}}" href="${{b.url}}" target="_blank" rel="noopener noreferrer">Claim Bonus →</a><div class="tc-n">T&amp;Cs Apply · 18+</div></div></div><div class="pm-row">${{(b.pms||[]).map(pm).join('')}}</div></div>`;

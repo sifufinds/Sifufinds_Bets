@@ -623,6 +623,37 @@ Object.keys(BOOKS).forEach(k=>_dropHidden(BOOKS[k]));
 // Affiliate-tracked brands first (STANDING RULE — Brands With a Real Affiliate
 // Link Are Always Top-of-List + Featured, CLAUDE.md), then organic listings —
 // preserve each group's relative order, don't re-rank within a group.
+// ── LICENCE LABELS ────────────────────────────────────────────────────────────
+// A "<X> Licensed" string in BOOKS is a claim nobody has checked. It is shown as
+// unverified unless the brand is on an official list in data/licence_register.json
+// (mirrored here; scripts/check_verification_due.py fails if the two differ).
+const LICENCE_REGISTER={GH:{validTo:'2026-12-31',names:["1XBET", "22BET", "AFRILUCKBET", "ALFABET", "BANGBET", "BC GAME", "BETANO", "BETBOOKER", "BETFOX", "BETIKA", "BETKING", "BETPAWA", "BETRICA", "BETWAY", "BETWINNER", "BINGOBETS", "BOLTBET", "DBET", "FOOTBALL.COM", "GOLDBET", "HEROBET", "ILOTBET", "KBET", "KEEDBET", "KITOBET", "MELBET", "MSPORT", "MULASPORT", "MYBET.AFRICA", "NEXBET", "ODIBETS", "PREMIER BET", "SOCCABET", "SPORTYBET"]}};
+function licNorm(n){return String(n||'').toLowerCase().replace(/\s+ghana$/,'').replace(/[^a-z0-9]/g,'');}
+function licLabel(lic,name,cty){
+  const r=LICENCE_REGISTER[cty];
+  if(r&&NOW<=new Date(r.validTo+'T23:59:59Z')&&r.names.some(n=>licNorm(n)===licNorm(name)))return 'On Ghana Gaming Commission 2026 list';
+  const t=String(lic||'').trim();
+  if(!t||/verified|reported/i.test(t))return t;
+  return t.replace(/\s+Licensed$/i,' licence')+' (unverified)';
+}
+Object.keys(BOOKS).forEach(c=>BOOKS[c].forEach(b=>{b.lic=licLabel(b.lic,b.name,c);}));
+
+// Largest local-currency amount in an offer, used by the "Highest Bonus" sort.
+// Offers quoted only as a percentage or in another currency rank last.
+function fmtTopBonus(cty){
+  const max=Math.max(0,...(BOOKS[cty]||[]).map(bonusValue));
+  return max?((COUNTRY_DATA[cty]||{}).symbol||'')+' '+max.toLocaleString('en-GB'):'Varies';
+}
+function bonusValue(b){
+  const sym=((COUNTRY_DATA[getCurrentCountry()]||{}).symbol||'').replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+  // a jackpot or maximum-win figure is a prize, not a bonus
+  if(!sym||/jackpot|win up to|max(imum)? win/i.test(b.off||''))return 0;
+  const re=new RegExp(sym+'\\s?(\\d[\\d,]*)','g');
+  let m,max=0;const text=(b.off||'')+' '+(b.top||'');
+  while((m=re.exec(text)))max=Math.max(max,Number(m[1].replace(/,/g,'')));
+  return max;
+}
+
 const CASINOS=[
 {abbr:'22',bg:'#024147',tc:'#fff',name:'22Bet Casino',url:'https://che.fluxbrox.com/redirect.aspx?pid=191766&lpid=224&bid=1484',tag:'Aviator + Slots + Live Casino',off:'100% Welcome Casino Bonus',top:'100% Match',stars:3,min:'₦100',live:true,jackpot:false,slots:true,nodep:false,badge:'',terms:'100% match on first casino deposit. Wager x35. 30 days. T&Cs. 18+.'},
 {abbr:'1X',bg:'#276AA5',tc:'#fff',name:'1xBet Casino',url:'https://reffpa.com/L?tag=d_5969542m_1599c_&site=5969542&ad=1599',tag:'3,000+ Slots – Live Dealers – Africa-Wide',off:'200% Casino Welcome Bonus',top:'200% Match',stars:4,min:'₦100',live:true,jackpot:true,slots:true,nodep:false,badge:'',terms:'200% match on first casino deposit. Wager x35. 30 days. 18+.'},
@@ -1439,7 +1470,10 @@ function renderAds(){
       const el=_adNode(banner,hero?'hero_banner':'page_banner');el.id='sf-ad-banner';
       // Directly under the header: after the Featured bar if the page has one,
       // otherwise after the page's top <nav>/<header>, otherwise at the top of <body>.
-      const anchor=document.getElementById('hbrands')||document.querySelector('body > header, body > nav, nav');
+      // On phones the banner goes below Top Picks, so the first screen shows
+      // bookmakers instead of an advert.
+      const picks=window.matchMedia('(max-width:700px)').matches&&document.querySelector('.feat-bar');
+      const anchor=picks||document.getElementById('hbrands')||document.querySelector('body > header, body > nav, nav');
       if(anchor&&anchor.parentNode)anchor.parentNode.insertBefore(el,anchor.nextSibling);
       else document.body.insertBefore(el,document.body.firstChild);
     }

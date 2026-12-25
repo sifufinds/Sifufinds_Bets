@@ -144,14 +144,14 @@ def make_city_page(c):
     cp = f"{ap}best-bonus-in-{c['country_slug']}/"
 
     title = seo_title(f"Betting Sites in {c['city']}, {c['country']} 2026")
-    meta_desc = f"Best licensed betting sites in {c['city']}, {c['country']} 2026. Compare verified bonuses from {c['regulator']} regulated bookmakers. {', '.join(c['payments'][:2])} accepted. Updated daily."
+    meta_desc = f"Best licensed betting sites in {c['city']}, {c['country']} 2026. Compare verified bonuses from {c['regulator']} regulated bookmakers. {', '.join(c['payments'][:2])} accepted. 18+."
     canonical = f"https://sifufinds.com/countries/{c['country_slug']}/{c['slug']}/"
     h1 = f"Betting Sites in {c['city']}, {c['country']} &middot; 2026"
 
     faq_items = [
         (
             f"Is sports betting legal in {c['city']}?",
-            f"Yes. Sports betting is legal in {c['city']}, {c['country']}, regulated by the {c['regulator']}. All bookmakers listed on SifuFinds hold valid licences for the {c['country']} market.",
+            f"Yes. Sports betting is legal in {c['city']}, {c['country']}, regulated by the {c['regulator']}. Licence status differs between bookmakers, so check the register of the regulator before depositing.",
         ),
         (
             f"What are the best betting sites in {c['city']}?",
@@ -236,8 +236,8 @@ def make_city_page(c):
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png?v=3">
 <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png?v=2">
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png?v=3">
-<link rel="preload" href="{ap}assets/shared.css?v=17" as="style">
-<link rel="stylesheet" href="{ap}assets/shared.css?v=17">
+<link rel="preload" href="{ap}assets/shared.css?v=18" as="style">
+<link rel="stylesheet" href="{ap}assets/shared.css?v=18">
 <style>
 .reg-badge{{display:inline-block;background:#edf7f0;border:1px solid #c8e6c9;border-radius:6px;padding:5px 12px;font-size:12px;font-weight:700;color:#1a6b35;margin-bottom:10px}}
 .pay-grid{{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}}
@@ -294,7 +294,7 @@ def make_city_page(c):
   <div class="trust">
     <div class="tb">✅ Licensed &amp; Verified</div>
     <div class="tb">📱 Mobile-First</div>
-    <div class="tb">🔄 Updated Daily</div>
+    <div class="tb">🔄 Updated As Verified</div>
     <div class="tb">💳 {c['payments'][0]}</div>
   </div>
 </div></div>
@@ -309,7 +309,7 @@ def make_city_page(c):
   <div class="cbox2">
     <h2>Is Betting Legal in {c['city']}?</h2>
     <div class="reg-badge">✅ Regulated — {c['regulator']}</div>
-    <p>Yes. Sports betting is <strong>legal and regulated</strong> in {c['city']}, {c['country']}. The licensing authority is the <strong>{c['regulator']}</strong>. All bookmakers on SifuFinds are fully licensed for the {c['country']} market.</p>
+    <p>Yes. Sports betting is <strong>legal and regulated</strong> in {c['city']}, {c['country']}. The licensing authority is the <strong>{c['regulator']}</strong>. Licence status differs between bookmakers, so check the register of the regulator before depositing.</p>
   </div>
 
   <div class="sec-lbl" style="font-size:11px;font-weight:700;color:#aaa;text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px">LICENSED BOOKMAKERS · {c['city'].upper()} · 2026</div>
@@ -348,7 +348,7 @@ def make_city_page(c):
     <h2>FAQ — Betting in {c['city']}</h2>
     <div class="faq-item">
       <button class="faq-q" onclick="this.parentElement.classList.toggle('open')">Is sports betting legal in {c['city']}? <span class="faq-arr">▼</span></button>
-      <div class="faq-a"><p>Yes. Sports betting is legal in {c['city']}, {c['country']}, regulated by the <strong>{c['regulator']}</strong>. Only use bookmakers listed on SifuFinds — all hold valid licences for the {c['country']} market.</p></div>
+      <div class="faq-a"><p>Yes. Sports betting is legal in {c['city']}, {c['country']}, regulated by the <strong>{c['regulator']}</strong>. Before depositing, check the bookmaker appears on the register of the regulator.</p></div>
     </div>
     <div class="faq-item">
       <button class="faq-q" onclick="this.parentElement.classList.toggle('open')">What are the best betting sites in {c['city']}? <span class="faq-arr">▼</span></button>
@@ -367,7 +367,7 @@ def make_city_page(c):
 
 <div class="page-modal-bg" id="page-modal"><div class="page-modal"><button class="page-modal-close" onclick="closePage()">×</button><div class="pm" id="page-content"></div></div></div>
 
-<script src="{ap}assets/shared.js?v=45"></script>
+<script src="{ap}assets/shared.js?v=46"></script>
 <script>
 const SITE={{home:'{ap}',tips:'{ap}tips/',casino:'{ap}casino/',odds:'{ap}odds/',countries:'{ap}countries/'}};
 const _PAGE_CTY='{c['country_code']}';
@@ -375,7 +375,7 @@ let _activeFilt='all';
 function getCurrentCountry(){{return _PAGE_CTY;}}
 function setFilt(btn){{document.querySelectorAll('.fp').forEach(b=>b.classList.remove('on'));btn.classList.add('on');_activeFilt=btn.dataset.f;renderBooks();}}
 function filterBooks(books){{const f=_activeFilt;if(f==='all')return books;if(f==='nodep')return books.filter(b=>b.nodep);if(f==='cashout')return books.filter(b=>b.cashout);return books;}}
-function sortBooks(books){{const s=document.getElementById('srt')?.value||'default';if(s==='stars')return[...books].sort((a,b)=>b.stars-a.stars);if(s==='bonus')return[...books].sort((a,b)=>(b.nodep?1:0)-(a.nodep?1:0));return books;}}
+function sortBooks(books){{const s=document.getElementById('srt')?.value||'default';if(s==='stars')return[...books].sort((a,b)=>b.stars-a.stars);if(s==='bonus')return[...books].sort((a,b)=>bonusValue(b)-bonusValue(a));return books;}}
 const bookCard=(b,i,rank)=>{{
   const badge=b.badge==='new'?'<span class="badge-new">NEW</span>':b.badge==='hot'?'<span class="badge-hot">HOT</span>':b.nodep?'<span class="badge-nd">NO DEP</span>':'';
   return`<div class="bkcard ${{rank<3?'top3':''}} ${{b.nodep?'nodep-card':''}}"><div class="bk-main"><span class="bk-rk">#${{rank+1}}</span><div class="bk-logo" style="background:${{b.bg}}">${{logoImg(b.url,b.name,b.abbr,b.tc,60,8)}}</div><div><div class="bk-tag">${{b.tag}}</div><div class="bk-nm">${{b.name}}${{badge}}</div><div class="bk-off">${{b.off}}</div><div class="bk-meta"><span>Min: ${{b.min}}</span><span>${{b.sports}} sports</span><span>${{b.lic}}</span></div></div><div class="bk-act"><div class="bk-stars">${{stars(b.stars)}}</div><a class="gbtn${{b.nodep?' gold':''}}" href="${{b.url}}" target="_blank" rel="noopener noreferrer">Claim Bonus →</a><div class="tc-n">T&amp;Cs Apply · 18+</div></div></div><div class="pm-row">${{(b.pms||[]).map(pm).join('')}}</div></div>`;

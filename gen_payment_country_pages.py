@@ -306,14 +306,14 @@ def build_page(payment, country_slug, country_data):
     canonical = f'https://sifufinds.com/betting/{pm_slug}/{country_slug}/'
 
     title = seo_title(f'Best {pm_name} Betting Sites {cname} {YEAR}')
-    description = f'Best {pm_name} betting sites in {cname} {YEAR}. Deposit and withdraw instantly via {pm_name} ({provider_local}) at licensed bookmakers. Min deposit {min_dep}. Updated daily.'
+    description = f'Best {pm_name} betting sites in {cname} {YEAR}. Deposit and withdraw instantly via {pm_name} ({provider_local}) at licensed bookmakers. Min deposit {min_dep}. 18+.'
     keywords = f'{pm_name.lower()} betting sites {cname.lower()}, bet with {pm_name.lower()} {cname.lower()}, {pm_name.lower()} bookmakers {cname.lower()}, {pm_name.lower()} sports betting {cname.lower()} {YEAR}'
 
     how_to_html = ''.join(f'<li>{step}</li>' for step in how_to)
 
     faq_items = [
         (f'Which betting sites accept {pm_name} in {cname}?',
-         f'All major bookmakers listed on SifuFinds accept {pm_name} ({provider_local}) for deposits and withdrawals in {cname}. The minimum deposit via {pm_name} is {min_dep}. All listed bookmakers are licensed by {regulator}.'),
+         f'All major bookmakers listed on SifuFinds accept {pm_name} ({provider_local}) for deposits and withdrawals in {cname}. The minimum deposit via {pm_name} is {min_dep}. Licence status differs between bookmakers, so check the register of the regulator before depositing.'),
         (f'How do I deposit with {pm_name} at a betting site?',
          f'To deposit with {pm_name} at a {cname} bookmaker: (1) Dial {ussd} or open the {pm_name} app, (2) Select Pay Bill or Merchant Payment, (3) Enter the bookmaker\'s {pm_name} code, (4) Enter your betting account number as reference, (5) Enter the amount ({min_dep} minimum) and confirm with your PIN.'),
         (f'How long does a {pm_name} withdrawal take?',
@@ -412,8 +412,8 @@ def build_page(payment, country_slug, country_data):
 }}
 </script>
 
-<link rel="preload" href="{assets}assets/shared.css?v=17" as="style">
-<link rel="stylesheet" href="{assets}assets/shared.css?v=17">
+<link rel="preload" href="{assets}assets/shared.css?v=18" as="style">
+<link rel="stylesheet" href="{assets}assets/shared.css?v=18">
 <style>
 .pm-hero{{background:linear-gradient(135deg,#0a3d1e 0%,#1a6b35 100%);color:#fff;padding:28px 0}}
 .pm-hero h1{{font-size:clamp(20px,3.5vw,28px);font-weight:900;margin-bottom:8px;letter-spacing:-.5px}}
@@ -557,7 +557,7 @@ def build_page(payment, country_slug, country_data):
 
 <div class="page-modal-bg" id="page-modal"><div class="page-modal"><button class="page-modal-close" onclick="closePage()">×</button><div class="pm" id="page-content"></div></div></div>
 
-<script src="{assets}assets/shared.js?v=45"></script>
+<script src="{assets}assets/shared.js?v=46"></script>
 <script>
 const SITE={{home:'{assets}',tips:'{assets}tips/',casino:'{assets}casino/',odds:'{assets}odds/',countries:'{assets}countries/'}};
 const _PAGE_CTY='{code}';
@@ -565,7 +565,7 @@ let _activeFilt='all';
 function getCurrentCountry(){{return _PAGE_CTY;}}
 function setFilt(btn){{document.querySelectorAll('.fp').forEach(b=>b.classList.remove('on'));btn.classList.add('on');_activeFilt=btn.dataset.f;renderBooks();}}
 function filterBooks(books){{const f=_activeFilt;if(f==='all')return books;if(f==='nodep')return books.filter(b=>b.nodep);if(f==='cashout')return books.filter(b=>b.cashout);return books;}}
-function sortBooks(books){{const s=document.getElementById('srt')?.value||'default';if(s==='stars')return[...books].sort((a,b)=>b.stars-a.stars);if(s==='bonus')return[...books].sort((a,b)=>(b.nodep?1:0)-(a.nodep?1:0));return books;}}
+function sortBooks(books){{const s=document.getElementById('srt')?.value||'default';if(s==='stars')return[...books].sort((a,b)=>b.stars-a.stars);if(s==='bonus')return[...books].sort((a,b)=>bonusValue(b)-bonusValue(a));return books;}}
 const bookCard=(b,i,rank)=>{{
   const badge=b.badge==='new'?'<span class="badge-new">NEW</span>':b.badge==='hot'?'<span class="badge-hot">HOT</span>':b.nodep?'<span class="badge-nd">NO DEP</span>':'';
   return`<div class="bkcard ${{rank<3?'top3':''}} ${{b.nodep?'nodep-card':''}}">

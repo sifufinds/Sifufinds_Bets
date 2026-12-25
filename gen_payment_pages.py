@@ -41,7 +41,7 @@ PAGES = [
         'slug': 'ecocash-betting',
         'path': 'betting/ecocash-betting',
         'title': 'Best EcoCash Betting Sites 2026 | Bet with EcoCash Zimbabwe | SifuFinds',
-        'desc': 'Best EcoCash betting sites in Zimbabwe 2026. Deposit and withdraw instantly via EcoCash at licensed BCLB-regulated bookmakers. Minimum deposit from $1. Verified offers updated daily.',
+        'desc': 'Best EcoCash betting sites in Zimbabwe 2026. Deposit and withdraw instantly via EcoCash at licensed BCLB-regulated bookmakers. Minimum deposit from $1. Compare offers. 18+.',
         'keywords': 'EcoCash betting sites, bet with EcoCash Zimbabwe, EcoCash bookmakers 2026, EcoCash sportsbook Zimbabwe, best betting EcoCash, Econet betting Zimbabwe, EcoCash deposit withdrawal betting',
         'og_title': 'Best EcoCash Betting Sites 2026 | SifuFinds',
         'h1': 'Best EcoCash Betting Sites in Zimbabwe &middot; 2026',
@@ -63,7 +63,7 @@ PAGES = [
             ('Which betting sites accept EcoCash in Zimbabwe?', "All major BCLB-licensed betting sites in Zimbabwe accept EcoCash, including Betway Zimbabwe, Sportybet Zimbabwe, 1xBet Zimbabwe, TopBet Zimbabwe, and BetZim. EcoCash is the most widely accepted payment method in Zimbabwe's legal betting market."),
             ('What is the minimum EcoCash deposit for betting?', "The minimum EcoCash deposit at most Zimbabwean betting sites is US$1 (approximately RTGS equivalent). Some bookmakers require US$2 or US$5 as a minimum. All deposits process instantly at no extra charge from the bookmaker — though Econet may apply a small transaction fee."),
             ('How do I withdraw winnings to EcoCash?', "To withdraw: go to the Withdrawal section in your betting account, select EcoCash, enter your registered EcoCash number, and the amount. Most bookmakers process EcoCash withdrawals within 24 hours. Some instant withdrawals are available. Minimum withdrawal is typically US$2–US$5."),
-            ('Is EcoCash betting safe in Zimbabwe?', "Yes — all EcoCash betting sites listed on SifuFinds are licensed by the BCLB (Betting Control and Licensing Board) Zimbabwe. Your EcoCash transactions are also protected by Econet's own security. Never share your EcoCash PIN with anyone, and always use the official bookmaker website or app."),
+            ('Is EcoCash betting safe in Zimbabwe?', "Check each one: licence status differs between bookmakers, so check the register of the regulator before depositing. Your EcoCash transactions are also protected by Econet's own security. Never share your EcoCash PIN with anyone, and always use the official bookmaker website or app."),
         ],
         'schema_name': 'Best EcoCash Betting Sites 2026',
         'schema_desc': 'Best licensed betting sites accepting EcoCash deposits and withdrawals in Zimbabwe.',
@@ -75,7 +75,7 @@ PAGES = [
         'slug': 'orange-money-betting',
         'path': 'betting/orange-money-betting',
         'title': 'Best Orange Money Betting Sites 2026 | Bet with Orange Money Africa | SifuFinds',
-        'desc': 'Best betting sites accepting Orange Money in Ivory Coast, Senegal, Cameroon, Morocco, Botswana and more. Instant deposits and withdrawals via Orange Money at licensed bookmakers. Updated daily.',
+        'desc': 'Best betting sites accepting Orange Money in Ivory Coast, Senegal, Cameroon, Morocco, Botswana and more. Instant deposits and withdrawals via Orange Money at licensed bookmakers. 18+.',
         'keywords': 'Orange Money betting sites, bet with Orange Money Africa, Orange Money sportsbook, Orange Money bookmaker Ivory Coast, Orange Money betting Senegal, Orange Money Cameroon betting, Orange Money Morocco betting 2026',
         'og_title': 'Best Orange Money Betting Sites Africa 2026 | SifuFinds',
         'h1': 'Best Orange Money Betting Sites in Africa &middot; 2026',
@@ -103,7 +103,7 @@ PAGES = [
             'Morocco — MDJS-licensed operators',
         ],
         'faq': [
-            ('Which countries can use Orange Money for betting?', "Orange Money is available for betting in: Ivory Coast, Senegal, Cameroon, DRC, Botswana, Sierra Leone, Liberia, Morocco, Guinea, Mali, Madagascar, and more. The full list of accepted bookmakers per country is available on SifuFinds' country pages. All listed bookmakers are licensed by the local gambling authority."),
+            ('Which countries can use Orange Money for betting?', "Orange Money is available for betting in: Ivory Coast, Senegal, Cameroon, DRC, Botswana, Sierra Leone, Liberia, Morocco, Guinea, Mali, Madagascar, and more. The full list of accepted bookmakers per country is available on SifuFinds' country pages. Licence status differs between bookmakers, so check the register of the regulator before depositing."),
             ('How do I deposit via Orange Money for betting?', "Go to the Deposit section of your bookmaker account. Select Orange Money, enter your registered Orange phone number and amount. You'll receive an authorization prompt via the Orange Money app or USSD. Confirm with your PIN. Funds are credited instantly to your betting account."),
             ('What is the minimum Orange Money deposit for betting?', "Minimum Orange Money deposits vary by country and bookmaker: typically 500–1,000 XOF in Ivory Coast/Senegal/Cameroon, equivalent to approximately $1 USD. 1xBet and Betway accept the lowest minimums. All deposits are instant with no bookmaker-side fees."),
             ('Can I withdraw betting winnings to Orange Money?', "Yes. Most bookmakers that accept Orange Money deposits also support withdrawals to Orange Money. Withdrawal processing time is typically 15 minutes to 24 hours. Minimum withdrawals are usually the same as minimum deposits. Some bookmakers require identity verification before the first withdrawal."),
@@ -118,7 +118,7 @@ PAGES = [
         'slug': 'vodacom-betting',
         'path': 'betting/vodacom-betting',
         'title': 'Best Vodacom Betting Sites 2026 | Vodacom M-Pesa & Cash Tanzania & SA | SifuFinds',
-        'desc': 'Best betting sites accepting Vodacom M-Pesa in Tanzania and Vodacom Cash in South Africa 2026. Instant deposits at licensed bookmakers. Verified offers updated daily.',
+        'desc': 'Best betting sites accepting Vodacom M-Pesa in Tanzania and Vodacom Cash in South Africa 2026. Instant deposits at licensed bookmakers. Compare offers. 18+.',
         'keywords': 'Vodacom betting sites, Vodacom M-Pesa betting Tanzania, Vodacom Cash betting South Africa, bet with Vodacom Tanzania, Vodacom sportsbook Africa 2026, *150*00# betting Tanzania',
         'og_title': 'Best Vodacom Betting Sites 2026 | SifuFinds',
         'h1': 'Best Vodacom Betting Sites in Africa &middot; 2026',
@@ -156,7 +156,7 @@ PAGES = [
         'slug': 'bank-transfer-betting',
         'path': 'betting/bank-transfer-betting',
         'title': 'Best Bank Transfer Betting Sites Africa 2026 | All African Banks Accepted | SifuFinds',
-        'desc': 'Best betting sites accepting bank transfers in Nigeria, Kenya, South Africa, Ghana, Egypt, Morocco and more. Direct bank deposits at licensed African bookmakers. Updated daily.',
+        'desc': 'Best betting sites accepting bank transfers in Nigeria, Kenya, South Africa, Ghana, Egypt, Morocco and more. Direct bank deposits at licensed African bookmakers. 18+.',
         'keywords': 'bank transfer betting sites Africa, bank deposit betting Nigeria, bank transfer bookmaker Kenya, online banking betting South Africa, bank betting Ghana, IBAN betting Africa 2026, bank wire betting Africa',
         'og_title': 'Best Bank Transfer Betting Sites Africa 2026 | SifuFinds',
         'h1': 'Best Bank Transfer Betting Sites in Africa &middot; 2026',
@@ -186,7 +186,7 @@ PAGES = [
             ('How long does a bank transfer deposit take at African bookmakers?', "It depends on the country and bookmaker. In Nigeria: instant with GTBank/Access Bank API integration, 30 min–4 hours otherwise. In Kenya: 15 min–2 hours via direct bank API. South Africa: instant with FNB/Capitec, 1–24 hours for other banks. Morocco and Egypt: 1–24 hours via standard wire. Bank transfers are slower than mobile money but support larger amounts."),
             ('Is there a maximum deposit via bank transfer?', "Bank transfer deposits have the highest limits of any payment method. Most African bookmakers cap bank transfer deposits at ₦5,000,000 (Nigeria) or KSh 500,000 (Kenya) per transaction. There is no government-imposed upper limit for bank transfers to licensed bookmakers — only the bookmaker's own limits apply."),
             ('Can I withdraw to my bank account from African bookmakers?', "Yes. Bank transfer withdrawals are supported at all licensed African bookmakers. This is typically the preferred withdrawal method for large amounts. Processing time is 24–72 hours. You must have a verified account and the bank account must be in your own name to prevent fraud. Most bookmakers require a one-time bank account verification before the first withdrawal."),
-            ('Is bank transfer betting safe in Africa?', "Yes — bank transfers to NLRC, BCLB, WCGRB, or other licensed African bookmakers are safe. Always verify you are on the official bookmaker website before transferring. Never transfer to a personal phone number or untraceable account — legitimate bookmakers provide corporate bank account details. All bookmakers on SifuFinds are licensed and hold valid operator accounts."),
+            ('Is bank transfer betting safe in Africa?', "Yes — bank transfers to NLRC, BCLB, WCGRB, or other licensed African bookmakers are safe. Always verify you are on the official bookmaker website before transferring. Never transfer to a personal phone number or untraceable account — legitimate bookmakers provide corporate bank account details. Licence status differs between bookmakers, so check the register of the regulator before depositing."),
         ],
         'schema_name': 'Best Bank Transfer Betting Sites Africa 2026',
         'schema_desc': 'Best licensed betting sites accepting direct bank transfer deposits across Africa including Nigeria, Kenya, South Africa, Ghana, Egypt, and Morocco.',
@@ -198,7 +198,7 @@ PAGES = [
         'slug': 'telebirr-betting',
         'path': 'betting/telebirr-betting',
         'title': 'Best Telebirr Betting Sites 2026 | Bet with Telebirr Ethiopia | SifuFinds',
-        'desc': 'Best Telebirr betting sites in Ethiopia 2026. Deposit and withdraw instantly via Telebirr (Ethio Telecom) at NLA-licensed bookmakers. Updated daily.',
+        'desc': 'Best Telebirr betting sites in Ethiopia 2026. Deposit and withdraw instantly via Telebirr (Ethio Telecom) at NLA-licensed bookmakers. 18+.',
         'keywords': 'Telebirr betting sites, bet with Telebirr Ethiopia, Telebirr bookmakers 2026, Telebirr sportsbook Ethiopia, Ethio Telecom betting, Telebirr sports betting, CBE Birr betting Ethiopia',
         'og_title': 'Best Telebirr Betting Sites 2026 | SifuFinds',
         'h1': 'Best Telebirr Betting Sites in Ethiopia &middot; 2026',
@@ -217,7 +217,7 @@ PAGES = [
         ],
         'countries': ['Ethiopia — NLA-licensed bookmakers accepting Telebirr'],
         'faq': [
-            ('Which bookmakers accept Telebirr in Ethiopia?', "Telebirr is accepted by 1xBet Ethiopia, Betway Ethiopia, Melbet Ethiopia, and a growing number of NLA-licensed local bookmakers. As Telebirr expands its API to more partners, coverage is increasing rapidly. All bookmakers listed on SifuFinds' Ethiopia page are licensed by the National Lottery Administration (NLA)."),
+            ('Which bookmakers accept Telebirr in Ethiopia?', "Telebirr is accepted by 1xBet Ethiopia, Betway Ethiopia, Melbet Ethiopia, and a growing number of NLA-licensed local bookmakers. As Telebirr expands its API to more partners, coverage is increasing rapidly. Licence status differs between bookmakers, so check the register of the regulator before depositing."),
             ('What is the minimum Telebirr deposit for betting?', "Most Ethiopian bookmakers accept Telebirr deposits from as little as ETB 50–ETB 100 (approximately USD 1). Deposits are processed instantly. Telebirr charges a small transaction fee — check the current Ethio Telecom tariff for exact amounts."),
             ('Is Telebirr the same as CBE Birr?', "No — they are different services. Telebirr is operated by Ethio Telecom. CBE Birr is operated by the Commercial Bank of Ethiopia (CBE). Both are digital payment wallets accepted at Ethiopian betting sites, but they use different infrastructure and registration processes. Most bookmakers accept both."),
             ('Can I withdraw to Telebirr from betting sites?', "Yes. NLA-licensed bookmakers in Ethiopia support Telebirr withdrawals. Processing time is typically 15 minutes to 24 hours. You must pass identity verification (national ID) before your first withdrawal. Minimum withdrawal is typically ETB 100."),
@@ -336,8 +336,8 @@ def make_payment_page(p):
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png?v=3">
 <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png?v=2">
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png?v=3">
-<link rel="preload" href="{ap}assets/shared.css?v=17" as="style">
-<link rel="stylesheet" href="{ap}assets/shared.css?v=17">
+<link rel="preload" href="{ap}assets/shared.css?v=18" as="style">
+<link rel="stylesheet" href="{ap}assets/shared.css?v=18">
 <style>
 .pay-badge{{display:inline-block;background:#edf7f0;border:1px solid #c8e6c9;border-radius:6px;padding:5px 14px;font-size:12px;font-weight:700;color:{p['color']};margin-bottom:10px}}
 .how-steps{{list-style:none;padding:0;margin:0;counter-reset:steps}}
@@ -396,7 +396,7 @@ def make_payment_page(p):
   <div class="trust">
     <div class="tb">⚡ Instant Deposits</div>
     <div class="tb">✅ Licensed Bookmakers</div>
-    <div class="tb">🔄 Updated Daily</div>
+    <div class="tb">🔄 Updated As Verified</div>
     <div class="tb">🏛 Regulated</div>
   </div>
 </div></div>
@@ -457,14 +457,14 @@ def make_payment_page(p):
 
 <div class="page-modal-bg" id="page-modal"><div class="page-modal"><button class="page-modal-close" onclick="closePage()">×</button><div class="pm" id="page-content"></div></div></div>
 
-<script src="{ap}assets/shared.js?v=45"></script>
+<script src="{ap}assets/shared.js?v=46"></script>
 <script>
 const SITE={{home:'{ap}',tips:'{ap}tips/',casino:'{ap}casino/',odds:'{ap}odds/',countries:'{ap}countries/'}};
 let _activeFilt='all';
 function getCurrentCountry(){{const sel=document.getElementById('ctySel');return sel?sel.value:'NG';}}
 function setFilt(btn){{document.querySelectorAll('.fp').forEach(b=>b.classList.remove('on'));btn.classList.add('on');_activeFilt=btn.dataset.f;renderBooks();}}
 function filterBooks(books){{const f=_activeFilt;if(f==='all')return books;if(f==='nodep')return books.filter(b=>b.nodep);if(f==='cashout')return books.filter(b=>b.cashout);return books;}}
-function sortBooks(books){{const s=document.getElementById('srt')?.value||'default';if(s==='stars')return[...books].sort((a,b)=>b.stars-a.stars);if(s==='bonus')return[...books].sort((a,b)=>(b.nodep?1:0)-(a.nodep?1:0));return books;}}
+function sortBooks(books){{const s=document.getElementById('srt')?.value||'default';if(s==='stars')return[...books].sort((a,b)=>b.stars-a.stars);if(s==='bonus')return[...books].sort((a,b)=>bonusValue(b)-bonusValue(a));return books;}}
 const bookCard=(b,i,rank)=>{{
   const badge=b.badge==='new'?'<span class="badge-new">NEW</span>':b.badge==='hot'?'<span class="badge-hot">HOT</span>':b.nodep?'<span class="badge-nd">NO DEP</span>':'';
   return`<div class="bkcard ${{rank<3?'top3':''}} ${{b.nodep?'nodep-card':''}}"><div class="bk-main"><span class="bk-rk">#${{rank+1}}</span><div class="bk-logo" style="background:${{b.bg}}">${{logoImg(b.url,b.name,b.abbr,b.tc,60,8)}}</div><div><div class="bk-tag">${{b.tag}}</div><div class="bk-nm">${{b.name}}${{badge}}</div><div class="bk-off">${{b.off}}</div><div class="bk-meta"><span>Min: ${{b.min}}</span><span>${{b.sports}} sports</span><span>${{b.lic}}</span></div></div><div class="bk-act"><div class="bk-stars">${{stars(b.stars)}}</div><a class="gbtn${{b.nodep?' gold':''}}" href="${{b.url}}" target="_blank" rel="noopener noreferrer">Claim Bonus →</a><div class="tc-n">T&amp;Cs Apply · 18+</div></div></div><div class="pm-row">${{(b.pms||[]).map(pm).join('')}}</div></div>`;

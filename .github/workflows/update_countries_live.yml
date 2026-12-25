@@ -2,7 +2,7 @@ name: Update Countries Live Data — Bookmaker Offers & Country Stats
 
 on:
   schedule:
-    - cron: "0 */5 * * *"   # every 5 hours (00:00, 05:00, 10:00, 15:00, 20:00 UTC)
+    - cron: "0 5 * * *"   # daily; results wait for review, so more often adds nothing
   workflow_dispatch:          # manual trigger from GitHub UI
 
 concurrency:
@@ -30,22 +30,22 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Install Firecrawl CLI
-        run: npm install -g @mendable/firecrawl-js 2>/dev/null || npm install -g firecrawl-cli 2>/dev/null || true
+      - name: Install Python dependencies
+        run: pip install requests trafilatura beautifulsoup4
 
-      - name: Run countries live updater
+      # No continue-on-error: a crash here once went unnoticed for five months.
+      - name: Collect offer candidates for review
         run: python3 update_countries.py
-        continue-on-error: true   # never block a deploy on scrape failure
 
       - name: Commit updated live data
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/countries_live.json
+          git add agents/python/offer_candidates.json
           if git diff --cached --quiet; then
             echo "No changes to commit"
           else
-            git commit -m "live: update countries live data $(date -u '+%Y-%m-%d %H:%M') UTC"
+            git commit -m "offers: new candidates for review $(date -u '+%Y-%m-%d %H:%M') UTC"
             for attempt in 1 2 3 4 5; do
               if git push; then
                 echo "✅ Pushed on attempt $attempt"
