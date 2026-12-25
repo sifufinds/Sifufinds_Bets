@@ -1,9 +1,10 @@
 """Mostbet festive campaign (26 Dec 2026 to 1 Jan 2027): Telegram, Facebook and X.
 
-Each slot has its own cron in .github/workflows/mostbet_festive.yml. The job
-starts early (GitHub cron often runs hours late), waits for the exact time, then
-sends. A second cron after each slot resends only the platforms that failed, so
-a slot can never post twice to the same place. LinkedIn is deliberately excluded.
+Runs are chained: each run of .github/workflows/mostbet_festive.yml waits for
+one slot, sends it, then dispatches the next, because GitHub cron has run more
+than four hours late here. A wait longer than one job allows is split into hops.
+A cron 30 min after each slot resends only the platforms that failed.
+LinkedIn is deliberately excluded.
 
   python agent_mostbet_festive.py --slot d26-0800 [--dry-run]
 """
@@ -55,6 +56,18 @@ X_BODY = {
     3: "🎆 2027 is Africa's football year\nFri Leeds v Everton 20:00\nSat Liverpool v Coventry 15:00\nSun Man City v Spurs 16:30 (GMT)",
 }
 _LINK_LINE = re.compile(r"^👉 .*?(https://sifufinds\.com/\S+)$", re.M)
+
+
+MAX_WAIT = int(5.5 * 3600)
+
+
+def next_slot(slot, now=None):
+    """The slot the next chained run should wait for ('' once the campaign ends)."""
+    now = now or dt.datetime.now(dt.timezone.utc)
+    if SLOTS[slot][1] > now:
+        return slot
+    later = [name for name, (_, when, _, _) in SLOTS.items() if when > now]
+    return min(later, key=lambda name: SLOTS[name][1]) if later else ""
 
 
 def _full_text(number, opening):
@@ -119,8 +132,9 @@ def run(slot, dry_run=False):
         return 0
     sent = json.loads(STATE.read_text()) if STATE.exists() else {}
     wait = (when - dt.datetime.now(dt.timezone.utc)).total_seconds()
-    if wait > 6 * 3600:
-        print("Slot is not due yet; nothing sent.")
+    if wait > MAX_WAIT:
+        time.sleep(MAX_WAIT)
+        print("Slot is not due yet; the next hop keeps waiting.")
         return 0
     time.sleep(max(0, wait))
     if dt.datetime.now(dt.timezone.utc) >= last:
@@ -149,5 +163,9 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--slot", required=True, choices=sorted(SLOTS))
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--next", action="store_true", help="print the next slot to chain")
     args = ap.parse_args()
+    if args.next:
+        print(next_slot(args.slot))
+        sys.exit(0)
     sys.exit(run(args.slot, args.dry_run))
