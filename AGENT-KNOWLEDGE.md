@@ -2053,3 +2053,12 @@ While following up on the blog-pipeline work above (checking whether the 3-5 pos
 - DB Bet (abbr `DB`, masked `/dbbet` and `/dbbet-apk`, owner's promo code **SIFU**, not SIFUKAI). Owner rule: show it ONLY in KE, TZ, ET, GH, BF (header bar allow-list `_HEADER_BRANDS_ONLY`). BF card is labelled "LONAB partnership not verified". Somalia not listed: gambling is banned there.
 - The operator site is geo-blocked from US IPs (Firecrawl too). Its block page still exposes the official favicon logo. Licence/min deposit/sports count come from a third-party review only.
 - The Desktop clone stalls on `git status`/`fetch` (disk 99% full). A `--depth 1` clone with `-c http.version=HTTP/1.1` in scratch space worked.
+
+## 2026-12-25 — Mostbet festive campaign (Code Patterns / Errors to Never Repeat)
+- **GitHub cron ran 4.6h late** (18:30 cron fired 23:08). Never rely on cron for match-time posts. Pattern that works: each run sleeps to the exact time, sends, then `gh workflow run` for the next slot (`mostbet_festive.yml`, needs `actions: write`); cron is backup only, with an `actions/cache` sent-record so nothing posts twice.
+- Telegram and Facebook posted on time (18:03). **X failed** with "Compose box never appeared" (login passes); the regular X bot fails the same way. Needs a human look (session refresh or X UI change).
+- **Local repo git is unusably slow** (iCloud): a path-limited commit ran 20+ min. Use a sparse blobless clone: `git clone --depth 1 --filter=blob:none --no-checkout`, `sparse-checkout set --cone scripts data bookmakers agents/python/utils blog/translations` (about 20MB; a checkout with `assets` is 2GB and filled the disk).
+- In a sparse clone never run `gen_blog_post_pages.py` main(): `sanitize_internal_links()` would strip links to pages not checked out. Call `build_post_page()` for the one post.
+- Project `.venv` imports time out from iCloud; use `/usr/bin/python3` for stdlib-only work.
+- In-body masked affiliate links now get `rel="sponsored"` via `mark_sponsored_links()`.
+- Per-post tracking: `sifufinds.com/mostbet/post1..3` -> `omxbjm.com/ct7U/0/post1..3`.
