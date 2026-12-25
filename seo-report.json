@@ -1,10 +1,10 @@
 {
   "date": "2026-12-25",
-  "total": 201,
+  "total": 202,
   "by_severity": {
     "CRITICAL": 0,
     "HIGH": 1,
-    "MEDIUM": 199,
+    "MEDIUM": 200,
     "INFO": 1
   },
   "issues": [
@@ -13,6 +13,12 @@
       "check": "title_length",
       "page": "coupe-caf-tous-les-resultats-de-ce-samedi-betting-tips-senegal",
       "detail": "Title too short (5 chars)"
+    },
+    {
+      "severity": "MEDIUM",
+      "check": "potential_duplicate",
+      "page": "uganda-afcon-2027-betting-tips-mozambique",
+      "detail": "High title overlap (5 meaningful tokens) with 'uganda-afcon-2027-betting-tips-halal' \u2014 consider noindex"
     },
     {
       "severity": "MEDIUM",
