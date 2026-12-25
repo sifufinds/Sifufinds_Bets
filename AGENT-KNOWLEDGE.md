@@ -2047,3 +2047,9 @@ While following up on the blog-pipeline work above (checking whether the 3-5 pos
 ## 2026-12-25: TicTacBets unhidden, offer scraper tightened
 - TicTacBets removed from hidden brands at the owner's request.
 - The offer scraper took any amount on a promo page (a refer-a-friend R100, a raffle prize). `extract_bonus` now needs welcome wording nearby and skips referral, prize and draw lines. Test: `scripts/test_extract_bonus.py`.
+
+## 2026-12-25: DB Bet added (Errors to Never Repeat, Code Patterns)
+
+- DB Bet (abbr `DB`, masked `/dbbet` and `/dbbet-apk`, owner's promo code **SIFU**, not SIFUKAI) listed in KE, TZ, ET, GH. Burkina Faso (only LONAB-partnered operators are listed) and Somalia (gambling banned, `restricted`) were held pending owner confirmation; hidden from the header bar there.
+- The operator site is geo-blocked from US IPs (Firecrawl too). Its block page still exposes the official favicon logo. Licence/min deposit/sports count come from a third-party review only.
+- The Desktop clone stalls on `git status`/`fetch` (disk 99% full). A `--depth 1` clone with `-c http.version=HTTP/1.1` in scratch space worked.

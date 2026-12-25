@@ -40,6 +40,8 @@ BRAND_SLUGS: dict[str, str] = {
     "megapari": "megapari",
     "megapariapk": "megapari-apk",
     "megapariios": "megapari-ios",
+    "dbbet": "dbbet",
+    "dbbetapk": "dbbet-apk",
     "africasports": "africasports",
     "lekkerbets": "lekkerbets",
     "betneptune": "betneptune",

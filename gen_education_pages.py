@@ -149,7 +149,7 @@ def render(p):
 <div class="resp">⚠️ Gambling involves risk. Only bet what you can afford to lose. 18+ only. BeGambleAware.org</div>
 </div></div>
 <div class="footer-bar">SifuFinds · Updated {current_month_year()} · 18+ only</div>
-<script src="{up}assets/shared.js?v=47"></script>
+<script src="{up}assets/shared.js?v=48"></script>
 </body>
 </html>
 '''
