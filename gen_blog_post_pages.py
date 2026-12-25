@@ -1052,12 +1052,28 @@ def normalize_post_slugs(posts: list) -> dict:
     return renamed
 
 
+def _masked_affiliate_slugs() -> tuple[str, ...]:
+    """Slugs whose .htaccess rule redirects to an external (affiliate) URL."""
+    with open(os.path.join(BASE, '.htaccess'), encoding='utf-8') as f:
+        return tuple(re.findall(r'^RewriteRule \^([a-z0-9-]+)/\?\$ "?https?://', f.read(), re.M))
+
+
+def mark_sponsored_links(html_text: str) -> str:
+    """Give in-body masked affiliate links rel="sponsored"."""
+    slugs = '|'.join(map(re.escape, _masked_affiliate_slugs()))
+    if not slugs:
+        return html_text
+    return re.sub(rf'<a href="(https://sifufinds\.com/(?:{slugs})(?:/post\d+)?/?)">',
+                  r'<a href="\1" target="_blank" rel="sponsored noopener noreferrer">', html_text)
+
+
 def _inline_md(text: str) -> str:
     """Apply inline Markdown → HTML: links, bold, italic, code, images."""
     # Images before links (![alt](src))
     text = re.sub(r'!\[([^\]]*)\]\(([^)]+)\)', r'<img src="\2" alt="\1" loading="lazy">', text)
     # Hyperlinks [text](url) — internal and external
     text = re.sub(r'\[([^\]]+)\]\(([^)]+)\)', r'<a href="\2">\1</a>', text)
+    text = mark_sponsored_links(text)
     # Bare markdown-style url shorthand [url](url) produced by some generators
     text = re.sub(r'\[(https?://[^\]]+)\]\(\1\)', r'<a href="\1">\1</a>', text)
     # Bold / italic
