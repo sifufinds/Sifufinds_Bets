@@ -2043,3 +2043,7 @@ While following up on the blog-pipeline work above (checking whether the 3-5 pos
 - Fix: `scripts/soften_licence_claims.py` replaces those sentences in the deploy copy (step in `deploy_hostinger.yml`, before hide_brands). Repo sources keep the old text. Test: `scripts/test_soften_licence_claims.py`.
 - The three blog writers are now told never to claim this, and the priority writer receives the "(unverified)" licence label.
 - Testing a deploy copy: copy with `rsync -a --exclude .git` (a `git ls-files` list breaks on accented filenames), run the gates BEFORE hide_brands, and pass hide_brands `--root <copy>` from the real clone.
+
+## 2026-12-25: TicTacBets unhidden, offer scraper tightened
+- TicTacBets removed from hidden brands at the owner's request.
+- The offer scraper took any amount on a promo page (a refer-a-friend R100, a raffle prize). `extract_bonus` now needs welcome wording nearby and skips referral, prize and draw lines. Test: `scripts/test_extract_bonus.py`.

@@ -110,16 +110,24 @@ def fc_scrape(url: str, out_name: str) -> str | None:
     return _free_scrape(url, name=out_name, min_chars=200, allow_firecrawl=False) or None
 
 
+# The amount must sit near welcome wording, on a line that is not about something else
+_WELCOME = re.compile(r"welcome|new (?:registered )?(?:customer|player|user)|first deposit|sign[- ]?up|regist|joining", re.I)
+_NOT_WELCOME = re.compile(r"refer|jackpot|stands? a chance|raffle|prize|draw|loyalty", re.I)
+
+
 def extract_bonus(content: str) -> str | None:
-    """Extract a bonus string from scraped page content."""
+    """Extract a welcome-offer string from scraped page content."""
     if not content:
         return None
     for pattern in BONUS_PATTERNS:
-        m = re.search(pattern, content, re.IGNORECASE)
-        if m:
-            raw = m.group(1).strip()
+        for m in re.finditer(pattern, content, re.IGNORECASE):
+            start = content.rfind("\n", 0, m.start()) + 1
+            end = content.find("\n", m.end())
+            line = content[start:end if end != -1 else len(content)]
+            if _NOT_WELCOME.search(line) or not _WELCOME.search(content[max(0, m.start() - 200):m.end() + 200]):
+                continue
             # Normalise whitespace and cap length
-            return re.sub(r"\s+", " ", raw)[:80]
+            return re.sub(r"\s+", " ", m.group(1).strip())[:80]
     return None
 
 

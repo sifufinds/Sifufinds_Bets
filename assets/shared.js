@@ -84,7 +84,7 @@ function affiliateBooks(books){return(books||[]).filter(isAffiliate);}
 // news and live odds) and local previews. hide_brands.py fails the deploy if
 // these two arrays drift from the JSON. No regex lookbehind: older Safari
 // throws on it, which would blank every page.
-const HIDDEN_BRAND_PATTERNS=['hollywood ?bets?','bet9ja','betking','super ?sport ?bets?','bet ?xchange','tic ?tac ?bets?','playbets?','betta ?bets?','sunbets?','supabets?','easybets?','betfred','jsb ?sport','soccershop','firstbets?','thababets?','interbets?','betika','pepeta'];
+const HIDDEN_BRAND_PATTERNS=['hollywood ?bets?','bet9ja','betking','super ?sport ?bets?','bet ?xchange','playbets?','betta ?bets?','sunbets?','supabets?','easybets?','betfred','jsb ?sport','soccershop','firstbets?','thababets?','interbets?','betika','pepeta'];
 const HIDDEN_BRAND_DOMAINS=['hollywoodbets.net','trkbxa.click','bettapartners.co.za'];
 const _HIDDEN_BRAND_RE=new RegExp('(?:^|[^A-Za-z0-9])(?:'+HIDDEN_BRAND_PATTERNS.join('|')+')(?![A-Za-z])','i');
 function isHiddenBrand(s){
