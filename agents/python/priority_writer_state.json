@@ -3766,31 +3766,35 @@
     "Uganda AFCON 2027 - Uganda Urged Tap Halal betting tips Senegal": {
       "slug": "uganda-afcon-2027-halal-betting-tips-senegal",
       "posted_at": "2026-12-25T20:11:10.209052+00:00"
+    },
+    "Uganda AFCON 2027 - Uganda Urged Tap Halal betting tips Mozambique": {
+      "slug": "uganda-afcon-2027-betting-tips-mozambique",
+      "posted_at": "2026-12-25T22:11:04.280257+00:00"
     }
   },
   "last_run": {
-    "checked_at": "2026-12-25T20:24:26.249975+00:00",
-    "candidates_available": 188,
+    "checked_at": "2026-12-25T22:11:09.302590+00:00",
+    "candidates_available": 187,
     "attempted": 3,
     "written": 1,
     "attempts": [
       {
-        "keyword": "Uganda AFCON 2027 - Uganda Urged Tap Halal betting tips Senegal",
-        "country": "Senegal",
-        "result": "written",
-        "slug": "uganda-afcon-2027-halal-betting-tips-senegal"
-      },
-      {
         "keyword": "Uganda AFCON 2027 - Uganda Urged Tap Halal betting tips Zimbabwe",
         "country": "Zimbabwe",
         "result": "failed",
-        "reason": "quality_gate: final line was 'All promotions listed are current as of the latest data update and remain open to new registrants who are 18 years or older.', must be exactly '*18+ | Bet Responsibly | T&Cs Apply*'"
+        "reason": "quality_gate: final line was 'Uganda automatically qualifies for the group stage and enjoys home advantage, which typically improves their odds by roughly 0.2. Compare the boosted price on one site with the base price on another to locate value.', must be exactly '*18+ | Bet Responsibly | T&Cs Apply*'"
       },
       {
         "keyword": "Uganda AFCON 2027 - Uganda Urged Tap Halal betting tips Mozambique",
         "country": "Mozambique",
+        "result": "written",
+        "slug": "uganda-afcon-2027-betting-tips-mozambique"
+      },
+      {
+        "keyword": "U.S. sports Where all 50 states stand online betting tips Benin",
+        "country": "Benin",
         "result": "failed",
-        "reason": "quality_gate: final line was 'Popular payment methods in Mozambique include M-Pesa Mozambique, e-Mola, Bank Transfer, and Visa, with Mastercard also available across the compared bookmakers. Minimum deposits start at MZN 50 or MT 50, though bonus eligibility rules such as FairPari Mozambique's crypto exclusion still apply.', must be exactly '*18+ | Bet Responsibly | T&Cs Apply*'"
+        "reason": "unknown_country_code"
       }
     ]
   }
