@@ -1,18 +1,48 @@
 {
   "date": "2026-12-25",
-  "total": 200,
+  "total": 205,
   "by_severity": {
     "CRITICAL": 0,
-    "HIGH": 1,
-    "MEDIUM": 198,
+    "HIGH": 5,
+    "MEDIUM": 199,
     "INFO": 1
   },
   "issues": [
     {
       "severity": "HIGH",
       "check": "title_length",
+      "page": "brice-ambina-mls-betting-tips-sierra-leone",
+      "detail": "Title 79 chars (max 60): 'Brice Ambina MLS Transfer Betting Tips for Sierra Leone \u2013 Best Bonuses'"
+    },
+    {
+      "severity": "HIGH",
+      "check": "title_length",
       "page": "coupe-caf-tous-les-resultats-de-ce-samedi-betting-tips-senegal",
       "detail": "Title too short (5 chars)"
+    },
+    {
+      "severity": "HIGH",
+      "check": "meta_desc_length",
+      "page": "brice-ambina-mls-betting-tips-sierra-leone",
+      "detail": "Excerpt 169 chars (max 155)"
+    },
+    {
+      "severity": "HIGH",
+      "check": "meta_desc_length",
+      "page": "brice-ambina-mls-betting-tips-liberia",
+      "detail": "Excerpt 168 chars (max 155)"
+    },
+    {
+      "severity": "HIGH",
+      "check": "meta_desc_length",
+      "page": "brice-ambina-mls-betting-tips-rwanda",
+      "detail": "Excerpt 163 chars (max 155)"
+    },
+    {
+      "severity": "MEDIUM",
+      "check": "potential_duplicate",
+      "page": "transfert-le-camerounais-brice-ambina-signe-en-mls-betting-tips-namibia",
+      "detail": "High title overlap (5 meaningful tokens) with 'transfert-le-camerounais-brice-ambina-signe-en-mls-betting-tips-egypt' \u2014 consider noindex"
     },
     {
       "severity": "MEDIUM",
