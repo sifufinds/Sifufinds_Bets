@@ -36,6 +36,8 @@ sys.path.insert(0, os.path.dirname(__file__))
 
 from llm import ask_long, AIProvidersExhausted
 from config import SITE_URL
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from licence_label import label  # noqa: E402
 from utils.serp_research import research
 from utils.site_data import load_country_data, load_bookmakers, casinos_for_country
 from agent_fact_checker import check_post as fact_check_post
@@ -112,6 +114,7 @@ ACCURACY RULES — NON-NEGOTIABLE:
 
 BRAND VOICE:
 - BANNED (found in every batch on 29 Nov): punters (write bettors or you), this guide, in this article, landscape, leverage, seamless, robust, vibrant, crucial, unlock, elevate, navigate, whether you, informed decision, delve, realm, furthermore, moreover, additionally, in conclusion. If one is the natural word, rewrite the sentence instead.
+- LICENCES: never state or imply that all (or these) bookmakers are licensed, safe or regulated. A licence is unverified unless the data says it is on an official list. Tell readers to check the regulator's register.
 - NO BOILERPLATE SKELETON. Do not reflexively run How to choose the right bookmaker, Step-by-step guide to placing a bet, Payment methods, Licensing and regulation and Responsible gambling as five consecutive H2s. That template made six of twelve posts on 29 Nov interchangeable. Keep a section only if it carries information specific to this story, vary the order, and reduce responsible gambling to one paragraph at the end without a heading.
 - VARY THE OPENING. Never start with If you are looking for, When it comes to, In the world of, Bettors frequently assume, Evaluating X requires, or a restatement of the headline. Open with the answer, a number, or the most useful fact.
 - SENTENCES AVERAGE 12 TO 18 WORDS. Split anything past 25.
@@ -183,7 +186,7 @@ def _bookmaker_block(code: str, limit: int = 6) -> str:
     for b in top:
         lines.append(
             f"- {b.get('name')}: {b.get('off')} (top: {b.get('top')}, min stake/deposit: "
-            f"{b.get('min')}, licence: {b.get('lic')}, payments: {', '.join(b.get('pms', []))}) "
+            f"{b.get('min')}, licence: {label(b.get('lic'), b.get('name'), code)}, payments: {', '.join(b.get('pms', []))}) "
             f"— {b.get('terms')}"
         )
     return "\n".join(lines)

@@ -2037,3 +2037,9 @@ While following up on the blog-pipeline work above (checking whether the 3-5 pos
 - Offer updater now only writes `agents/python/offer_candidates.json`. Publish with `python3 scripts/offers.py approve "<name>"`. This replaces CLAUDE.md's "every 5 hours" auto-update of countries_live.json.
 - `scripts/check_verification_due.py` + `verification_reminder.yml` open a GitHub issue when re-checks are due.
 - New pages come from `gen_education_pages.py` (5 guides + /sports/). Country header bonus is calculated (`fmtTopBonus`), jackpots excluded.
+
+## 2026-12-25: blanket licence claims in articles
+- About 290 blog posts and their translations asserted that all listed bookmakers were licensed. Nobody had verified it.
+- Fix: `scripts/soften_licence_claims.py` replaces those sentences in the deploy copy (step in `deploy_hostinger.yml`, before hide_brands). Repo sources keep the old text. Test: `scripts/test_soften_licence_claims.py`.
+- The three blog writers are now told never to claim this, and the priority writer receives the "(unverified)" licence label.
+- Testing a deploy copy: copy with `rsync -a --exclude .git` (a `git ls-files` list breaks on accented filenames), run the gates BEFORE hide_brands, and pass hide_brands `--root <copy>` from the real clone.

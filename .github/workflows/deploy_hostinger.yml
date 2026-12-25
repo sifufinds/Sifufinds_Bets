@@ -229,6 +229,9 @@ jobs:
         run: |
           python3 scripts/check_country_count.py
 
+      - name: Soften unverified licence claims in the deploy copy
+        run: python3 scripts/soften_licence_claims.py --apply --root .
+
       - name: Hide hidden brands from the deploy copy
         # HIDDEN BRANDS (CLAUDE.md standing rule, 2026-09-26): strips every
         # brand in data/hidden_brands.json from this checkout's pages, data
