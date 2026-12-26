@@ -2086,3 +2086,10 @@ While following up on the blog-pipeline work above (checking whether the 3-5 pos
 - 76 posts carried the same FAQ pair ("1xBet consistently offers the highest odds", "OPay and PalmPay are fastest"). Replaced in blog/posts.json and pages rebuilt.
 - SportPesa, Betpawa and 22Bet reviews: removed untested star ratings, instant-withdrawal claims and the seven-country licence claim.
 - GSC hides nearly all queries at this traffic level, so query-level optimisation is not yet possible.
+
+## 2026-12-26 — Crawl reachability and weekly competitor spy
+- **Found**: 924 of 2,298 indexable pages could not be reached from `/` by static `<a href>` (blog, tips and bookmaker grids are JS-rendered). URL Inspection showed `/guides/`, `/best-bonus-in-ghana/`, `/bookmakers/1xbet-africa/` as "Discovered - currently not indexed". Search Console: only a handful of clicks in 3 months.
+- **Fix**: `gen_html_sitemap.py` writes `/site-map/` list pages (max 3 clicks from home, 3 stray orphan posts remain). Run it before `gen_sitemap.py`; `seo_sitemap.yml` does both.
+- **Competitor spy**: `agent_competitor_spy.py` + `utils/competitor_refresh.py`. Firecrawl v1 `/team/credit-usage` is removed, use `/v2/`. Plan is 15,000 credits/month; a run is capped at 500 and covers all 28 countries. Country betting and bonus pages now carry a comparison table and registration steps (prerender_bookmakers.comparison_table_html).
+- **Still open**: reachability does not force indexing. Backlinks/authority are the likely limit and need off-site work.
+- **Local checkout was far behind GitHub and `git fetch` kept timing out**: published through the GitHub Git Data API on top of remote file versions. Compare with `gh api .../contents` before trusting local files.

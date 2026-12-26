@@ -143,6 +143,7 @@ def build_queue() -> dict:
             "writer_actionable": actionable,
             "source": "evergreen",
             "top_competitors": data.get("top_competitors", []),
+            "competitor_topics": data.get("competitor_topics", []),
             "checked_at": data.get("checked_at", ""),
             "score": _score(country, actionable, "evergreen", data.get("checked_at", "")),
         })

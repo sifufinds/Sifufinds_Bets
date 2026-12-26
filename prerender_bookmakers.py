@@ -111,3 +111,45 @@ def bookmaker_cards_html(country_code: str, fallback_message: str = "No bookmake
     if not entries:
         return f'<p style="padding:16px;color:#666">{html.escape(fallback_message)}</p>'
     return "\n".join(_card_html(b, i, country_code.upper()) for i, b in enumerate(entries))
+
+
+def comparison_table_html(country_code: str, country_name: str) -> str:
+    """Side-by-side table of the listed bookmakers, plus how to join one.
+
+    Added 2026-12-26: the pages outranking our country pages compare sites in
+    tables and explain registration. Built only from BOOKS data.
+    """
+    entries = _books().get(country_code.upper(), [])
+    if len(entries) < 2:
+        return ""
+    cell = 'style="padding:8px 10px;border:1px solid #e3e3e3;text-align:left;vertical-align:top"'
+
+    code = country_code.upper()
+
+    def row(b: dict[str, Any]) -> str:
+        values = (
+            b.get("name", ""), b.get("off", ""), b.get("min", ""),
+            ", ".join(str(p) for p in (b.get("pms") or [])), licence_label.label(str(b.get("lic", "")), str(b.get("name", "")), code),
+        )
+        return "<tr>" + "".join(f"<td {cell}>{html.escape(str(v))}</td>" for v in values) + "</tr>"
+
+    head = "".join(
+        f"<th {cell}>{h}</th>"
+        for h in ("Bookmaker", "Welcome offer", "Minimum deposit", "Payment methods", "Licence")
+    )
+    name = html.escape(country_name)
+    return f'''<div class="compare-block" style="margin:18px 0">
+    <h2>Compare Betting Sites and Apps in {name}</h2>
+    <div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:13px">
+      <thead><tr>{head}</tr></thead>
+      <tbody>{"".join(row(b) for b in entries)}</tbody>
+    </table></div>
+    <h2>How to Register and Claim a Welcome Bonus in {name}</h2>
+    <ol>
+      <li>Pick a bookmaker from the table and check it accepts a payment method you use.</li>
+      <li>Open its website or mobile app from the link on this page and select register.</li>
+      <li>Enter your details exactly as they appear on your ID, so withdrawals are not held up.</li>
+      <li>Read the bonus terms, including wagering requirements and minimum odds, before you deposit.</li>
+      <li>Make your first deposit and check the bonus has been added before placing a bet.</li>
+    </ol>
+  </div>'''

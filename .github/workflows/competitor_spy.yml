@@ -1,0 +1,93 @@
+name: Competitor Spy — weekly
+
+# Every Monday: agents/python/agent_competitor_spy.py finds who ranks for our
+# money keywords, reads their pages with Firecrawl (capped at 500 credits a
+# run), writes agents/python/competitor_intel/report-<date>.md, queues the
+# keywords we don't rank for, and adds missing topics to up to 6 existing
+# guides. All pre-deploy gates run before anything is committed.
+
+on:
+  schedule:
+    - cron: "30 3 * * 1"
+  workflow_dispatch:
+
+concurrency:
+  group: competitor-spy
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  spy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install -r agents/python/requirements.txt
+
+      - name: Install fonts for feature-image generation
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq fonts-dejavu-core fonts-noto-color-emoji
+
+      - name: Spy on competitors
+        working-directory: agents/python
+        env:
+          FIRECRAWL_API_KEY: ${{ secrets.FIRECRAWL_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+        run: |
+          python test_competitor_spy.py
+          python agent_competitor_spy.py
+
+      - name: Rebuild pages for refreshed guides
+        id: rebuild
+        run: |
+          if git diff --quiet -- blog/posts.json; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            python3 gen_blog_post_pages.py --force
+          fi
+
+      - name: Run every pre-deploy gate
+        if: steps.rebuild.outputs.changed == 'true'
+        run: |
+          python3 scripts/validate_site.py
+          python3 scripts/audit_titles.py
+          python3 scripts/check_indexability.py
+          python3 scripts/seo_check.py
+          python3 scripts/compliance_check.py
+          python3 scripts/check_country_count.py
+
+      - name: Commit and push
+        run: |
+          git config --local user.email "competitor-spy@sifufinds.com"
+          git config --local user.name "SifuFinds Competitor Spy"
+          git add agents/python/competitor_intel agents/python/keyword_opportunities.json blog/ assets/og/
+          if git diff --cached --quiet; then
+            echo "No changes to commit"
+            exit 0
+          fi
+          scripts/assert_no_conflict_markers.sh || exit 1
+          git commit -m "feat: weekly competitor report $(date -u '+%Y-%m-%d')"
+          for attempt in 1 2 3 4 5; do
+            git push && break
+            [ "$attempt" -eq 5 ] && exit 1
+            sleep 5
+            git fetch origin main
+            git merge --no-edit origin/main || true
+            python3 scripts/resolve_json_conflicts.py
+            python3 agents/python/merge_posts.py
+            git add -A
+            scripts/assert_no_conflict_markers.sh || exit 1
+            git commit -m "feat: weekly competitor report (merged)" --allow-empty
+          done

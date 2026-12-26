@@ -86,6 +86,8 @@ jobs:
           python3 gen_more_reviews.py
           python3 generate_country_pages.py
           python3 gen_best_betting_pages.py
+          python3 gen_html_sitemap.py
+          python3 gen_sitemap.py
           echo "exit_code=$?" >> "$GITHUB_OUTPUT"
           exit 0
 

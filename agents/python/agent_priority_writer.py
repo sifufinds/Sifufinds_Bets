@@ -302,6 +302,8 @@ REAL BOOKMAKER DATA (use exactly, never invent — these are the only bookmakers
 
 {serp_block}
 
+TOPICS THE PAGES RANKING FOR THIS KEYWORD COVER (cover each one the real data above supports, in your own words; skip any it does not): {', '.join(item.get("competitor_topics", [])) or "none recorded"}
+
 Write the guide now, following every rule in the system prompt exactly."""
 
     try:

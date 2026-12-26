@@ -425,6 +425,7 @@ def generate_page(code, c):
 
   <div class="mc" id="mcount"></div>
   <div id="bk-cards">{prerender_bookmakers.bookmaker_cards_html(code)}</div>
+  {prerender_bookmakers.comparison_table_html(code, name)}
 
   <!-- Payment Methods -->
   <div class="cbox2">
@@ -809,6 +810,7 @@ def generate_emerging_page(code, c):
 
   <div class="mc" id="mcount"></div>
   <div id="bk-cards">{prerender_bookmakers.bookmaker_cards_html(code)}</div>
+  {prerender_bookmakers.comparison_table_html(code, name)}
 
   <!-- Payment Methods -->
   <div class="cbox2">

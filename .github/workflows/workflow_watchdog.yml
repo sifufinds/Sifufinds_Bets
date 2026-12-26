@@ -24,6 +24,7 @@ on:
       - "RapidWombat Pull — daily content-automation articles"
       - "SEO Backlink Outreach — Hourly"
       - "SERP Monitor — track rank position over time"
+      - "Competitor Spy — weekly"
       - "SifuFinds Predictions — Automatic Gameweek Posts"
       - "SEO — Update sitemap lastmod after blog publish"
       - "Site Doctor — 24/7 auto-heal sifufinds.com"
@@ -84,6 +85,7 @@ jobs:
             "SEO Backlink Outreach — Hourly")                                             WF=seo_backlinks.yml ;;
             "SEO — Update sitemap"*)                                                      WF=seo_sitemap.yml ;;
             "SERP Monitor"*)                                                              WF=agent_serp_monitor.yml ;;
+            "Competitor Spy"*)                                                            WF=competitor_spy.yml ;;
             "Site Doctor"*)                                                               WF=site_doctor.yml ;;
             "Site Monitor"*)                                                              WF=site_monitor.yml ;;
             "Telegram Channel Growth"*)                                                   WF=telegram_growth.yml ;;
