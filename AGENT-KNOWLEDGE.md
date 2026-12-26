@@ -2072,3 +2072,7 @@ While following up on the blog-pipeline work above (checking whether the 3-5 pos
 - NG uses the Lagos State (LSLGA) list with per-operator end dates; TZ uses the Gaming Board online sports betting list. Both in data/licence_register.json and LICENCE_REGISTER in shared.js; re-check by 2027-03-01.
 - Kenya: official GRA page only shows 2025/26 (expired); the 2026/27 list is only reported by news sites, so KE stays unverified.
 - lslga.org, gamingboard.go.tz and gra.go.ke pages are readable through r.jina.ai.
+
+## 2026-12-26: DB Bet rollout widened (Market Intelligence)
+
+- Owner instruction supersedes the 2026-12-25 five-country limit: DB Bet is listed in all 28 countries that have bookmaker listings, and in the header bar. Not listed in DZ, LY, MR, SO, TN (restricted; the site states it lists no operator there).
