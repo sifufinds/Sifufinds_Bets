@@ -2067,3 +2067,8 @@ While following up on the blog-pipeline work above (checking whether the 3-5 pos
 - `data/ad_placements.json` entries can now carry `images` (728x90 files under `assets/ads/`, one picked per view). The top slot is shared equally between advertisers, so Mostbet (hero or banner) and 1xBet split GH/KE/TZ.
 - Owner confirmed: 1xBet's code is SIFUKAI. 1BONUSNG replaced site-wide.
 - The `~/Desktop` working copy can be far behind GitHub and very slow for git (iCloud, low disk). Check `origin/main` first; a shallow clone outside iCloud is the fast way to work.
+
+## 2026-12-25: Lagos and Tanzania licence lists added
+- NG uses the Lagos State (LSLGA) list with per-operator end dates; TZ uses the Gaming Board online sports betting list. Both in data/licence_register.json and LICENCE_REGISTER in shared.js; re-check by 2027-03-01.
+- Kenya: official GRA page only shows 2025/26 (expired); the 2026/27 list is only reported by news sites, so KE stays unverified.
+- lslga.org, gamingboard.go.tz and gra.go.ke pages are readable through r.jina.ai.
