@@ -102,7 +102,7 @@ const BOOKS={
 NG:[
 {abbr:'WWB',bg:'#000000',tc:'#C6FF00',name:'WinWinBet Nigeria',url:'https://refpa49781.com/L?tag=d_6330538m_126158c_&site=6330538&ad=126158',tag:'Sports & Casino – Your Game. Your Moment.',off:'Welcome offer – use promo code SIFUKAI',top:'Code SIFUKAI',stars:4,min:'Varies',instant:false,cashout:false,stream:false,sports:30,lic:'Curaçao licence reported by third-party reviews; not independently verified',nodep:false,badge:'new',terms:'Promo code SIFUKAI. Bonus amount, wagering, minimum deposit and eligibility terms apply and vary by country, so confirm them on the official site before depositing. T&Cs. 18+.',pms:[]},
 {abbr:'22',bg:'#024147',tc:'#fff',name:'22Bet Nigeria',url:'https://che.fluxbrox.com/redirect.aspx?pid=191766&lpid=224&bid=1484',tag:'100% Bonus – Reliable Payouts',off:'100% First Deposit Bonus – Up to ₦207,500',top:'₦207,500',stars:4,min:'₦100',instant:true,cashout:true,stream:false,sports:35,lic:'NLRC Licensed',nodep:false,badge:'',terms:'Code BNSNG. 100% match up to ₦207,500. Wager x5. Min odds 1.40. 30 days. T&Cs. 18+.',pms:['OPay','Bank Transfer','Visa','Mastercard','MTN MoMo']},
-{abbr:'1X',bg:'#276AA5',tc:'#fff',name:'1xBet Nigeria',url:'https://reffpa.com/L?tag=d_5969542m_1599c_&site=5969542&ad=1599',tag:'Highest Welcome Bonus in Nigeria',off:'300% First Deposit Bonus – Up to ₦1,200,000',top:'₦1,200,000',stars:4,min:'₦100',instant:true,cashout:true,stream:true,sports:50,lic:'NLRC Licensed',nodep:false,badge:'hot',terms:'Code 1BONUSNG. 300% on first deposit up to ₦1,200,000. Wager x5 accumulators at min odds 1.40. 30 days. T&Cs. 18+.',pms:['OPay','PalmPay','Bank Transfer','Visa','Mastercard','MTN MoMo']},
+{abbr:'1X',bg:'#276AA5',tc:'#fff',name:'1xBet Nigeria',url:'https://reffpa.com/L?tag=d_5969542m_1599c_&site=5969542&ad=1599',tag:'Highest Welcome Bonus in Nigeria',off:'300% First Deposit Bonus – Up to ₦1,200,000',top:'₦1,200,000',stars:4,min:'₦100',instant:true,cashout:true,stream:true,sports:50,lic:'NLRC Licensed',nodep:false,badge:'hot',terms:'Code SIFUKAI. 300% on first deposit up to ₦1,200,000. Wager x5 accumulators at min odds 1.40. 30 days. T&Cs. 18+.',pms:['OPay','PalmPay','Bank Transfer','Visa','Mastercard','MTN MoMo']},
 {abbr:'MB',bg:'#212121',tc:'#fff',name:'Melbet Nigeria',url:'https://refpa3665.com/L?tag=d_6242359m_2170c_&site=6242359&ad=2170',tag:'200% Bonus – 150+ Sports Markets',off:'200% First Deposit Bonus – Up to ₦480,000',top:'₦480,000',stars:4,min:'₦100',instant:true,cashout:false,stream:true,sports:150,lic:'NLRC Licensed',nodep:false,badge:'',terms:'Code SIFUKAI. 200% match up to ₦480,000. Wager x5 at min odds 1.40. 30 days. T&Cs. 18+.',pms:['OPay','Bank Transfer','Visa','Mastercard','MTN MoMo']},
 {abbr:'BN',bg:'#009277',tc:'#fff',name:'BetWinner Nigeria',url:'https://bwredir.com/1Lvf?p=%2Fregistration%2F',tag:'200% Bonus – Easy 5x Wagering',off:'200% First Deposit Bonus – Up to ₦130,000',top:'₦130,000',stars:3,min:'₦400',instant:false,cashout:true,stream:true,sports:40,lic:'NLRC Licensed',nodep:false,badge:'',terms:'Code WBONUS1. 200% up to ₦130,000. Wager x5 accumulators at min odds 1.40. 30 days. T&Cs. 18+.',pms:['Bank Transfer','Visa','Mastercard','MTN MoMo','OPay']},
 {abbr:'PP',bg:'#172BE2',tc:'#fff',name:'Paripesa Nigeria',url:'https://combodef.com/L?tag=d_2350859m_45569c_&site=2350859&ad=45569',tag:'200% Bonus – 50+ Sports Markets',off:'200% First Deposit Bonus – Up to ₦200,000',top:'₦200,000',stars:4,min:'₦100',instant:true,cashout:true,stream:true,sports:50,lic:'NLRC Licensed',nodep:false,badge:'new',terms:'200% match on first deposit up to ₦200,000. Wager x5 at min odds 1.40. 30 days. T&Cs. 18+.',pms:['OPay','PalmPay','Bank Transfer','Visa','Mastercard']},
@@ -1450,8 +1450,21 @@ function _heroNode(a){
   <div class="sf-hero-art" aria-hidden="true"><span class="sf-hero-big">${_esc(a.hero_big||'')}</span><span class="sf-hero-biglbl">${_esc(a.hero_big_label||'BONUS')}</span><span class="sf-hero-ball">⚽</span></div>`;
   return el;
 }
+function _imageAdNode(a,slot){
+  const el=document.createElement('aside');
+  el.className='sf-ad-img sf-ad-img-'+slot;
+  el.setAttribute('aria-label','Sponsored advertisement');
+  // Height matches the space shared.css reserves for the top banner (no layout shift).
+  const tall=window.matchMedia('(max-width:760px)').matches?100:90;
+  el.style.cssText=`width:100%;max-width:616px;height:${tall}px;margin:10px auto;text-align:center;display:flex;flex-direction:column;justify-content:center`;
+  const imgs=a.images.filter(i=>/^assets\/[\w./-]+$/.test(i));
+  const src=new URL('../'+imgs[Math.floor(Math.random()*imgs.length)],_AD_SCRIPT_SRC).href;
+  el.innerHTML=`<a href="${_esc(a.url)}" target="_blank" rel="noopener noreferrer sponsored"><img src="${_esc(src)}" alt="${_esc(a.image_alt||a.headline)}" width="728" height="90" style="display:block;width:100%;height:auto;border-radius:8px"></a><span style="display:block;font-size:10px;line-height:14px;opacity:.75">Sponsored · 18+ · BeGambleAware.org · Gamble responsibly · T&amp;Cs apply</span>`;
+  return el;
+}
 function _adNode(a,slot){
   if(slot==='hero_banner')return _heroNode(a);
+  if(a.images&&a.images.length)return _imageAdNode(a,slot);
   const el=document.createElement('aside');
   el.className='sf-ad sf-ad-'+slot;
   el.setAttribute('aria-label','Sponsored advertisement');
@@ -1473,8 +1486,12 @@ function renderAds(){
     const house={advertiser:'Your brand here.',headline:'Reach African bettors on SifuFinds.',cta:'Advertise with us',url:new URL('../advertise/',_AD_SCRIPT_SRC).href,bg:'#12263f',tc:'#fff',house:true};
     const pick=slot=>{const l=all.filter(a=>_adActive(a,cty,slot));return l.length?l[Math.floor(Math.random()*l.length)]:house;};
     const heroAd=all.filter(a=>_adActive(a,cty,'hero_banner'));
-    const hero=heroAd.length?heroAd[Math.floor(Math.random()*heroAd.length)]:null;
-    const banner=hero||pick('page_banner');
+    // Top slot: advertisers share it equally. A hero ad competes with page
+    // banners from other advertisers, one entry per advertiser.
+    const rivals=all.filter(a=>_adActive(a,cty,'page_banner')&&!heroAd.some(h=>h.advertiser===a.advertiser));
+    const top=heroAd.concat(rivals);
+    const banner=top.length?top[Math.floor(Math.random()*top.length)]:house;
+    const hero=heroAd.includes(banner);
     if(banner&&!document.getElementById('sf-ad-banner')){
       const el=_adNode(banner,hero?'hero_banner':'page_banner');el.id='sf-ad-banner';
       // Directly under the header: after the Featured bar if the page has one,

@@ -125,7 +125,7 @@ BRANDS: list[dict] = [
         "welcome": "300% First Deposit Bonus – Up to ₦1,200,000 (Nigeria) / 200% up to KSh 20,000 (Kenya)",
         "bonus_top": "300% first deposit match (Nigeria)",
         "acca_boost": None,
-        "promo_code": "1BONUSNG",
+        "promo_code": "SIFUKAI",
         "stars": 4,
         "min_deposit": "₦100",
         "min_stake": "₦20",

@@ -2062,3 +2062,8 @@ While following up on the blog-pipeline work above (checking whether the 3-5 pos
 - Project `.venv` imports time out from iCloud; use `/usr/bin/python3` for stdlib-only work.
 - In-body masked affiliate links now get `rel="sponsored"` via `mark_sponsored_links()`.
 - Per-post tracking: `sifufinds.com/mostbet/post1..3` -> `omxbjm.com/ct7U/0/post1..3`.
+
+### 2026-12-25: 1xBet image banners and SIFUKAI code
+- `data/ad_placements.json` entries can now carry `images` (728x90 files under `assets/ads/`, one picked per view). The top slot is shared equally between advertisers, so Mostbet (hero or banner) and 1xBet split GH/KE/TZ.
+- Owner confirmed: 1xBet's code is SIFUKAI. 1BONUSNG replaced site-wide.
+- The `~/Desktop` working copy can be far behind GitHub and very slow for git (iCloud, low disk). Check `origin/main` first; a shallow clone outside iCloud is the fast way to work.

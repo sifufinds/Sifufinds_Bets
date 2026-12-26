@@ -141,7 +141,7 @@ BOOKMAKERS = [
         'hero_color2': '#C62828',
         'bonus': 'Up to ₦1,200,000 / KSh 65,000 / R4,500 Welcome Bonus (300%)',
         'bonus_desc': '300% first deposit bonus — highest in Africa. Available in 21 African countries. M-Pesa, MTN MoMo, OPay accepted.',
-        'bonus_code': 'Use code 1BONUSNG (Nigeria) or 1BONUSKE (Kenya)',
+        'bonus_code': 'Use code SIFUKAI (Nigeria) or 1BONUSKE (Kenya)',
         'acca_boost': 'Up to 40% ACCA Express Boost',
         'min_deposit': '₦100 / KSh 50 / GH₵1',
         'min_withdrawal': '₦200',
@@ -168,7 +168,7 @@ BOOKMAKERS = [
         ],
         'faqs': [
             {'q': 'Is 1xBet licensed in Africa?', 'a': '1xBet holds an NLRC licence in Nigeria. In other African markets, it operates under a Curacao eGaming licence. Always verify local regulations before betting. In Nigeria, 1xBet operates here; confirm its current licence on the register of the regulator.'},
-            {'q': 'What is the 1xBet bonus in Nigeria?', 'a': '1xBet Nigeria offers a 300% first deposit bonus up to ₦1,200,000 with code 1BONUSNG. You must wager the bonus amount x5 on accumulators at minimum odds 1.40 within 30 days to withdraw.'},
+            {'q': 'What is the 1xBet bonus in Nigeria?', 'a': '1xBet Nigeria offers a 300% first deposit bonus up to ₦1,200,000 with code SIFUKAI. You must wager the bonus amount x5 on accumulators at minimum odds 1.40 within 30 days to withdraw.'},
             {'q': 'Can I use M-Pesa to deposit on 1xBet in Kenya?', 'a': 'Yes. 1xBet Kenya accepts M-Pesa deposits. Go to Deposit → M-Pesa → enter your Safaricom number and amount → confirm with PIN. Minimum deposit is KSh 50. Withdrawals to M-Pesa process in 5–30 minutes.'},
             {'q': 'Which African countries does 1xBet cover?', 'a': '1xBet is available in all 21 African countries covered by SifuFinds: Nigeria, Kenya, Ghana, South Africa, Tanzania, Uganda, Zambia, Ethiopia, Ivory Coast, Cameroon, Senegal, Rwanda, Zimbabwe, Malawi, Mozambique, Angola, DR Congo, Botswana, Namibia, Egypt, and Morocco.'},
         ],
@@ -494,7 +494,7 @@ def make_html(bk):
 
 <div class="page-modal-bg" id="page-modal"><div class="page-modal"><button class="page-modal-close" onclick="closePage()">×</button><div class="pm" id="page-content"></div></div></div>
 
-<script src="../../assets/shared.js?v=49"></script>
+<script src="../../assets/shared.js?v=50"></script>
 <script>
 const SITE={{home:'../../',tips:'../../tips/',casino:'../../casino/',odds:'../../odds/',countries:'../../countries/'}};
 const _BK_CTY='{compare_cty}';

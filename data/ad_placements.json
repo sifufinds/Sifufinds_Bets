@@ -17,7 +17,8 @@
     "logo_abbr": "Optional 2-4 letter badge shown in the banner",
     "slots": "Any of page_banner (728x90), hero_banner (large, replaces page_banner on matching pages), blog_inline, blog_sidebar",
     "pages": "Optional path prefixes, e.g. ['/'] for homepage only",
-    "hero_*": "hero_title, hero_sub, hero_big, hero_big_label, bg2, bg3, logo_key (a key in BRAND_DOMAINS, e.g. MST) for hero_banner ads"
+    "hero_*": "hero_title, hero_sub, hero_big, hero_big_label, bg2, bg3, logo_key (a key in BRAND_DOMAINS, e.g. MST) for hero_banner ads",
+    "images": "Optional list of 728x90 creatives under assets/ (one picked at random per page view); renders an image banner instead of the text banner. image_alt describes it."
   },
   "placements": [
     {
@@ -78,6 +79,59 @@
       "starts_at": null,
       "ends_at": "2027-03-07T23:59:59Z",
       "criteria_note": "Paid advertising placement. Mostbet pays SifuFinds a listing fee for this banner; it is not an editorial recommendation or ranking.",
+      "age_restricted": true
+    },
+    {
+      "id": "ad-003",
+      "advertiser": "1xBet",
+      "headline": "Play and win with promo code SIFUKAI",
+      "cta": "Bet now",
+      "url": "https://sifufinds.com/1xbet",
+      "images": [
+        "assets/ads/1xbet-sifukai-balls-728x90.webp",
+        "assets/ads/1xbet-sifukai-players-728x90.webp"
+      ],
+      "image_alt": "1xBet: play and win. Promo code SIFUKAI",
+      "bg": "#0A2A6B",
+      "tc": "#ffffff",
+      "countries": [
+        "NG",
+        "KE",
+        "GH",
+        "ZA",
+        "TZ",
+        "UG",
+        "ZM",
+        "ET",
+        "CI",
+        "CM",
+        "SN",
+        "RW",
+        "ZW",
+        "MW",
+        "MZ",
+        "AO",
+        "CD",
+        "BW",
+        "NA",
+        "EG",
+        "MA",
+        "SL",
+        "LR",
+        "BJ",
+        "BF",
+        "GM",
+        "TG",
+        "CG"
+      ],
+      "slots": [
+        "page_banner"
+      ],
+      "sponsored": true,
+      "listing_fee": null,
+      "starts_at": null,
+      "ends_at": "2027-12-31T23:59:59Z",
+      "criteria_note": "Affiliate advertising banner supplied by 1xBet; SifuFinds may earn commission. Not an editorial recommendation or ranking.",
       "age_restricted": true
     }
   ]
