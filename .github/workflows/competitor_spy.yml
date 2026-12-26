@@ -48,6 +48,18 @@ jobs:
           python test_competitor_spy.py
           python agent_competitor_spy.py
 
+      # Saved first, so a failing page gate never throws away the research.
+      - name: Save the report and keyword queue
+        run: |
+          git config --local user.email "competitor-spy@sifufinds.com"
+          git config --local user.name "SifuFinds Competitor Spy"
+          git add agents/python/competitor_intel/report-*.md agents/python/competitor_intel/latest.json agents/python/keyword_opportunities.json
+          git diff --cached --quiet && exit 0
+          git commit -m "chore: competitor report $(date -u '+%Y-%m-%d')"
+          git stash push --include-untracked
+          git pull --rebase origin main && git push
+          git stash pop
+
       - name: Rebuild pages for refreshed guides
         id: rebuild
         run: |

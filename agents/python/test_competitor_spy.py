@@ -55,6 +55,15 @@ class RefreshTests(unittest.TestCase):
         self.assertTrue(refresh.validate_addition(self._text("A guaranteed win."), self.FACTS))
         self.assertTrue(refresh.validate_addition(self._text("[x](/y)"), self.FACTS))
 
+    def test_list_numbering_is_not_an_invented_number(self):
+        steps = "\n1. one\n2. two\n3. three"
+        self.assertEqual(refresh.validate_addition(self._text(steps), self.FACTS), [])
+
+    def test_ignores_match_previews(self):
+        posts = [{"title": "Kenya betting: sites to watch for the best tie", "slug": "preview"}]
+        finding = {"keyword": "best betting sites Kenya 2026", "country": "Kenya"}
+        self.assertIsNone(refresh.find_guide(finding, posts))
+
     def test_inserts_before_faq(self):
         body = "## Intro\n\ntext\n\n## FAQ\n\n### Q?\n\nA."
         out = refresh.insert_before_faq(body, "## New\n\nmore")

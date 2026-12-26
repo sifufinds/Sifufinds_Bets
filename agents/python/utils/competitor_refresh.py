@@ -40,6 +40,7 @@ to check the regulator's register. If the data cannot support a topic, leave tha
 
 
 def _numbers(text: str) -> set[str]:
+    text = re.sub(r"^\s*\d{1,2}[.)]\s", "", text, flags=re.M)  # list numbering is not a fact
     return {n.replace(",", "").rstrip(".") for n in re.findall(r"\d[\d,.]*", text)}
 
 
@@ -75,10 +76,10 @@ def find_guide(finding: dict, posts: list[dict]) -> dict | None:
     country = finding["country"].lower()
     for phrase in ("best betting sites", "best betting bonus", "safest betting apps"):
         if phrase in keyword:
-            words = [*country.split(), *phrase.split()]
             for post in posts:
                 haystack = f"{post.get('title', '')} {post.get('slug', '')}".lower().replace("-", " ")
-                if all(w in haystack for w in words):
+                # The phrase must appear as a phrase, or match previews qualify.
+                if country in haystack and phrase in haystack:
                     return post
     return None
 
