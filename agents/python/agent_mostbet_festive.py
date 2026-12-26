@@ -59,6 +59,8 @@ _LINK_LINE = re.compile(r"^👉 .*?(https://sifufinds\.com/\S+)$", re.M)
 
 
 MAX_WAIT = int(5.5 * 3600)
+ATTEMPTS = 3
+RETRY_WAIT = 5 * 60
 
 
 def next_slot(slot, now=None):
@@ -140,10 +142,10 @@ def run(slot, dry_run=False):
     if dt.datetime.now(dt.timezone.utc) >= last:
         print("Slot is over; nothing sent.")
         return 0
-    for name, sender in SENDERS.items():
-        if sent.get(name):
-            continue
-        for attempt in (1, 2):
+    for attempt in range(1, ATTEMPTS + 1):
+        for name, sender in SENDERS.items():
+            if sent.get(name):
+                continue
             try:
                 ok = sender(number, opening)
             except Exception as e:  # one platform must never stop the others
@@ -153,9 +155,14 @@ def run(slot, dry_run=False):
                 sent[name] = True
                 STATE.write_text(json.dumps(sent))
                 print(f"Sent to {name}.")
-                break
-            if attempt == 1:
-                time.sleep(120)
+            else:
+                print(f"{name}: attempt {attempt} of {ATTEMPTS} failed.")
+        if all(sent.get(n) for n in SENDERS) or attempt == ATTEMPTS:
+            break
+        time.sleep(RETRY_WAIT)
+        if dt.datetime.now(dt.timezone.utc) >= last:
+            print("Slot is over; no more retries.")
+            break
     return 0 if all(sent.get(n) for n in SENDERS) else 1
 
 
