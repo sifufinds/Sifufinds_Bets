@@ -1,19 +1,13 @@
 {
   "date": "2026-12-26",
-  "total": 202,
+  "total": 201,
   "by_severity": {
     "CRITICAL": 0,
-    "HIGH": 2,
+    "HIGH": 1,
     "MEDIUM": 199,
     "INFO": 1
   },
   "issues": [
-    {
-      "severity": "HIGH",
-      "check": "title_length",
-      "page": "ex-bafana-star-manqoba-zim-betting-tips-south-africa",
-      "detail": "Title 66 chars (max 60): 'Ex-Bafana Star Betting Tips: Manqoba Zim & SA Bookmaker Comparison'"
-    },
     {
       "severity": "HIGH",
       "check": "title_length",
