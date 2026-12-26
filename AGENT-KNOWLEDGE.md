@@ -2076,3 +2076,8 @@ While following up on the blog-pipeline work above (checking whether the 3-5 pos
 ## 2026-12-26: DB Bet rollout widened (Market Intelligence)
 
 - Owner instruction supersedes the 2026-12-25 five-country limit: DB Bet is listed in all 28 countries that have bookmaker listings, and in the header bar. Not listed in DZ, LY, MR, SO, TN (restricted; the site states it lists no operator there).
+
+## 2026-12-25: error page and broken-link audit
+- All 3,345 sitemap URLs returned 200 and every historically deleted page redirected; no broken internal links found. GA4 404 views are therefore likely external addresses or bots (needs GA4 access).
+- assets/404.html now links the visitor's country page and shows three bookmaker cards.
+- Do not check thousands of live URLs in one run: the Hostinger CDN then returns 403 to that computer for a while. Check against repo files instead.
