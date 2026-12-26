@@ -3,22 +3,22 @@
   "total": 202,
   "by_severity": {
     "CRITICAL": 0,
-    "HIGH": 1,
-    "MEDIUM": 200,
+    "HIGH": 2,
+    "MEDIUM": 199,
     "INFO": 1
   },
   "issues": [
     {
       "severity": "HIGH",
       "check": "title_length",
-      "page": "coupe-caf-tous-les-resultats-de-ce-samedi-betting-tips-senegal",
-      "detail": "Title too short (5 chars)"
+      "page": "ex-bafana-star-manqoba-zim-betting-tips-south-africa",
+      "detail": "Title 66 chars (max 60): 'Ex-Bafana Star Betting Tips: Manqoba Zim & SA Bookmaker Comparison'"
     },
     {
-      "severity": "MEDIUM",
-      "check": "potential_duplicate",
-      "page": "uganda-afcon-2027-betting-tips-mozambique",
-      "detail": "High title overlap (5 meaningful tokens) with 'uganda-afcon-2027-betting-tips-halal' \u2014 consider noindex"
+      "severity": "HIGH",
+      "check": "title_length",
+      "page": "coupe-caf-tous-les-resultats-de-ce-samedi-betting-tips-senegal",
+      "detail": "Title too short (5 chars)"
     },
     {
       "severity": "MEDIUM",
