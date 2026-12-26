@@ -2081,3 +2081,8 @@ While following up on the blog-pipeline work above (checking whether the 3-5 pos
 - All 3,345 sitemap URLs returned 200 and every historically deleted page redirected; no broken internal links found. GA4 404 views are therefore likely external addresses or bots (needs GA4 access).
 - assets/404.html now links the visitor's country page and shows three bookmaker cards.
 - Do not check thousands of live URLs in one run: the Hostinger CDN then returns 403 to that computer for a while. Check against repo files instead.
+
+## 2026-12-26: repeated unsupported FAQ answers and review claims
+- 76 posts carried the same FAQ pair ("1xBet consistently offers the highest odds", "OPay and PalmPay are fastest"). Replaced in blog/posts.json and pages rebuilt.
+- SportPesa, Betpawa and 22Bet reviews: removed untested star ratings, instant-withdrawal claims and the seven-country licence claim.
+- GSC hides nearly all queries at this traffic level, so query-level optimisation is not yet possible.

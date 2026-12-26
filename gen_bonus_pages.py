@@ -62,7 +62,7 @@ PAGES = [
     {
         'slug': 'free-bet',
         'title': 'Best Free Bet Offers in Africa 2026 | Free Sports Betting | SifuFinds',
-        'desc': 'Best free bet offers at licensed African bookmakers 2026. Claim free bets in Nigeria, Kenya, South Africa, Ghana and more. No deposit and deposit free bets compared. 18+.',
+        'desc': 'Best free bet offers at African bookmakers 2026. Claim free bets in Nigeria, Kenya, South Africa, Ghana and more. No deposit and deposit free bets compared. 18+.',
         'keywords': 'free bet Africa, free bet Nigeria 2026, free bet Kenya bookmakers, free sports bet South Africa, free bet offer Ghana, free bet no deposit Africa, free bets African bookmakers 2026',
         'og_title': 'Best Free Bet Offers Africa 2026 | SifuFinds',
         'h1': 'Best Free Bet Offers in Africa &middot; 2026',
@@ -75,7 +75,7 @@ PAGES = [
             ('Do free bets expire?', "Yes. Most free bets expire within 7 days of being credited. Always check the T&Cs. In Nigeria: free bets from Bet9ja typically expire within 7 days. In Kenya: Sportpesa free bets typically expire within 72 hours. The comparison above shows current expiry terms for each bookmaker."),
         ],
         'schema_name': 'Best Free Bet Offers in Africa 2026',
-        'schema_desc': 'Best free bet offers at licensed African bookmakers in Nigeria, Kenya, South Africa and 20 more countries. No deposit and deposit free bets compared.',
+        'schema_desc': 'Best free bet offers at African bookmakers in Nigeria, Kenya, South Africa and 20 more countries. No deposit and deposit free bets compared.',
         'canonical_path': 'bonuses/free-bet',
         'breadcrumb_name': 'Free Bets',
         'icon': '🎟',
