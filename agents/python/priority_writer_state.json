@@ -3855,31 +3855,39 @@
     "Maroc le derby de Casablanca décidé dans les betting tips Ethiopia": {
       "slug": "maroc-derby-casablanca-betting-tips-ethiopia",
       "posted_at": "2026-12-26T17:13:46.876267+00:00"
+    },
+    "Maroc le derby de Casablanca décidé dans les betting tips Ivory Coast": {
+      "slug": "maroc-le-derby-de-casablanca-decide-dans-les-betting-tips-ivory-coast",
+      "posted_at": "2026-12-26T19:19:16.782638+00:00"
+    },
+    "Maroc le derby de Casablanca décidé dans les betting tips Senegal": {
+      "slug": "maroc-le-derby-de-casablanca-decide-dans-les-betting-tips-senegal",
+      "posted_at": "2026-12-26T19:31:53.463470+00:00"
     }
   },
   "last_run": {
-    "checked_at": "2026-12-26T17:13:51.524409+00:00",
-    "candidates_available": 210,
+    "checked_at": "2026-12-26T19:31:59.668591+00:00",
+    "candidates_available": 207,
     "attempted": 3,
-    "written": 3,
+    "written": 2,
     "attempts": [
       {
-        "keyword": "Maroc le derby de Casablanca décidé dans les betting tips Uganda",
-        "country": "Uganda",
+        "keyword": "Maroc le derby de Casablanca décidé dans les betting tips Ivory Coast",
+        "country": "Ivory Coast",
         "result": "written",
-        "slug": "maroc-derby-casablanca-betting-tips-uganda"
+        "slug": "maroc-le-derby-de-casablanca-decide-dans-les-betting-tips-ivory-coast"
       },
       {
-        "keyword": "Maroc le derby de Casablanca décidé dans les betting tips Zambia",
-        "country": "Zambia",
-        "result": "written",
-        "slug": "zambia-vs-morocco-can-2025-betting-tips"
+        "keyword": "Maroc le derby de Casablanca décidé dans les betting tips Cameroon",
+        "country": "Cameroon",
+        "result": "failed",
+        "reason": "json_parse_error: Invalid control character at: line 3 column 540 (char 622)"
       },
       {
-        "keyword": "Maroc le derby de Casablanca décidé dans les betting tips Ethiopia",
-        "country": "Ethiopia",
+        "keyword": "Maroc le derby de Casablanca décidé dans les betting tips Senegal",
+        "country": "Senegal",
         "result": "written",
-        "slug": "maroc-derby-casablanca-betting-tips-ethiopia"
+        "slug": "maroc-le-derby-de-casablanca-decide-dans-les-betting-tips-senegal"
       }
     ]
   }
