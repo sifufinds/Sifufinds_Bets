@@ -1,18 +1,54 @@
 {
   "date": "2026-12-26",
-  "total": 201,
+  "total": 207,
   "by_severity": {
     "CRITICAL": 0,
-    "HIGH": 1,
-    "MEDIUM": 199,
+    "HIGH": 6,
+    "MEDIUM": 200,
     "INFO": 1
   },
   "issues": [
     {
       "severity": "HIGH",
       "check": "title_length",
+      "page": "maroc-derby-casablanca-betting-tips-cameroun",
+      "detail": "Title 86 chars (max 60): 'Maroc le derby de Casablanca\\u202f: meilleurs paris et offres pour les pari'"
+    },
+    {
+      "severity": "HIGH",
+      "check": "title_length",
+      "page": "maroc-derby-casablanca-betting-tips-zimbabwe",
+      "detail": "Title 62 chars (max 60): 'Maroc le derby de Casablanca betting tips for Zimbabwe bettors'"
+    },
+    {
+      "severity": "HIGH",
+      "check": "title_length",
+      "page": "maroc-le-derby-de-casablanca-decide-dans-les-betting-tips-mozambique",
+      "detail": "Title 93 chars (max 60): 'Maroc le derby de Casablanca d\u00e9cid\u00e9 dans les betting tips Mozambique \u2013'"
+    },
+    {
+      "severity": "HIGH",
+      "check": "title_length",
       "page": "coupe-caf-tous-les-resultats-de-ce-samedi-betting-tips-senegal",
       "detail": "Title too short (5 chars)"
+    },
+    {
+      "severity": "HIGH",
+      "check": "meta_desc_length",
+      "page": "maroc-derby-casablanca-betting-tips-cameroun",
+      "detail": "Excerpt 177 chars (max 155)"
+    },
+    {
+      "severity": "HIGH",
+      "check": "meta_desc_length",
+      "page": "maroc-le-derby-de-casablanca-decide-dans-les-betting-tips-mozambique",
+      "detail": "Excerpt 190 chars (max 155)"
+    },
+    {
+      "severity": "MEDIUM",
+      "check": "potential_duplicate",
+      "page": "maroc-le-derby-de-casablanca-decide-dans-les-betting-tips-senegal",
+      "detail": "High title overlap (5 meaningful tokens) with 'maroc-le-derby-de-casablanca-decide-dans-les-betting-tips-ivory-coast' \u2014 consider noindex"
     },
     {
       "severity": "MEDIUM",
