@@ -3777,17 +3777,11 @@
     }
   },
   "last_run": {
-    "checked_at": "2026-12-26T01:41:08.988804+00:00",
-    "candidates_available": 186,
+    "checked_at": "2026-12-26T03:40:47.899296+00:00",
+    "candidates_available": 185,
     "attempted": 3,
-    "written": 1,
+    "written": 0,
     "attempts": [
-      {
-        "keyword": "Uganda AFCON 2027 - Uganda Urged Tap Halal betting tips Zimbabwe",
-        "country": "Zimbabwe",
-        "result": "written",
-        "slug": "uganda-afcon-2027-halal-betting-tips-zimbabwe"
-      },
       {
         "keyword": "U.S. sports Where all 50 states stand online betting tips Benin",
         "country": "Benin",
@@ -3797,6 +3791,12 @@
       {
         "keyword": "Uganda AFCON 2027 - Uganda Urged Tap Halal betting tips Burkina Faso",
         "country": "Burkina Faso",
+        "result": "failed",
+        "reason": "unknown_country_code"
+      },
+      {
+        "keyword": "Uganda AFCON 2027 - Uganda Urged Tap Halal betting tips Gambia",
+        "country": "Gambia",
         "result": "failed",
         "reason": "unknown_country_code"
       }
