@@ -1,10 +1,10 @@
 {
   "date": "2026-12-27",
-  "total": 207,
+  "total": 216,
   "by_severity": {
     "CRITICAL": 0,
     "HIGH": 1,
-    "MEDIUM": 205,
+    "MEDIUM": 214,
     "INFO": 1
   },
   "issues": [
@@ -13,6 +13,60 @@
       "check": "title_length",
       "page": "coupe-caf-tous-les-resultats-de-ce-samedi-betting-tips-senegal",
       "detail": "Title too short (5 chars)"
+    },
+    {
+      "severity": "MEDIUM",
+      "check": "potential_duplicate",
+      "page": "maroc-le-derby-de-casablanca-decide-dans-les-betting-tips-malawi",
+      "detail": "High title overlap (5 meaningful tokens) with 'maroc-le-derby-de-casablanca-decide-dans-les-betting-tips-liberia' \u2014 consider noindex"
+    },
+    {
+      "severity": "MEDIUM",
+      "check": "potential_duplicate",
+      "page": "maroc-le-derby-de-casablanca-decide-dans-les-betting-tips-malawi",
+      "detail": "High title overlap (5 meaningful tokens) with 'maroc-le-derby-de-casablanca-decide-dans-les-betting-tips-sierra-leone' \u2014 consider noindex"
+    },
+    {
+      "severity": "MEDIUM",
+      "check": "potential_duplicate",
+      "page": "maroc-le-derby-de-casablanca-decide-dans-les-betting-tips-malawi",
+      "detail": "High title overlap (5 meaningful tokens) with 'maroc-le-derby-de-casablanca-decide-dans-les-betting-tips-mozambique' \u2014 consider noindex"
+    },
+    {
+      "severity": "MEDIUM",
+      "check": "potential_duplicate",
+      "page": "maroc-le-derby-de-casablanca-decide-dans-les-betting-tips-malawi",
+      "detail": "High title overlap (5 meaningful tokens) with 'maroc-le-derby-de-casablanca-decide-dans-les-betting-tips-senegal' \u2014 consider noindex"
+    },
+    {
+      "severity": "MEDIUM",
+      "check": "potential_duplicate",
+      "page": "maroc-le-derby-de-casablanca-decide-dans-les-betting-tips-malawi",
+      "detail": "High title overlap (5 meaningful tokens) with 'maroc-le-derby-de-casablanca-decide-dans-les-betting-tips-ivory-coast' \u2014 consider noindex"
+    },
+    {
+      "severity": "MEDIUM",
+      "check": "potential_duplicate",
+      "page": "maroc-le-derby-de-casablanca-decide-dans-les-betting-tips-liberia",
+      "detail": "High title overlap (5 meaningful tokens) with 'maroc-le-derby-de-casablanca-decide-dans-les-betting-tips-sierra-leone' \u2014 consider noindex"
+    },
+    {
+      "severity": "MEDIUM",
+      "check": "potential_duplicate",
+      "page": "maroc-le-derby-de-casablanca-decide-dans-les-betting-tips-liberia",
+      "detail": "High title overlap (5 meaningful tokens) with 'maroc-le-derby-de-casablanca-decide-dans-les-betting-tips-mozambique' \u2014 consider noindex"
+    },
+    {
+      "severity": "MEDIUM",
+      "check": "potential_duplicate",
+      "page": "maroc-le-derby-de-casablanca-decide-dans-les-betting-tips-liberia",
+      "detail": "High title overlap (5 meaningful tokens) with 'maroc-le-derby-de-casablanca-decide-dans-les-betting-tips-senegal' \u2014 consider noindex"
+    },
+    {
+      "severity": "MEDIUM",
+      "check": "potential_duplicate",
+      "page": "maroc-le-derby-de-casablanca-decide-dans-les-betting-tips-liberia",
+      "detail": "High title overlap (5 meaningful tokens) with 'maroc-le-derby-de-casablanca-decide-dans-les-betting-tips-ivory-coast' \u2014 consider noindex"
     },
     {
       "severity": "MEDIUM",
