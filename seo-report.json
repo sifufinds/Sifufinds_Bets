@@ -1,31 +1,13 @@
 {
-  "date": "2026-12-26",
+  "date": "2026-12-27",
   "total": 207,
   "by_severity": {
     "CRITICAL": 0,
-    "HIGH": 6,
-    "MEDIUM": 200,
+    "HIGH": 1,
+    "MEDIUM": 205,
     "INFO": 1
   },
   "issues": [
-    {
-      "severity": "HIGH",
-      "check": "title_length",
-      "page": "maroc-derby-casablanca-betting-tips-cameroun",
-      "detail": "Title 86 chars (max 60): 'Maroc le derby de Casablanca\\u202f: meilleurs paris et offres pour les pari'"
-    },
-    {
-      "severity": "HIGH",
-      "check": "title_length",
-      "page": "maroc-derby-casablanca-betting-tips-zimbabwe",
-      "detail": "Title 62 chars (max 60): 'Maroc le derby de Casablanca betting tips for Zimbabwe bettors'"
-    },
-    {
-      "severity": "HIGH",
-      "check": "title_length",
-      "page": "maroc-le-derby-de-casablanca-decide-dans-les-betting-tips-mozambique",
-      "detail": "Title 93 chars (max 60): 'Maroc le derby de Casablanca d\u00e9cid\u00e9 dans les betting tips Mozambique \u2013'"
-    },
     {
       "severity": "HIGH",
       "check": "title_length",
@@ -33,16 +15,34 @@
       "detail": "Title too short (5 chars)"
     },
     {
-      "severity": "HIGH",
-      "check": "meta_desc_length",
-      "page": "maroc-derby-casablanca-betting-tips-cameroun",
-      "detail": "Excerpt 177 chars (max 155)"
+      "severity": "MEDIUM",
+      "check": "potential_duplicate",
+      "page": "maroc-le-derby-de-casablanca-decide-dans-les-betting-tips-sierra-leone",
+      "detail": "High title overlap (5 meaningful tokens) with 'maroc-le-derby-de-casablanca-decide-dans-les-betting-tips-mozambique' \u2014 consider noindex"
     },
     {
-      "severity": "HIGH",
-      "check": "meta_desc_length",
+      "severity": "MEDIUM",
+      "check": "potential_duplicate",
+      "page": "maroc-le-derby-de-casablanca-decide-dans-les-betting-tips-sierra-leone",
+      "detail": "High title overlap (5 meaningful tokens) with 'maroc-le-derby-de-casablanca-decide-dans-les-betting-tips-senegal' \u2014 consider noindex"
+    },
+    {
+      "severity": "MEDIUM",
+      "check": "potential_duplicate",
+      "page": "maroc-le-derby-de-casablanca-decide-dans-les-betting-tips-sierra-leone",
+      "detail": "High title overlap (5 meaningful tokens) with 'maroc-le-derby-de-casablanca-decide-dans-les-betting-tips-ivory-coast' \u2014 consider noindex"
+    },
+    {
+      "severity": "MEDIUM",
+      "check": "potential_duplicate",
       "page": "maroc-le-derby-de-casablanca-decide-dans-les-betting-tips-mozambique",
-      "detail": "Excerpt 190 chars (max 155)"
+      "detail": "High title overlap (5 meaningful tokens) with 'maroc-le-derby-de-casablanca-decide-dans-les-betting-tips-senegal' \u2014 consider noindex"
+    },
+    {
+      "severity": "MEDIUM",
+      "check": "potential_duplicate",
+      "page": "maroc-le-derby-de-casablanca-decide-dans-les-betting-tips-mozambique",
+      "detail": "High title overlap (5 meaningful tokens) with 'maroc-le-derby-de-casablanca-decide-dans-les-betting-tips-ivory-coast' \u2014 consider noindex"
     },
     {
       "severity": "MEDIUM",
