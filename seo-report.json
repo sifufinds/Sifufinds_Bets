@@ -1,9 +1,9 @@
 {
   "date": "2026-12-27",
-  "total": 216,
+  "total": 220,
   "by_severity": {
     "CRITICAL": 0,
-    "HIGH": 1,
+    "HIGH": 5,
     "MEDIUM": 214,
     "INFO": 1
   },
@@ -11,8 +11,32 @@
     {
       "severity": "HIGH",
       "check": "title_length",
+      "page": "union-sg-vs-st-gilloise-mofokeng-6-point-lead-betting-tips-south-africa",
+      "detail": "Title 72 chars (max 60): 'Union SG vs St Gilloise: Mofokeng 6\u2011point Lead Betting Tips South Afri'"
+    },
+    {
+      "severity": "HIGH",
+      "check": "title_length",
+      "page": "citadel-academy-kidsport-charity-cup-marathon-betting-tips-nigeria",
+      "detail": "Title 76 chars (max 60): 'Citadel Academy win KidSport Charity Cup \u2013 marathon betting tips for N'"
+    },
+    {
+      "severity": "HIGH",
+      "check": "title_length",
       "page": "coupe-caf-tous-les-resultats-de-ce-samedi-betting-tips-senegal",
       "detail": "Title too short (5 chars)"
+    },
+    {
+      "severity": "HIGH",
+      "check": "meta_desc_length",
+      "page": "union-sg-vs-st-gilloise-mofokeng-6-point-lead-betting-tips-south-africa",
+      "detail": "Excerpt 197 chars (max 155)"
+    },
+    {
+      "severity": "HIGH",
+      "check": "meta_desc_length",
+      "page": "citadel-academy-kidsport-charity-cup-marathon-betting-tips-nigeria",
+      "detail": "Excerpt 170 chars (max 155)"
     },
     {
       "severity": "MEDIUM",
