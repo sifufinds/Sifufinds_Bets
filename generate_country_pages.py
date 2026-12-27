@@ -15,6 +15,7 @@ import json
 import os
 import prerender_bookmakers
 import page_blocks
+from festive_offer import country_block
 from seo_meta import current_month_year, current_year, seo_meta_description
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -544,7 +545,7 @@ def generate_page(code, c):
 
   <div class="adv">📢 <strong>Advertiser Disclosure:</strong> We may earn commission from bookmaker links. Offers can change. Always check the bookmaker's official site for current T&amp;Cs.</div>
 
-  <!-- Bonus types -->
+{country_block(code)}  <!-- Bonus types -->
   <div class="sec-lbl">TYPES OF BONUSES · {name.upper()} · {YEAR}</div>
   <h2 style="font-size:17px;font-weight:800;color:#111;margin-bottom:9px">Betting Bonus Types Available in {name}</h2>
   <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin-bottom:8px">

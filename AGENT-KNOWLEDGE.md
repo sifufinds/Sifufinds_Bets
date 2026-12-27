@@ -2093,3 +2093,8 @@ While following up on the blog-pipeline work above (checking whether the 3-5 pos
 - **Competitor spy**: `agent_competitor_spy.py` + `utils/competitor_refresh.py`. Firecrawl v1 `/team/credit-usage` is removed, use `/v2/`. Plan is 15,000 credits/month; a run is capped at 500 and covers all 28 countries. Country betting and bonus pages now carry a comparison table and registration steps (prerender_bookmakers.comparison_table_html).
 - **Still open**: reachability does not force indexing. Backlinks/authority are the likely limit and need off-site work.
 - **Local checkout was far behind GitHub and `git fetch` kept timing out**: published through the GitHub Git Data API on top of remote file versions. Compare with `gh api .../contents` before trusting local files.
+
+## 2026-12-27 — Mostbet festive block
+- `festive_offer.py` renders the KE/GH/TZ offer on best-betting/best-bonus pages and `[[mostbet-offer:XX]]` boxes in the blog. Games drop out 90 min after kick-off; delete the module and its 3 imports after 3 Jan 2027.
+- Posts under 600 words render noindex (`seo_meta.THIN_NOINDEX_WORDS`). A deliberately short post also needs `attempts: 3` in content_backfill_state.json or the backfill agent rewrites it.
+- Open: BOOKS Mostbet cards say 150% + 250 FS, the campaign says 500/360/365%. Needs the owner to confirm.

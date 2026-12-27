@@ -1960,6 +1960,8 @@ def build_post_page(post: dict, locale: str = 'en', translations: dict | None = 
     body_html = inject_contextual_links(body_html, post)
     body_html = inject_external_links(body_html)
     body_html = inject_brainiac_link(body_html, post, locale)
+    from festive_offer import offer_box
+    body_html = re.sub(r'<p>\[\[mostbet-offer:(KE|GH|TZ)\]\]</p>', lambda m: offer_box(m.group(1)), body_html)
     # A review post's banner must feature only the brand actually being
     # reviewed (owner direction) — never a generic default. Every other post
     # (news, tips, guides) defaults to a 22Bet offer banner. Either default

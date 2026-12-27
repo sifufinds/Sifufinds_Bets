@@ -25,6 +25,7 @@ import os
 
 import prerender_bookmakers
 import page_blocks
+from festive_offer import country_block
 from generate_country_pages import COUNTRIES, COUNTRY_SELECTOR_OPTIONS
 from seo_meta import current_month_year, current_year, seo_meta_description
 
@@ -396,7 +397,7 @@ def generate_page(code, c):
 
   <div class="bonus-cta">🎁 Looking for the biggest welcome offer? See our <a href="../{BONUS_PREFIX}{slug}/">Best Bonus Sites in {name}</a> guide, ranked by bonus size.</div>
 
-  <!-- Legality & Regulation -->
+{country_block(code)}  <!-- Legality & Regulation -->
   <div class="cbox2">
     <h2>Is Online Betting Legal in {name}?</h2>
     <div class="reg-badge">✅ Regulated Market — {YEAR}</div>
