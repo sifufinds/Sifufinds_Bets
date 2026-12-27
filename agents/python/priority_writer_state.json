@@ -3887,31 +3887,35 @@
     "Maroc le derby de Casablanca décidé dans les betting tips Sierra Leone": {
       "slug": "maroc-le-derby-de-casablanca-decide-dans-les-betting-tips-sierra-leone",
       "posted_at": "2026-12-26T23:52:28.508136+00:00"
+    },
+    "Maroc le derby de Casablanca décidé dans les betting tips Liberia": {
+      "slug": "maroc-le-derby-de-casablanca-decide-dans-les-betting-tips-liberia",
+      "posted_at": "2026-12-27T01:32:43.794565+00:00"
     }
   },
   "last_run": {
-    "checked_at": "2026-12-26T23:52:33.508797+00:00",
-    "candidates_available": 201,
+    "checked_at": "2026-12-27T01:43:36.709719+00:00",
+    "candidates_available": 199,
     "attempted": 3,
-    "written": 2,
+    "written": 1,
     "attempts": [
       {
         "keyword": "safest betting apps Ethiopia 2026",
         "country": "Ethiopia",
         "result": "failed",
-        "reason": "quality_gate: final line was 'The legal status of international apps is a grey area. The NLA regulates local operators, but international apps operate under foreign licences. Use them at your own risk. Ensure the app is reputable and has a good track record of paying out.', must be exactly '*18+ | Bet Responsibly | T&Cs Apply*'"
+        "reason": "quality_gate: final line was 'Stop all activity immediately, withdraw any remaining balance, and report the site to the NLA. Keep screenshots of the app’s licence claim and any communication you have had.', must be exactly '*18+ | Bet Responsibly | T&Cs Apply*'"
       },
       {
-        "keyword": "Mamelodi Sundowns 'I'm scared Tebza,' winger, & more betting tips Namibia",
-        "country": "Namibia",
+        "keyword": "Maroc le derby de Casablanca décidé dans les betting tips Liberia",
+        "country": "Liberia",
         "result": "written",
-        "slug": "mamelodi-sundowns-im-scared-tebza-winger-more-betting-tips-namibia"
+        "slug": "maroc-le-derby-de-casablanca-decide-dans-les-betting-tips-liberia"
       },
       {
-        "keyword": "Maroc le derby de Casablanca décidé dans les betting tips Sierra Leone",
-        "country": "Sierra Leone",
-        "result": "written",
-        "slug": "maroc-le-derby-de-casablanca-decide-dans-les-betting-tips-sierra-leone"
+        "keyword": "Maroc le derby de Casablanca décidé dans les betting tips Rwanda",
+        "country": "Rwanda",
+        "result": "failed",
+        "reason": "json_parse_error: Invalid control character at: line 3 column 491 (char 571)"
       }
     ]
   }
