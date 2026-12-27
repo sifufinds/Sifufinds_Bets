@@ -3879,31 +3879,39 @@
     "safest betting apps Zambia 2026": {
       "slug": "safest-betting-apps-zambia-2026",
       "posted_at": "2026-12-26T21:29:31.564441+00:00"
+    },
+    "Mamelodi Sundowns 'I'm scared Tebza,' winger, & more betting tips Namibia": {
+      "slug": "mamelodi-sundowns-im-scared-tebza-winger-more-betting-tips-namibia",
+      "posted_at": "2026-12-26T23:42:58.222159+00:00"
+    },
+    "Maroc le derby de Casablanca décidé dans les betting tips Sierra Leone": {
+      "slug": "maroc-le-derby-de-casablanca-decide-dans-les-betting-tips-sierra-leone",
+      "posted_at": "2026-12-26T23:52:28.508136+00:00"
     }
   },
   "last_run": {
-    "checked_at": "2026-12-26T21:53:00.120454+00:00",
-    "candidates_available": 202,
+    "checked_at": "2026-12-26T23:52:33.508797+00:00",
+    "candidates_available": 201,
     "attempted": 3,
-    "written": 1,
+    "written": 2,
     "attempts": [
-      {
-        "keyword": "safest betting apps Zambia 2026",
-        "country": "Zambia",
-        "result": "written",
-        "slug": "safest-betting-apps-zambia-2026"
-      },
       {
         "keyword": "safest betting apps Ethiopia 2026",
         "country": "Ethiopia",
         "result": "failed",
-        "reason": "quality_gate: only 940 words (minimum 1000)"
+        "reason": "quality_gate: final line was 'The legal status of international apps is a grey area. The NLA regulates local operators, but international apps operate under foreign licences. Use them at your own risk. Ensure the app is reputable and has a good track record of paying out.', must be exactly '*18+ | Bet Responsibly | T&Cs Apply*'"
       },
       {
         "keyword": "Mamelodi Sundowns 'I'm scared Tebza,' winger, & more betting tips Namibia",
         "country": "Namibia",
-        "result": "failed",
-        "reason": "quality_gate: final line was 'Look up the operator name on the official register maintained by the Gambling Board of Namibia. Do not rely on unverified claims, because the licence details in our data for these bookmakers are marked unverified.', must be exactly '*18+ | Bet Responsibly | T&Cs Apply*'"
+        "result": "written",
+        "slug": "mamelodi-sundowns-im-scared-tebza-winger-more-betting-tips-namibia"
+      },
+      {
+        "keyword": "Maroc le derby de Casablanca décidé dans les betting tips Sierra Leone",
+        "country": "Sierra Leone",
+        "result": "written",
+        "slug": "maroc-le-derby-de-casablanca-decide-dans-les-betting-tips-sierra-leone"
       }
     ]
   }
