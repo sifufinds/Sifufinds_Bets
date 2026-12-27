@@ -1,9 +1,9 @@
 {
   "date": "2026-12-27",
-  "total": 216,
+  "total": 218,
   "by_severity": {
     "CRITICAL": 0,
-    "HIGH": 1,
+    "HIGH": 3,
     "MEDIUM": 214,
     "INFO": 1
   },
@@ -11,8 +11,20 @@
     {
       "severity": "HIGH",
       "check": "title_length",
+      "page": "championship-issa-kabore-impressionne-lors-de-la-victoire-betting-tips-ethiopia",
+      "detail": "Title 63 chars (max 60): 'Championship Issa Kabor\u00e9 Betting Tips & Bookmakers for Ethiopia'"
+    },
+    {
+      "severity": "HIGH",
+      "check": "title_length",
       "page": "coupe-caf-tous-les-resultats-de-ce-samedi-betting-tips-senegal",
       "detail": "Title too short (5 chars)"
+    },
+    {
+      "severity": "HIGH",
+      "check": "meta_desc_length",
+      "page": "championship-issa-kabore-impressionne-lors-de-la-victoire-betting-tips-ethiopia",
+      "detail": "Excerpt 159 chars (max 155)"
     },
     {
       "severity": "MEDIUM",
