@@ -3907,25 +3907,33 @@
     "Maroc le derby de Casablanca décidé dans les betting tips Angola": {
       "slug": "maroc-derby-casablanca-betting-tips-angola",
       "posted_at": "2026-12-27T04:01:43.111547+00:00"
+    },
+    "Maroc le derby de Casablanca décidé dans les betting tips DR Congo": {
+      "slug": "maroc-derby-casablanca-betting-tips-dr-congo",
+      "posted_at": "2026-12-27T08:02:59.700578+00:00"
+    },
+    "Maroc le derby de Casablanca décidé dans les betting tips Botswana": {
+      "slug": "maroc-derby-casablanca-betting-tips-botswana",
+      "posted_at": "2026-12-27T08:03:22.929315+00:00"
     }
   },
   "last_run": {
-    "checked_at": "2026-12-27T06:02:27.957847+00:00",
+    "checked_at": "2026-12-27T08:03:27.117876+00:00",
     "candidates_available": 194,
     "attempted": 3,
-    "written": 0,
+    "written": 2,
     "attempts": [
       {
         "keyword": "Maroc le derby de Casablanca décidé dans les betting tips DR Congo",
         "country": "DR Congo",
-        "result": "failed",
-        "reason": "quality_gate: no '## FAQ' section heading found"
+        "result": "written",
+        "slug": "maroc-derby-casablanca-betting-tips-dr-congo"
       },
       {
         "keyword": "Maroc le derby de Casablanca décidé dans les betting tips Botswana",
         "country": "Botswana",
-        "result": "failed",
-        "reason": "quality_gate: found a heading with 4+ '#' characters — FAQ questions must use exactly '### '; final line was 'Log into your account and view the balance displayed on the dashboard.', must be exactly '*18+ | Bet Responsibly | T&Cs Apply*'"
+        "result": "written",
+        "slug": "maroc-derby-casablanca-betting-tips-botswana"
       },
       {
         "keyword": "U.S. sports Where all 50 states stand online betting tips Benin",
