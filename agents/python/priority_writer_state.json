@@ -3910,28 +3910,28 @@
     }
   },
   "last_run": {
-    "checked_at": "2026-12-27T04:02:56.268734+00:00",
-    "candidates_available": 195,
+    "checked_at": "2026-12-27T06:02:27.957847+00:00",
+    "candidates_available": 194,
     "attempted": 3,
-    "written": 1,
+    "written": 0,
     "attempts": [
-      {
-        "keyword": "Maroc le derby de Casablanca décidé dans les betting tips Angola",
-        "country": "Angola",
-        "result": "written",
-        "slug": "maroc-derby-casablanca-betting-tips-angola"
-      },
       {
         "keyword": "Maroc le derby de Casablanca décidé dans les betting tips DR Congo",
         "country": "DR Congo",
         "result": "failed",
-        "reason": "quality_gate: final line was 'Les licences ARJ DRC sont souvent citées mais non vérifiées par des sources indépendantes. Il est prudent de consulter le registre de l’Autorité de Régulation des Jeux (ARJ) directement pour confirmer que l’opérateur est légalement autorisé à fonctionner en RDC.', must be exactly '*18+ | Bet Responsibly | T&Cs Apply*'"
+        "reason": "quality_gate: no '## FAQ' section heading found"
       },
       {
         "keyword": "Maroc le derby de Casablanca décidé dans les betting tips Botswana",
         "country": "Botswana",
         "result": "failed",
-        "reason": "quality_gate: final line was 'Yes, each 200 % bonus requires a 5× playthrough at a minimum odds of 1.40, and the playthrough must be completed within 30 days of the initial deposit.', must be exactly '*18+ | Bet Responsibly | T&Cs Apply*'"
+        "reason": "quality_gate: found a heading with 4+ '#' characters — FAQ questions must use exactly '### '; final line was 'Log into your account and view the balance displayed on the dashboard.', must be exactly '*18+ | Bet Responsibly | T&Cs Apply*'"
+      },
+      {
+        "keyword": "U.S. sports Where all 50 states stand online betting tips Benin",
+        "country": "Benin",
+        "result": "failed",
+        "reason": "unknown_country_code"
       }
     ]
   }
