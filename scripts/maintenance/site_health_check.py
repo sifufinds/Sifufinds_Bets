@@ -253,9 +253,9 @@ def check_page(f: Fetcher, url: str) -> dict:
     head = body[: body.lower().find("</head>") + 7] if "</head>" in body.lower() else body[:20000]
     m = re.search(r"<title[^>]*>(.*?)</title>", head, re.S | re.I)
     res["title"] = strip_tags(m.group(1)) if m else ""
-    m = re.search(r'<meta[^>]+name=["\']description["\'][^>]*content=["\']([^"\']*)', head, re.I) or \
-        re.search(r'<meta[^>]+content=["\']([^"\']*)["\'][^>]*name=["\']description["\']', head, re.I)
-    res["desc"] = html.unescape(m.group(1)).strip() if m else ""
+    m = re.search(r'<meta[^>]+name=["\']description["\'][^>]*content=(["\'])(.*?)\1', head, re.I | re.S) or \
+        re.search(r'<meta[^>]+content=(["\'])(.*?)\1[^>]*name=["\']description["\']', head, re.I | re.S)
+    res["desc"] = html.unescape(m.group(2)).strip() if m else ""
     m = re.search(r'<link[^>]+rel=["\']canonical["\'][^>]*href=["\']([^"\']+)', head, re.I) or \
         re.search(r'<link[^>]+href=["\']([^"\']+)["\'][^>]*rel=["\']canonical["\']', head, re.I)
     res["canonical"] = m.group(1).strip() if m else ""
