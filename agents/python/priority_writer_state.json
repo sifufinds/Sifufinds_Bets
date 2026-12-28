@@ -3971,31 +3971,43 @@
     "Guinea football head coach Duarte quits citing unpaid betting tips Nigeria": {
       "slug": "guinea-coach-duarte-resigns-betting-offers-nigeria",
       "posted_at": "2026-12-28T11:08:29.264383+00:00"
+    },
+    "Rail link Talanta Stadium ease matchday traffic betting tips Kenya": {
+      "slug": "rail-link-talanta-stadium-kenya-betting-tips",
+      "posted_at": "2026-12-28T13:08:27.834259+00:00"
+    },
+    "Mokwena's passionate speech goes viral after Zamalek win betting tips South Africa": {
+      "slug": "mokwena-viral-speech-zamalek-win-betting-tips-south-africa",
+      "posted_at": "2026-12-28T13:08:50.077486+00:00"
+    },
+    "AJ Dybantsa, Khaman Maluach, Yves Missi Zoom sur betting tips Tanzania": {
+      "slug": "aj-dybantsa-khaman-maluach-yves-missi-betting-tips-tanzania",
+      "posted_at": "2026-12-28T13:10:11.348976+00:00"
     }
   },
   "last_run": {
-    "checked_at": "2026-12-28T11:09:31.062166+00:00",
-    "candidates_available": 205,
+    "checked_at": "2026-12-28T13:10:15.767661+00:00",
+    "candidates_available": 204,
     "attempted": 3,
-    "written": 1,
+    "written": 3,
     "attempts": [
-      {
-        "keyword": "Guinea football head coach Duarte quits citing unpaid betting tips Nigeria",
-        "country": "Nigeria",
-        "result": "written",
-        "slug": "guinea-coach-duarte-resigns-betting-offers-nigeria"
-      },
       {
         "keyword": "Rail link Talanta Stadium ease matchday traffic betting tips Kenya",
         "country": "Kenya",
-        "result": "failed",
-        "reason": "quality_gate: final line was 'Some bookmakers list a BCLB licence, but this information is unverified. Players should check the regulator’s official register before depositing.', must be exactly '*18+ | Bet Responsibly | T&Cs Apply*'"
+        "result": "written",
+        "slug": "rail-link-talanta-stadium-kenya-betting-tips"
       },
       {
         "keyword": "Mokwena's passionate speech goes viral after Zamalek win betting tips South Africa",
         "country": "South Africa",
-        "result": "failed",
-        "reason": "json_parse_error: Extra data: line 9 column 1 (char 426)"
+        "result": "written",
+        "slug": "mokwena-viral-speech-zamalek-win-betting-tips-south-africa"
+      },
+      {
+        "keyword": "AJ Dybantsa, Khaman Maluach, Yves Missi Zoom sur betting tips Tanzania",
+        "country": "Tanzania",
+        "result": "written",
+        "slug": "aj-dybantsa-khaman-maluach-yves-missi-betting-tips-tanzania"
       }
     ]
   }
