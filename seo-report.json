@@ -1,9 +1,9 @@
 {
   "date": "2026-12-28",
-  "total": 216,
+  "total": 218,
   "by_severity": {
     "CRITICAL": 0,
-    "HIGH": 1,
+    "HIGH": 3,
     "MEDIUM": 214,
     "INFO": 1
   },
@@ -13,6 +13,18 @@
       "check": "title_length",
       "page": "coupe-caf-tous-les-resultats-de-ce-samedi-betting-tips-senegal",
       "detail": "Title too short (5 chars)"
+    },
+    {
+      "severity": "HIGH",
+      "check": "meta_desc_length",
+      "page": "championship-betting-tips-zimbabwe-issa-kabore-match-guide",
+      "detail": "Excerpt 194 chars (max 155)"
+    },
+    {
+      "severity": "HIGH",
+      "check": "meta_desc_length",
+      "page": "old-firm-drama-f1-whispers-global-sports-news",
+      "detail": "Excerpt 179 chars (max 155)"
     },
     {
       "severity": "MEDIUM",
