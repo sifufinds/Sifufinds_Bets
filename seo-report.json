@@ -1,31 +1,13 @@
 {
   "date": "2026-12-28",
-  "total": 219,
+  "total": 216,
   "by_severity": {
     "CRITICAL": 0,
-    "HIGH": 4,
+    "HIGH": 1,
     "MEDIUM": 214,
     "INFO": 1
   },
   "issues": [
-    {
-      "severity": "HIGH",
-      "check": "title_length",
-      "page": "rugby-news-beirne-munster-slade-springboks-betting-guide",
-      "detail": "Title 65 chars (max 60): \"Rugby News: Beirne to Munster, Slade's Kick & Springboks Memories\""
-    },
-    {
-      "severity": "HIGH",
-      "check": "title_length",
-      "page": "rail-link-talanta-stadium-kenya-betting-tips",
-      "detail": "Title 80 chars (max 60): 'Rail link to Talanta Stadium: easing matchday traffic and betting tips'"
-    },
-    {
-      "severity": "HIGH",
-      "check": "title_length",
-      "page": "aj-dybantsa-khaman-maluach-yves-missi-betting-tips-tanzania",
-      "detail": "Title 61 chars (max 60): 'AJ Dybantsa, Khaman Maluach, Yves Missi Betting Tips Tanzania'"
-    },
     {
       "severity": "HIGH",
       "check": "title_length",
