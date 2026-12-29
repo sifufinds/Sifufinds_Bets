@@ -333,7 +333,7 @@ Every post must also be structured to get cited by AI answer engines (Google AI 
 **Every visible affiliate brand gets 3 offer posts and 1 "did you know" post a day on Telegram, Facebook, Instagram and X (never LinkedIn).** `agents/python/agent_affiliate_rotation.py`, run by `.github/workflows/affiliate_rotation.yml`.
 - Offers and facts come only from `assets/shared.js` BOOKS. No licence claims. Hidden brands are excluded.
 - New affiliate brand: add its tracking domain to `TRACKING_LINKS` in the agent (the test fails if a listed brand has no BOOKS entry).
-- Which platforms are on is the repo variable `AFFILIATE_PLATFORMS` (default `telegram`). The owner must accept the account-restriction risk before facebook or x are added.
+- Which platforms are on is the repo variable `AFFILIATE_PLATFORMS` (set to `telegram,facebook`; the owner approved Facebook on 2026-12-29). Ask before adding instagram or x.
 - Test: `cd agents/python && python3 test_affiliate_rotation.py`.
 
 ## STANDING RULE — Hidden Brands (added 2026-09-26)

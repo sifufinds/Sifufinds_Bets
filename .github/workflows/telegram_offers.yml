@@ -1,16 +1,7 @@
 name: Telegram Brand Offers — Best Bonus of the Day, 1x per day
 
 on:
-  schedule:
-    # 1x per day, morning slot: 07:00 UTC (08:00 WAT / 10:00 EAT).
-    # Deliberately down from 6x/day: the daily content strategy is 3 high-quality
-    # posts/day (morning bonus + lunch tips + evening tips) rather than posting
-    # often enough to overwhelm a still-growing audience. Any further bonus detail
-    # worth sharing gets folded into a prediction post instead of a new bonus post.
-    # Also posts to Facebook (photo + generated branded image + link to a real
-    # bonus-flavoured blog post when one exists) once FACEBOOK_PAGE_ID /
-    # FACEBOOK_PAGE_ACCESS_TOKEN secrets are set — skips cleanly until then.
-    - cron: "0 7 * * *"
+  # No schedule since 2026-12-29: affiliate_rotation.yml posts every brand's offers.
   workflow_dispatch:
     inputs:
       brand:
