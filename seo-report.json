@@ -1,9 +1,9 @@
 {
   "date": "2026-12-29",
-  "total": 241,
+  "total": 245,
   "by_severity": {
     "CRITICAL": 0,
-    "HIGH": 5,
+    "HIGH": 9,
     "MEDIUM": 235,
     "INFO": 1
   },
@@ -11,14 +11,32 @@
     {
       "severity": "HIGH",
       "check": "title_length",
-      "page": "africa-gift-box-selvi-maiden-title-shaula-betting-tips-ghana",
-      "detail": "Title 90 chars (max 60): 'Africa Gift Box Selvi wins maiden title \u2013 Shaula betting tips & Ghana '"
+      "page": "kano-pillars-rivers-united-betting-tips-uganda",
+      "detail": "Title 72 chars (max 60): 'Kano Pillars vs Rivers United Betting Tips \u2013 Uganda Bookmaker Comparis'"
     },
     {
       "severity": "HIGH",
       "check": "title_length",
-      "page": "caf-boss-motsepe-afcon-2027-betting-tips-kenya",
-      "detail": "Title 66 chars (max 60): 'CAF boss Motsepe inspects AFCON 2027 prep \u2013 betting tips for Kenya'"
+      "page": "kano-pillars-rivers-united-betting-tips-zambia",
+      "detail": "Title 62 chars (max 60): 'Kano Pillars vs Rivers United Betting Tips for Zambian Bettors'"
+    },
+    {
+      "severity": "HIGH",
+      "check": "title_length",
+      "page": "nigeria-npfl-kano-pillars-beat-rivers-united-betting-tips-ethiopia",
+      "detail": "Title 67 chars (max 60): 'Nigeria NPFL: Kano Pillars Beat Rivers United Betting Tips Ethiopia'"
+    },
+    {
+      "severity": "HIGH",
+      "check": "title_length",
+      "page": "cheslin-stormers-return-north-south-betting-tips-south-africa",
+      "detail": "Title 84 chars (max 60): 'Will Cheslin Return? Stormers Betting Tips for the North\u2011South Clash i'"
+    },
+    {
+      "severity": "HIGH",
+      "check": "title_length",
+      "page": "full-list-herd-bucci-franklin-scarlet-gomez-win-betting-tips-nigeria",
+      "detail": "Title 87 chars (max 60): 'Full List Herd, Bucci Franklin, Scarlet Gomez Win Betting Tips Nigeria'"
     },
     {
       "severity": "HIGH",
@@ -29,14 +47,20 @@
     {
       "severity": "HIGH",
       "check": "meta_desc_length",
-      "page": "africa-gift-box-selvi-maiden-title-shaula-betting-tips-ghana",
-      "detail": "Excerpt 157 chars (max 155)"
+      "page": "kano-pillars-rivers-united-betting-tips-zambia",
+      "detail": "Excerpt 165 chars (max 155)"
     },
     {
       "severity": "HIGH",
       "check": "meta_desc_length",
-      "page": "caf-boss-motsepe-afcon-2027-betting-tips-kenya",
-      "detail": "Excerpt 167 chars (max 155)"
+      "page": "nigeria-npfl-kano-pillars-beat-rivers-united-betting-tips-ethiopia",
+      "detail": "Excerpt 183 chars (max 155)"
+    },
+    {
+      "severity": "HIGH",
+      "check": "meta_desc_length",
+      "page": "full-list-herd-bucci-franklin-scarlet-gomez-win-betting-tips-nigeria",
+      "detail": "Excerpt 158 chars (max 155)"
     },
     {
       "severity": "MEDIUM",
