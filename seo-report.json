@@ -1,9 +1,9 @@
 {
   "date": "2026-12-29",
-  "total": 237,
+  "total": 241,
   "by_severity": {
     "CRITICAL": 0,
-    "HIGH": 1,
+    "HIGH": 5,
     "MEDIUM": 235,
     "INFO": 1
   },
@@ -11,8 +11,32 @@
     {
       "severity": "HIGH",
       "check": "title_length",
+      "page": "africa-gift-box-selvi-maiden-title-shaula-betting-tips-ghana",
+      "detail": "Title 90 chars (max 60): 'Africa Gift Box Selvi wins maiden title \u2013 Shaula betting tips & Ghana '"
+    },
+    {
+      "severity": "HIGH",
+      "check": "title_length",
+      "page": "caf-boss-motsepe-afcon-2027-betting-tips-kenya",
+      "detail": "Title 66 chars (max 60): 'CAF boss Motsepe inspects AFCON 2027 prep \u2013 betting tips for Kenya'"
+    },
+    {
+      "severity": "HIGH",
+      "check": "title_length",
       "page": "coupe-caf-tous-les-resultats-de-ce-samedi-betting-tips-senegal",
       "detail": "Title too short (5 chars)"
+    },
+    {
+      "severity": "HIGH",
+      "check": "meta_desc_length",
+      "page": "africa-gift-box-selvi-maiden-title-shaula-betting-tips-ghana",
+      "detail": "Excerpt 157 chars (max 155)"
+    },
+    {
+      "severity": "HIGH",
+      "check": "meta_desc_length",
+      "page": "caf-boss-motsepe-afcon-2027-betting-tips-kenya",
+      "detail": "Excerpt 167 chars (max 155)"
     },
     {
       "severity": "MEDIUM",
