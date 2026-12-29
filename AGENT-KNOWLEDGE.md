@@ -2098,3 +2098,10 @@ While following up on the blog-pipeline work above (checking whether the 3-5 pos
 - `festive_offer.py` renders the KE/GH/TZ offer on best-betting/best-bonus pages and `[[mostbet-offer:XX]]` boxes in the blog. Games drop out 90 min after kick-off; delete the module and its 3 imports after 3 Jan 2027.
 - Posts under 600 words render noindex (`seo_meta.THIN_NOINDEX_WORDS`). A deliberately short post also needs `attempts: 3` in content_backfill_state.json or the backfill agent rewrites it.
 - Open: BOOKS Mostbet cards say 150% + 250 FS, the campaign says 500/360/365%. Needs the owner to confirm.
+
+## 2026-12-29 — Affiliate rotation posting
+
+- `agent_affiliate_rotation.py`: 17 affiliate brands x 4 = 68 posts a day, state in `affiliate_rotation_state.json`, platform switch via repo variable `AFFILIATE_PLATFORMS`.
+- X posting is blocked: the Playwright session gets a blank page ("Compose box never appeared"), 48 failed runs on 28-29 Dec.
+- Instagram has no `INSTAGRAM_BUSINESS_ACCOUNT_ID` secret; the agent also tries to discover one from the Facebook Page.
+- The local checkout can be weeks behind `origin/main`. Check `git log -1` and work from a fresh clone before editing agents.

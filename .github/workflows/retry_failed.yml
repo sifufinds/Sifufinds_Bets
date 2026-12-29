@@ -72,6 +72,7 @@ jobs:
           check_and_retry_failures() {
             WORKFLOWS=(
               "accumulator_post.yml"
+              "affiliate_rotation.yml"
               "agent5_plan.yml"
               "agent_keyword_research.yml"
               "agent_predictions.yml"

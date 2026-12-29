@@ -9,6 +9,7 @@ on:
   workflow_run:
     workflows:
       - "Accumulator Post — Weekend/Weekday 5-Fold, 2x per day"
+      - "Affiliate Rotation — 3 offers + 1 fact per brand per day"
       - "Brand Bonus Scraper — Daily Update"
       - "Brand Discovery — weekly new-brand research & defunct-brand check"
       - "Blog Self-Heal — auto-fix posts that block deploys"
@@ -70,6 +71,7 @@ jobs:
         run: |
           set +e
           case "$WORKFLOW_NAME" in
+            "Affiliate Rotation"*)                                                        WF=affiliate_rotation.yml ;;
             "Accumulator Post"*)                                                          WF=accumulator_post.yml ;;
             "Brand Bonus Scraper — Daily Update")                                         WF=brand_scraper.yml ;;
             "Blog Self-Heal — auto-fix posts that block deploys")                         WF=blog_self_heal.yml ;;

@@ -328,6 +328,14 @@ Every post must also be structured to get cited by AI answer engines (Google AI 
 - **Adding a new bookmaker brand**: add its slug to `BRAND_SLUGS` in `utils/affiliate_links.py` AND add the matching `RewriteRule ^<slug>/?$ "<real-url>" [R=301,L,NC]` to the `AFFILIATE LINK MASKING` block in `.htaccess` in the same change — the two must stay in sync or the masked link 404s. If an existing brand's affiliate URL changes (e.g. `affiliate` flips from `False` to `True` in `agent_telegram_offers.py`'s `BRANDS`), update its `.htaccess` rule at the same time.
 - Do not hand-patch one social agent and call it done — if you touch how affiliate links or CTAs are rendered, check `agent_telegram_offers.py`, `agent_match_post.py` (`build_bookmaker_block`, shared by match/casino/accumulator posts), `agent_casino_post.py`, `agent_accumulator_post.py`, `agent_twitter_posts.py`, and both `agent3_social*.py` files for the same pattern.
 
+## STANDING RULE — Affiliate Rotation Posting (added 2026-12-29)
+
+**Every visible affiliate brand gets 3 offer posts and 1 "did you know" post a day on Telegram, Facebook, Instagram and X (never LinkedIn).** `agents/python/agent_affiliate_rotation.py`, run by `.github/workflows/affiliate_rotation.yml`.
+- Offers and facts come only from `assets/shared.js` BOOKS. No licence claims. Hidden brands are excluded.
+- New affiliate brand: add its tracking domain to `TRACKING_LINKS` in the agent (the test fails if a listed brand has no BOOKS entry).
+- Which platforms are on is the repo variable `AFFILIATE_PLATFORMS` (default `telegram`). The owner must accept the account-restriction risk before facebook or x are added.
+- Test: `cd agents/python && python3 test_affiliate_rotation.py`.
+
 ## STANDING RULE — Hidden Brands (added 2026-09-26)
 
 **Any brand in `data/hidden_brands.json` must not be visible anywhere on the live site.** The user asked for these to be "completely hidden" and called the list "hidden brands" so they can request additions/removals later ("add X to hidden brands", "unhide Y"). Currently hidden (18): Hollywoodbets, Bet9ja, BetKing, SuperSportBet, BetXchange, TicTacBets, Playbet, Bettabets, Sunbet, Supabets, Easybet, Betfred SA, JSB Sport, Soccershop, FirstBet, Thababet, Interbet, Betika (added 2026-10-21, also removed from source: BOOKS, banners, masks, review pages).
