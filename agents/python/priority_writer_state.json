@@ -4003,31 +4003,35 @@
     "AJ Dybantsa, Khaman Maluach, Yves Missi Zoom sur betting tips Ethiopia": {
       "slug": "aj-dybantsa-khaman-maluach-yves-missi-betting-tips-ethiopia",
       "posted_at": "2026-12-29T00:33:08.059400+00:00"
+    },
+    "AJ Dybantsa, Khaman Maluach, Yves Missi Zoom sur betting tips Senegal": {
+      "slug": "aj-dybantsa-khaman-maluach-yves-missi-zoom-sur-betting-tips-senegal",
+      "posted_at": "2026-12-29T04:09:06.539334+00:00"
     }
   },
   "last_run": {
-    "checked_at": "2026-12-29T00:33:23.604660+00:00",
-    "candidates_available": 198,
+    "checked_at": "2026-12-29T04:09:10.724331+00:00",
+    "candidates_available": 196,
     "attempted": 3,
-    "written": 2,
+    "written": 1,
     "attempts": [
-      {
-        "keyword": "AJ Dybantsa, Khaman Maluach, Yves Missi Zoom sur betting tips Egypt",
-        "country": "Egypt",
-        "result": "written",
-        "slug": "aj-dybantsa-khaman-maluach-yves-missi-betting-tips-egypt"
-      },
-      {
-        "keyword": "AJ Dybantsa, Khaman Maluach, Yves Missi Zoom sur betting tips Ethiopia",
-        "country": "Ethiopia",
-        "result": "written",
-        "slug": "aj-dybantsa-khaman-maluach-yves-missi-betting-tips-ethiopia"
-      },
       {
         "keyword": "AJ Dybantsa, Khaman Maluach, Yves Missi Zoom sur betting tips Ivory Coast",
         "country": "Ivory Coast",
         "result": "failed",
-        "reason": "quality_gate: final line was 'You should check the official website of ARJEL CI (Autorité de Régulation des Jeux en Ligne) for the list of licensed operators. Do not rely on the bookmaker’s website alone. If the bookmaker is not listed on the regulator’s official register, you are taking on additional risk. Always verify the licence number independently.', must be exactly '*18+ | Bet Responsibly | T&Cs Apply*'"
+        "reason": "quality_gate: final line was 'Mobile money options such as Orange Money or MTN MoMo process withdrawals instantly on all three top operators. Visa withdrawals are slower and may take up to three days.', must be exactly '*18+ | Bet Responsibly | T&Cs Apply*'"
+      },
+      {
+        "keyword": "AJ Dybantsa, Khaman Maluach, Yves Missi Zoom sur betting tips Cameroon",
+        "country": "Cameroon",
+        "result": "failed",
+        "reason": "quality_gate: final line was 'Check the official register of the Autorité des Marchés des Jeux (AMJ). Look for the operator's name and licence number. Do not rely solely on the bookmaker's website for this information. Independent verification is key to ensuring safety.', must be exactly '*18+ | Bet Responsibly | T&Cs Apply*'"
+      },
+      {
+        "keyword": "AJ Dybantsa, Khaman Maluach, Yves Missi Zoom sur betting tips Senegal",
+        "country": "Senegal",
+        "result": "written",
+        "slug": "aj-dybantsa-khaman-maluach-yves-missi-zoom-sur-betting-tips-senegal"
       }
     ]
   }
