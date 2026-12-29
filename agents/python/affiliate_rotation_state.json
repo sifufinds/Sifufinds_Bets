@@ -210,10 +210,22 @@
    "tries": 1,
    "last": "2026-12-29T19:37:06.301259+00:00",
    "done": true
+  },
+  "60": {
+   "ok": [
+    "telegram",
+    "facebook"
+   ],
+   "tries": 1,
+   "last": "2026-12-29T19:53:40.549702+00:00",
+   "done": true
   }
  },
  "breakers": {
   "telegram": {
+   "fails": 0
+  },
+  "facebook": {
    "fails": 0
   }
  }
