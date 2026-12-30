@@ -4071,29 +4071,33 @@
     "Nigeria NPFL - Kano Pillars Beat Rivers United betting tips Zimbabwe": {
       "slug": "nigeria-npfl-kano-pillars-rivers-united-betting-tips-zimbabwe",
       "posted_at": "2026-12-30T00:01:58.482909+00:00"
+    },
+    "Nigeria NPFL - Kano Pillars Beat Rivers United betting tips Mozambique": {
+      "slug": "nigeria-npfl-kano-pillars-rivers-united-betting-tips-mozambique",
+      "posted_at": "2026-12-30T02:01:52.646543+00:00"
     }
   },
   "last_run": {
-    "checked_at": "2026-12-30T00:02:15.777243+00:00",
-    "candidates_available": 193,
+    "checked_at": "2026-12-30T02:01:58.582943+00:00",
+    "candidates_available": 192,
     "attempted": 3,
     "written": 1,
     "attempts": [
       {
-        "keyword": "Nigeria NPFL - Kano Pillars Beat Rivers United betting tips Zimbabwe",
-        "country": "Zimbabwe",
-        "result": "written",
-        "slug": "nigeria-npfl-kano-pillars-rivers-united-betting-tips-zimbabwe"
-      },
-      {
         "keyword": "Nigeria NPFL - Kano Pillars Beat Rivers United betting tips Mozambique",
         "country": "Mozambique",
-        "result": "failed",
-        "reason": "json_parse_error: Extra data: line 9 column 1 (char 499)"
+        "result": "written",
+        "slug": "nigeria-npfl-kano-pillars-rivers-united-betting-tips-mozambique"
       },
       {
         "keyword": "Nigeria NPFL - Kano Pillars Beat Rivers United betting tips Benin",
         "country": "Benin",
+        "result": "failed",
+        "reason": "unknown_country_code"
+      },
+      {
+        "keyword": "Nigeria NPFL - Kano Pillars Beat Rivers United betting tips Burkina Faso",
+        "country": "Burkina Faso",
         "result": "failed",
         "reason": "unknown_country_code"
       }
