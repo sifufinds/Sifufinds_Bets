@@ -524,6 +524,26 @@ async def _login_x(page) -> None:
     print(f"✓ Login complete — URL: {page.url}")
 
 
+_APP_READY = '[data-testid="tweetTextarea_0"], [data-testid="SideNav_NewTweet_Button"]'
+_PAGE_LOADS = 3
+
+
+async def _wait_for_app(page, refused: list) -> None:
+    """X often returns /home without ever drawing it (blank page). Reload a few
+    times before giving up, and say what was refused so the cause is visible."""
+    from playwright.async_api import TimeoutError as PWTimeout
+    for load in range(1, _PAGE_LOADS + 1):
+        try:
+            await page.wait_for_selector(_APP_READY, state="visible", timeout=20_000)
+            return
+        except PWTimeout:
+            print(f"  ⚠ X page did not draw (load {load}/{_PAGE_LOADS}); "
+                  f"refused requests: {refused[-6:] or 'none'}")
+            refused.clear()
+            if load < _PAGE_LOADS:
+                await page.reload(wait_until="domcontentloaded", timeout=30_000)
+
+
 async def _post_playwright(text: str, image_path: str | None = None) -> bool:
     import base64
     import tempfile
@@ -608,6 +628,12 @@ async def _post_playwright(text: str, image_path: str | None = None) -> bool:
 
         page.on("response", _capture_create_tweet)
 
+        # Why a page stayed blank: requests X refused or that never completed.
+        refused: list = []
+        page.on("response", lambda r: refused.append(f"{r.status} {r.url.split('?')[0]}")
+                if r.status >= 400 else None)
+        page.on("requestfailed", lambda r: refused.append(f"{r.failure} {r.url.split('?')[0]}"))
+
         await page.goto("https://x.com/home", wait_until="domcontentloaded", timeout=30_000)
         await page.wait_for_timeout(3_000)
         print(f"Initial URL: {page.url}")
@@ -625,6 +651,8 @@ async def _post_playwright(text: str, image_path: str | None = None) -> bool:
 
         if page.url.rstrip("/") != "https://x.com/home":
             raise Exception(f"Authentication failed — URL: {page.url}")
+
+        await _wait_for_app(page, refused)
 
         # Try home-feed inline compose box first (always visible, no modal needed)
         # then fall back to sidebar compose button if inline box not found
