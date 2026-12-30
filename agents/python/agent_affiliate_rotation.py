@@ -261,7 +261,7 @@ def build_senders() -> dict:
         import agent3_social
         agent3_social.INSTAGRAM_ACCOUNT_ID = ig_id
         senders["instagram"] = lambda slot: agent3_social.post_instagram(message(slot, "instagram"))
-    if os.getenv("TWITTER_SESSION") or os.getenv("X_PASSWORD"):
+    if os.getenv("TWITTER_SESSION") or os.getenv("X_PASSWORD") or os.getenv("TWITTER_ACCESS_TOKEN"):
         from agent_twitter_posts import _post_tweet
         senders["x"] = lambda slot: _post_tweet(message(slot, "x"))
     for platform in PLATFORMS:

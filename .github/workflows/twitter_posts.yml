@@ -77,6 +77,10 @@ jobs:
           X_PASSWORD: ${{ secrets.X_PASSWORD }}
           X_EMAIL: ${{ secrets.X_EMAIL }}
           TWITTER_SESSION: ${{ secrets.TWITTER_SESSION }}
+          TWITTER_API_KEY: ${{ secrets.X_API_KEY }}
+          TWITTER_API_SECRET: ${{ secrets.X_API_SECRET }}
+          TWITTER_ACCESS_TOKEN: ${{ secrets.X_ACCESS_TOKEN }}
+          TWITTER_ACCESS_TOKEN_SECRET: ${{ secrets.X_ACCESS_TOKEN_SECRET }}
         run: |
           echo "X_USERNAME set:      $([ -n "$X_USERNAME" ] && echo YES || echo NO)"
           echo "X_PASSWORD set:      $([ -n "$X_PASSWORD" ] && echo YES || echo NO)"

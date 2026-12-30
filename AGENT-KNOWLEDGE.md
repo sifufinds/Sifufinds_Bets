@@ -2105,3 +2105,9 @@ While following up on the blog-pipeline work above (checking whether the 3-5 pos
 - X posting is blocked: the Playwright session gets a blank page ("Compose box never appeared"), 48 failed runs on 28-29 Dec.
 - Instagram has no `INSTAGRAM_BUSINESS_ACCOUNT_ID` secret; the agent also tries to discover one from the Facebook Page.
 - The local checkout can be weeks behind `origin/main`. Check `git log -1` and work from a fresh clone before editing agents.
+
+## 2026-12-30 — X browser posting is blocked by Cloudflare
+
+- Cause: `403 https://x.com/home` plus a Cloudflare challenge on GitHub runners, so the page never draws. Do not try to bypass the challenge.
+- Fix path: official API. Add repo secrets `X_API_SECRET`, `X_ACCESS_TOKEN`, `X_ACCESS_TOKEN_SECRET` (`X_API_KEY` exists). The code then uses the API automatically. Paid per post, and posts with a link cost far more.
+- `twitter_posts.yml` setup alone takes about 4 minutes; its timeout is now 15.

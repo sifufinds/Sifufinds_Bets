@@ -886,6 +886,10 @@ def _post_playwright_sync(text: str, image_path: str | None = None) -> bool:
 
 # ── TWITTER CLIENT ────────────────────────────────────────────────────────────
 
+_API_KEYS = ("TWITTER_API_KEY", "TWITTER_API_SECRET",
+             "TWITTER_ACCESS_TOKEN", "TWITTER_ACCESS_TOKEN_SECRET")
+
+
 def _post_tweet(text: str, dry_run: bool = False) -> bool:
     if dry_run:
         print(f"\n{'─'*50}")
@@ -895,8 +899,10 @@ def _post_tweet(text: str, dry_run: bool = False) -> bool:
         print(f"{'─'*50}\n")
         return True
 
-    # Playwright path — preferred when session or credentials are set
-    if os.getenv("TWITTER_SESSION") or (os.getenv("X_USERNAME") and os.getenv("X_PASSWORD")):
+    # Official API when all four keys exist: X blocks the browser poster with a
+    # Cloudflare check (403 on /home, confirmed 2026-12-30).
+    has_api_keys = all(os.getenv(k, "").strip() for k in _API_KEYS)
+    if not has_api_keys and (os.getenv("TWITTER_SESSION") or (os.getenv("X_USERNAME") and os.getenv("X_PASSWORD"))):
         print("Using Playwright browser poster...")
         return _post_playwright_sync(text)
 
