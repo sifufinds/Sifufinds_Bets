@@ -4123,31 +4123,39 @@
     "CAN 2028 la CAF annoncera le pays hôte betting tips Senegal": {
       "slug": "can-2028-host-announcement-betting-tips-senegal",
       "posted_at": "2026-12-30T21:04:28.709909+00:00"
+    },
+    "CAN 2028 la CAF annoncera le pays hôte betting tips Mozambique": {
+      "slug": "can-2028-la-caf-annoncera-pays-hote-betting-tips-mozambique",
+      "posted_at": "2026-12-30T22:56:55.105399+00:00"
+    },
+    "CAN 2028 la CAF annoncera le pays hôte betting tips Namibia": {
+      "slug": "can-2028-host-announcement-betting-tips-namibia",
+      "posted_at": "2026-12-30T22:57:08.341421+00:00"
     }
   },
   "last_run": {
-    "checked_at": "2026-12-30T21:16:40.261243+00:00",
-    "candidates_available": 195,
+    "checked_at": "2026-12-30T22:57:12.368048+00:00",
+    "candidates_available": 193,
     "attempted": 3,
     "written": 2,
     "attempts": [
       {
-        "keyword": "CAN 2028 la CAF annoncera le pays hôte betting tips Cameroon",
-        "country": "Cameroon",
-        "result": "written",
-        "slug": "can-2028-betting-tips-cameroon"
-      },
-      {
-        "keyword": "CAN 2028 la CAF annoncera le pays hôte betting tips Senegal",
-        "country": "Senegal",
-        "result": "written",
-        "slug": "can-2028-host-announcement-betting-tips-senegal"
-      },
-      {
         "keyword": "CAN 2028 la CAF annoncera le pays hôte betting tips Zimbabwe",
         "country": "Zimbabwe",
         "result": "failed",
-        "reason": "quality_gate: final line was 'Several bookmakers in this guide list an unverified licence status, so you should check the Lotteries and Gaming Board of Zimbabwe register directly. Never rely solely on a website banner when confirming whether an operator is properly licensed.', must be exactly '*18+ | Bet Responsibly | T&Cs Apply*'"
+        "reason": "quality_gate: final line was 'The standard requirement is to wager the bonus amount five times. The minimum odds for each bet must be 1.40 or higher. The rollover must be completed within 30 days of the bonus being credited.', must be exactly '*18+ | Bet Responsibly | T&Cs Apply*'"
+      },
+      {
+        "keyword": "CAN 2028 la CAF annoncera le pays hôte betting tips Mozambique",
+        "country": "Mozambique",
+        "result": "written",
+        "slug": "can-2028-la-caf-annoncera-pays-hote-betting-tips-mozambique"
+      },
+      {
+        "keyword": "CAN 2028 la CAF annoncera le pays hôte betting tips Namibia",
+        "country": "Namibia",
+        "result": "written",
+        "slug": "can-2028-host-announcement-betting-tips-namibia"
       }
     ]
   }
