@@ -1,42 +1,30 @@
 {
-  "date": "2026-12-29",
-  "total": 245,
+  "date": "2026-12-30",
+  "total": 242,
   "by_severity": {
     "CRITICAL": 0,
-    "HIGH": 9,
-    "MEDIUM": 235,
+    "HIGH": 5,
+    "MEDIUM": 236,
     "INFO": 1
   },
   "issues": [
     {
       "severity": "HIGH",
       "check": "title_length",
-      "page": "kano-pillars-rivers-united-betting-tips-uganda",
-      "detail": "Title 72 chars (max 60): 'Kano Pillars vs Rivers United Betting Tips \u2013 Uganda Bookmaker Comparis'"
+      "page": "nigeria-npfl-kano-pillars-rivers-united-betting-tips-ivory-coast",
+      "detail": "Title 93 chars (max 60): 'Nigeria NPFL: Kano Pillars vs Rivers United \u2013 Betting Tips & Ivory Coa'"
     },
     {
       "severity": "HIGH",
       "check": "title_length",
-      "page": "kano-pillars-rivers-united-betting-tips-zambia",
-      "detail": "Title 62 chars (max 60): 'Kano Pillars vs Rivers United Betting Tips for Zambian Bettors'"
+      "page": "nigeria-npfl-kano-pillars-rivers-united-betting-cameroon",
+      "detail": "Title 68 chars (max 60): 'Nigeria NPFL Betting in Cameroon: Kano Pillars vs Rivers United Tips'"
     },
     {
       "severity": "HIGH",
       "check": "title_length",
-      "page": "nigeria-npfl-kano-pillars-beat-rivers-united-betting-tips-ethiopia",
-      "detail": "Title 67 chars (max 60): 'Nigeria NPFL: Kano Pillars Beat Rivers United Betting Tips Ethiopia'"
-    },
-    {
-      "severity": "HIGH",
-      "check": "title_length",
-      "page": "cheslin-stormers-return-north-south-betting-tips-south-africa",
-      "detail": "Title 84 chars (max 60): 'Will Cheslin Return? Stormers Betting Tips for the North\u2011South Clash i'"
-    },
-    {
-      "severity": "HIGH",
-      "check": "title_length",
-      "page": "full-list-herd-bucci-franklin-scarlet-gomez-win-betting-tips-nigeria",
-      "detail": "Title 87 chars (max 60): 'Full List Herd, Bucci Franklin, Scarlet Gomez Win Betting Tips Nigeria'"
+      "page": "kano-pillars-rivers-united-betting-tips-senegal",
+      "detail": "Title 62 chars (max 60): 'Kano Pillars vs Rivers United Betting Tips for Senegalese Fans'"
     },
     {
       "severity": "HIGH",
@@ -47,20 +35,14 @@
     {
       "severity": "HIGH",
       "check": "meta_desc_length",
-      "page": "kano-pillars-rivers-united-betting-tips-zambia",
+      "page": "kano-pillars-rivers-united-betting-tips-senegal",
       "detail": "Excerpt 165 chars (max 155)"
     },
     {
-      "severity": "HIGH",
-      "check": "meta_desc_length",
-      "page": "nigeria-npfl-kano-pillars-beat-rivers-united-betting-tips-ethiopia",
-      "detail": "Excerpt 183 chars (max 155)"
-    },
-    {
-      "severity": "HIGH",
-      "check": "meta_desc_length",
-      "page": "full-list-herd-bucci-franklin-scarlet-gomez-win-betting-tips-nigeria",
-      "detail": "Excerpt 158 chars (max 155)"
+      "severity": "MEDIUM",
+      "check": "potential_duplicate",
+      "page": "nigeria-npfl-kano-pillars-rivers-united-betting-tips-ivory-coast",
+      "detail": "High title overlap (6 meaningful tokens) with 'nigeria-npfl-kano-pillars-beat-rivers-united-betting-tips-ethiopia' \u2014 consider noindex"
     },
     {
       "severity": "MEDIUM",
