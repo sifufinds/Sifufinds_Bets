@@ -1,13 +1,31 @@
 {
   "date": "2026-12-30",
-  "total": 242,
+  "total": 244,
   "by_severity": {
     "CRITICAL": 0,
-    "HIGH": 3,
+    "HIGH": 5,
     "MEDIUM": 238,
     "INFO": 1
   },
   "issues": [
+    {
+      "severity": "HIGH",
+      "check": "title_length",
+      "page": "can-2028-host-announcement-betting-tips-egypt",
+      "detail": "Title 69 chars (max 60): 'CAN 2028 Host Announcement: Egypt Betting Analysis & Bookmaker Offers'"
+    },
+    {
+      "severity": "HIGH",
+      "check": "title_length",
+      "page": "final-farewell-sa-football-talent-betting-tips",
+      "detail": "Title 61 chars (max 60): 'Final Farewell SA Football Talent \u2013 Betting Tips South Africa'"
+    },
+    {
+      "severity": "HIGH",
+      "check": "title_length",
+      "page": "oyo-lg-poll-apm-wins-all-33-councils-betting-tips-nigeria",
+      "detail": "Title 88 chars (max 60): 'Oyo LG poll APM wins all 33 councils \u2013 betting tips and bookmaker comp'"
+    },
     {
       "severity": "HIGH",
       "check": "title_length",
@@ -17,14 +35,8 @@
     {
       "severity": "HIGH",
       "check": "meta_desc_length",
-      "page": "us-open-afl-wnba-sports-news-august-2026",
-      "detail": "Excerpt 196 chars (max 155)"
-    },
-    {
-      "severity": "HIGH",
-      "check": "meta_desc_length",
-      "page": "real-madrid-rodri-tottenham-savinho-july-transfer-buzz",
-      "detail": "Excerpt 187 chars (max 155)"
+      "page": "jpm-sports-consult-champions-grassroots-football-development-volta-betting-tips-ghana",
+      "detail": "Excerpt 157 chars (max 155)"
     },
     {
       "severity": "MEDIUM",
