@@ -3,29 +3,11 @@
   "total": 242,
   "by_severity": {
     "CRITICAL": 0,
-    "HIGH": 5,
-    "MEDIUM": 236,
+    "HIGH": 3,
+    "MEDIUM": 238,
     "INFO": 1
   },
   "issues": [
-    {
-      "severity": "HIGH",
-      "check": "title_length",
-      "page": "nigeria-npfl-kano-pillars-rivers-united-betting-tips-ivory-coast",
-      "detail": "Title 93 chars (max 60): 'Nigeria NPFL: Kano Pillars vs Rivers United \u2013 Betting Tips & Ivory Coa'"
-    },
-    {
-      "severity": "HIGH",
-      "check": "title_length",
-      "page": "nigeria-npfl-kano-pillars-rivers-united-betting-cameroon",
-      "detail": "Title 68 chars (max 60): 'Nigeria NPFL Betting in Cameroon: Kano Pillars vs Rivers United Tips'"
-    },
-    {
-      "severity": "HIGH",
-      "check": "title_length",
-      "page": "kano-pillars-rivers-united-betting-tips-senegal",
-      "detail": "Title 62 chars (max 60): 'Kano Pillars vs Rivers United Betting Tips for Senegalese Fans'"
-    },
     {
       "severity": "HIGH",
       "check": "title_length",
@@ -35,8 +17,26 @@
     {
       "severity": "HIGH",
       "check": "meta_desc_length",
-      "page": "kano-pillars-rivers-united-betting-tips-senegal",
-      "detail": "Excerpt 165 chars (max 155)"
+      "page": "us-open-afl-wnba-sports-news-august-2026",
+      "detail": "Excerpt 196 chars (max 155)"
+    },
+    {
+      "severity": "HIGH",
+      "check": "meta_desc_length",
+      "page": "real-madrid-rodri-tottenham-savinho-july-transfer-buzz",
+      "detail": "Excerpt 187 chars (max 155)"
+    },
+    {
+      "severity": "MEDIUM",
+      "check": "potential_duplicate",
+      "page": "nigeria-npfl-kano-pillars-rivers-united-betting-tips-mozambique",
+      "detail": "High title overlap (6 meaningful tokens) with 'nigeria-npfl-kano-pillars-rivers-united-betting-tips-ivory-coast' \u2014 consider noindex"
+    },
+    {
+      "severity": "MEDIUM",
+      "check": "potential_duplicate",
+      "page": "nigeria-npfl-kano-pillars-rivers-united-betting-tips-mozambique",
+      "detail": "High title overlap (6 meaningful tokens) with 'nigeria-npfl-kano-pillars-beat-rivers-united-betting-tips-ethiopia' \u2014 consider noindex"
     },
     {
       "severity": "MEDIUM",
