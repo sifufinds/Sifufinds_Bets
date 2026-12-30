@@ -4067,31 +4067,35 @@
     "Nigeria NPFL - Kano Pillars Beat Rivers United betting tips Senegal": {
       "slug": "kano-pillars-rivers-united-betting-tips-senegal",
       "posted_at": "2026-12-29T22:03:10.718817+00:00"
+    },
+    "Nigeria NPFL - Kano Pillars Beat Rivers United betting tips Zimbabwe": {
+      "slug": "nigeria-npfl-kano-pillars-rivers-united-betting-tips-zimbabwe",
+      "posted_at": "2026-12-30T00:01:58.482909+00:00"
     }
   },
   "last_run": {
-    "checked_at": "2026-12-29T22:03:14.549685+00:00",
-    "candidates_available": 196,
+    "checked_at": "2026-12-30T00:02:15.777243+00:00",
+    "candidates_available": 193,
     "attempted": 3,
-    "written": 3,
+    "written": 1,
     "attempts": [
       {
-        "keyword": "Nigeria NPFL - Kano Pillars Beat Rivers United betting tips Ivory Coast",
-        "country": "Ivory Coast",
+        "keyword": "Nigeria NPFL - Kano Pillars Beat Rivers United betting tips Zimbabwe",
+        "country": "Zimbabwe",
         "result": "written",
-        "slug": "nigeria-npfl-kano-pillars-rivers-united-betting-tips-ivory-coast"
+        "slug": "nigeria-npfl-kano-pillars-rivers-united-betting-tips-zimbabwe"
       },
       {
-        "keyword": "Nigeria NPFL - Kano Pillars Beat Rivers United betting tips Cameroon",
-        "country": "Cameroon",
-        "result": "written",
-        "slug": "nigeria-npfl-kano-pillars-rivers-united-betting-cameroon"
+        "keyword": "Nigeria NPFL - Kano Pillars Beat Rivers United betting tips Mozambique",
+        "country": "Mozambique",
+        "result": "failed",
+        "reason": "json_parse_error: Extra data: line 9 column 1 (char 499)"
       },
       {
-        "keyword": "Nigeria NPFL - Kano Pillars Beat Rivers United betting tips Senegal",
-        "country": "Senegal",
-        "result": "written",
-        "slug": "kano-pillars-rivers-united-betting-tips-senegal"
+        "keyword": "Nigeria NPFL - Kano Pillars Beat Rivers United betting tips Benin",
+        "country": "Benin",
+        "result": "failed",
+        "reason": "unknown_country_code"
       }
     ]
   }
