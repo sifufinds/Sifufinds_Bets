@@ -4115,31 +4115,39 @@
     "CAN 2028 la CAF annoncera le pays hôte betting tips Ivory Coast": {
       "slug": "can-2028-caf-host-ivory-coast-betting-tips",
       "posted_at": "2026-12-30T18:56:42.958193+00:00"
+    },
+    "CAN 2028 la CAF annoncera le pays hôte betting tips Cameroon": {
+      "slug": "can-2028-betting-tips-cameroon",
+      "posted_at": "2026-12-30T20:56:43.928587+00:00"
+    },
+    "CAN 2028 la CAF annoncera le pays hôte betting tips Senegal": {
+      "slug": "can-2028-host-announcement-betting-tips-senegal",
+      "posted_at": "2026-12-30T21:04:28.709909+00:00"
     }
   },
   "last_run": {
-    "checked_at": "2026-12-30T18:58:14.283753+00:00",
-    "candidates_available": 196,
+    "checked_at": "2026-12-30T21:16:40.261243+00:00",
+    "candidates_available": 195,
     "attempted": 3,
-    "written": 1,
+    "written": 2,
     "attempts": [
-      {
-        "keyword": "CAN 2028 la CAF annoncera le pays hôte betting tips Ivory Coast",
-        "country": "Ivory Coast",
-        "result": "written",
-        "slug": "can-2028-caf-host-ivory-coast-betting-tips"
-      },
       {
         "keyword": "CAN 2028 la CAF annoncera le pays hôte betting tips Cameroon",
         "country": "Cameroon",
-        "result": "failed",
-        "reason": "quality_gate: final line was 'Early markets such as “First Goal Scorer – Host Nation”, “Total Goals Over/Under 2.5” and “Double Chance – Cameroon vs Host” often provide value. Odds can shift quickly, so placing bets shortly after the announcement can lock in better prices.', must be exactly '*18+ | Bet Responsibly | T&Cs Apply*'"
+        "result": "written",
+        "slug": "can-2028-betting-tips-cameroon"
       },
       {
         "keyword": "CAN 2028 la CAF annoncera le pays hôte betting tips Senegal",
         "country": "Senegal",
+        "result": "written",
+        "slug": "can-2028-host-announcement-betting-tips-senegal"
+      },
+      {
+        "keyword": "CAN 2028 la CAF annoncera le pays hôte betting tips Zimbabwe",
+        "country": "Zimbabwe",
         "result": "failed",
-        "reason": "quality_gate: found a heading with 4+ '#' characters — FAQ questions must use exactly '### '"
+        "reason": "quality_gate: final line was 'Several bookmakers in this guide list an unverified licence status, so you should check the Lotteries and Gaming Board of Zimbabwe register directly. Never rely solely on a website banner when confirming whether an operator is properly licensed.', must be exactly '*18+ | Bet Responsibly | T&Cs Apply*'"
       }
     ]
   }
