@@ -4,7 +4,8 @@ Affiliate Rotation Agent — SifuFinds
 Every visible brand with a real affiliate link gets, per UTC day:
   - 3 offer posts (a different country / angle each time)
   - 1 "did you know" post
-on Telegram, Facebook, Instagram and X. Owner request 2026-12-29.
+on Telegram, Facebook and Instagram. Owner request 2026-12-29.
+X gets only X_DAILY_LIMIT of those posts, and only through the official API.
 
 Offers come from assets/shared.js (the figures the site itself shows), so a post
 never quotes something the site does not. Hidden brands are excluded by
@@ -59,6 +60,7 @@ TRACKING_LINKS: list[tuple[str, str | None]] = [
 ]
 
 OFFERS_PER_DAY = 3
+X_DAILY_LIMIT = 5        # owner 2026-12-30: stay well inside X's rules
 WINDOW_START_HOUR = 4    # UTC (07:00 EAT, 05:00 WAT)
 WINDOW_HOURS = 18
 MIN_GAP_SECONDS = 4 * 60
@@ -179,6 +181,8 @@ def build_plan(day: date, brands: dict[str, list[dict]] | None = None) -> list[d
     for i, slot in enumerate(plan):
         slot["id"] = i
         slot["due"] = start + step * i
+    for k in range(min(X_DAILY_LIMIT, len(plan))):  # spread across the day
+        plan[k * len(plan) // X_DAILY_LIMIT]["x"] = True
     return plan
 
 
@@ -261,8 +265,8 @@ def build_senders() -> dict:
         import agent3_social
         agent3_social.INSTAGRAM_ACCOUNT_ID = ig_id
         senders["instagram"] = lambda slot: agent3_social.post_instagram(message(slot, "instagram"))
-    if os.getenv("TWITTER_SESSION") or os.getenv("X_PASSWORD") or os.getenv("TWITTER_ACCESS_TOKEN"):
-        from agent_twitter_posts import _post_tweet
+    from agent_twitter_posts import _post_tweet, _API_KEYS
+    if all(os.getenv(k, "").strip() for k in _API_KEYS):  # never the browser login
         senders["x"] = lambda slot: _post_tweet(message(slot, "x"))
     for platform in PLATFORMS:
         if platform not in senders:
@@ -330,6 +334,8 @@ def post_slot(slot: dict, state: dict, senders: dict, now: datetime) -> None:
     record["last"] = now.isoformat()
     pending = []
     for platform, send in senders.items():
+        if platform == "x" and not slot.get("x"):
+            continue
         if platform in record["ok"] or breaker_open(state, platform, now):
             continue
         try:

@@ -30,6 +30,11 @@ class PlanTest(unittest.TestCase):
         for hidden in HIDDEN:
             self.assertNotIn(hidden, text)
 
+    def test_x_is_capped_and_spread_over_the_day(self):
+        chosen = [s["id"] for s in self.plan if s.get("x")]
+        self.assertEqual(len(chosen), rot.X_DAILY_LIMIT)
+        self.assertGreaterEqual(min(b - a for a, b in zip(chosen, chosen[1:])), len(self.plan) // 6)
+
     def test_no_identical_posts_and_no_licence_claims(self):
         posts = [rot.message(s, "facebook") for s in self.plan]
         self.assertEqual(len(posts), len(set(posts)))
@@ -57,6 +62,8 @@ class ScheduleTest(unittest.TestCase):
     def test_failed_platform_retries_later_then_breaker_pauses_it(self):
         state = {"date": DAY.isoformat(), "slots": {}, "breakers": {}}
         senders = {"telegram": lambda s: True, "x": lambda s: False}
+        for slot in self.plan[:3]:
+            slot["x"] = True
         rot.post_slot(self.plan[0], state, senders, self.now)
         self.assertIs(rot.next_due(self.plan, state, self.now), self.plan[1])
         later = self.now + timedelta(seconds=rot.RETRY_AFTER_SECONDS + 1)

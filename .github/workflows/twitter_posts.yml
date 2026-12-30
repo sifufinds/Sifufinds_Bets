@@ -85,6 +85,10 @@ jobs:
           echo "X_USERNAME set:      $([ -n "$X_USERNAME" ] && echo YES || echo NO)"
           echo "X_PASSWORD set:      $([ -n "$X_PASSWORD" ] && echo YES || echo NO)"
           echo "TWITTER_SESSION set: $([ -n "$TWITTER_SESSION" ] && echo YES || echo NO)"
+          # With API keys set, affiliate_rotation.yml handles X (5 a day in total).
+          if [ -n "$TWITTER_ACCESS_TOKEN" ] && [ "${{ github.event_name }}" = "schedule" ]; then
+            echo "Official API keys set: skipping the old scheduled X post"; exit 0
+          fi
           MODE="${{ github.event.inputs.mode || 'auto' }}"
           ARGS="--mode $MODE"
           if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then ARGS="$ARGS --dry-run"; fi
