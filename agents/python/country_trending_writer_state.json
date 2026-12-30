@@ -914,7 +914,7 @@
     }
   },
   "last_run": {
-    "checked_at": "2026-12-30T15:51:05.958350+00:00",
+    "checked_at": "2026-12-30T19:00:13.009876+00:00",
     "candidates_available": 386,
     "attempted": 3,
     "written": 0,
@@ -923,19 +923,19 @@
         "keyword": "CAF boss Motsepe inspect Afcon 2027 preparations as betting tips Kenya",
         "country": "Kenya",
         "result": "failed",
-        "reason": "fact_check: 60,000-seater Talanta Sports City unveiling on January 5; June 19 to July 17, 2027; January 5, 2027: Planned unveiling of the 60,000-seater Talanta Sports City in Nairobi through an exhibition match between Bayern Munich and Ajax Amsterdam.; Before end of February 2027: CAF plans to announce the AFCON 2028 host nation after technical evaluations alongside PwC.; June 19 to July 17, 2027: Scheduled window for the 24-team AFCON 2027 tournament across East Africa.; 300% Welcome Karibu Gift as free bets; KSh 10; 100% First Deposit Bonus up to KSh 19,000; KSh 100; 200% First Deposit Bonus up to KSh 20,000; KSh 50; 100% Welcome Bonus up to KSh 5,000; x5 wagering at 1.40 minimum odds over 30 days"
+        "reason": "json_parse_error: Extra data: line 9 column 1 (char 460)"
       },
       {
         "keyword": "Oyo LG poll APM wins all 33 councils, betting tips Nigeria",
         "country": "Nigeria",
         "result": "failed",
-        "reason": "quality_gate: final line was 'Check out our live odds page for the latest updates on the Oyo LG poll. *18+ | Bet Responsibly | T&Cs Apply*', must be exactly '*18+ | Bet Responsibly | T&Cs Apply*'"
+        "reason": "fact_check: All Progressives Congress (APM); | 1xBet Nigeria | 300% up to ₦1,200,000 | SIFUKAI | ₦100 | OPay, PalmPay, Bank Transfer, Visa, Mastercard, MTN MoMo |; | 22Bet Nigeria | 100% up to ₦207,500 | BNSNG | ₦100 | OPay, Bank Transfer, Visa, Mastercard, MTN MoMo |; 1xBet Nigeria offers a significantly higher matching percentage at 300%.; 22Bet Nigeria offers a 100% match up to ₦207,500.; the bookmaker is on the Lagos State (LSLGA) list"
       },
       {
         "keyword": "JPM Sports Consult champions grassroot football development Volta betting tips Ghana",
         "country": "Ghana",
         "result": "failed",
-        "reason": "fact_check: 3.25; 3.50; 3.20; 3.75; 3.30; 4.00; 4.25; 3.80; 5.50; 6.00; 5.20; 6.50; 5.80; Sportybet Ghana offers a 150% welcome bonus up to GH₵500, while Betway Ghana offers a 50% welcome bonus up to GH₵200."
+        "reason": "fact_check: the most recent fixtures include matches against Accra Hearts of Oak, Ashanti Gold and Karela United; Sportybet Ghana | 150 % up to GH₵500 Free Bet; 22Bet Ghana | 100 % up to GH₵1 491; Sportybet Ghana | Minimum Deposit | GH₵1; 22Bet Ghana | Minimum Deposit | GH₵5; Both bookmakers are licensed under the Ghana Gaming Commission 2026 list; The odds for any upcoming Ghana Premier League match are constantly updated on the SifuFinds platform; All licensed bookmakers in Ghana are required to provide tools that allow you to limit deposits, set time‑outs or self‑exclude; SifuFinds offers a single platform where you can compare bookmakers, view live odds and take advantage of the best welcome bonuses in Ghana"
       }
     ]
   }

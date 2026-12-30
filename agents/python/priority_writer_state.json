@@ -4111,31 +4111,35 @@
     "CAN 2028 la CAF annoncera le pays hôte betting tips Ethiopia": {
       "slug": "can-2028-la-caf-annoncera-le-pays-hote-betting-tips-ethiopia",
       "posted_at": "2026-12-30T15:36:16.774753+00:00"
+    },
+    "CAN 2028 la CAF annoncera le pays hôte betting tips Ivory Coast": {
+      "slug": "can-2028-caf-host-ivory-coast-betting-tips",
+      "posted_at": "2026-12-30T18:56:42.958193+00:00"
     }
   },
   "last_run": {
-    "checked_at": "2026-12-30T15:36:20.433340+00:00",
-    "candidates_available": 199,
+    "checked_at": "2026-12-30T18:58:14.283753+00:00",
+    "candidates_available": 196,
     "attempted": 3,
-    "written": 3,
+    "written": 1,
     "attempts": [
       {
-        "keyword": "CAN 2028 la CAF annoncera le pays hôte betting tips Uganda",
-        "country": "Uganda",
+        "keyword": "CAN 2028 la CAF annoncera le pays hôte betting tips Ivory Coast",
+        "country": "Ivory Coast",
         "result": "written",
-        "slug": "can-2028-caf-host-announcement-betting-tips-uganda"
+        "slug": "can-2028-caf-host-ivory-coast-betting-tips"
       },
       {
-        "keyword": "CAN 2028 la CAF annoncera le pays hôte betting tips Zambia",
-        "country": "Zambia",
-        "result": "written",
-        "slug": "can-2028-host-announcement-zambia-betting-tips"
+        "keyword": "CAN 2028 la CAF annoncera le pays hôte betting tips Cameroon",
+        "country": "Cameroon",
+        "result": "failed",
+        "reason": "quality_gate: final line was 'Early markets such as “First Goal Scorer – Host Nation”, “Total Goals Over/Under 2.5” and “Double Chance – Cameroon vs Host” often provide value. Odds can shift quickly, so placing bets shortly after the announcement can lock in better prices.', must be exactly '*18+ | Bet Responsibly | T&Cs Apply*'"
       },
       {
-        "keyword": "CAN 2028 la CAF annoncera le pays hôte betting tips Ethiopia",
-        "country": "Ethiopia",
-        "result": "written",
-        "slug": "can-2028-la-caf-annoncera-le-pays-hote-betting-tips-ethiopia"
+        "keyword": "CAN 2028 la CAF annoncera le pays hôte betting tips Senegal",
+        "country": "Senegal",
+        "result": "failed",
+        "reason": "quality_gate: found a heading with 4+ '#' characters — FAQ questions must use exactly '### '"
       }
     ]
   }
