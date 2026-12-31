@@ -1,0 +1,61 @@
+# SifuFinds operations
+
+Last updated 2026-12-31. Where this file and an older document disagree, this file wins.
+
+## Architecture
+Static HTML built by Python generators. `blog/posts.json` is the content source. Hostinger (LiteSpeed + CDN) serves the site. GitHub Actions runs the bots and deploys.
+
+## Deployment
+1. Change code on a branch and open a pull request. `validate.yml` runs tests, every deploy gate and a trial build of the deploy copy.
+2. Merging to `main` triggers `deploy_hostinger.yml`: gates, deploy-copy edits (licence wording, hidden brands, translation links, homepage month), zip, upload.
+3. The run succeeds only when the live `/deploy-stamp.txt` shows this build (`scripts/verify_live.py`). The CDN blocks US runners, so it falls back to free Globalping probes in GB, ZA and NG.
+4. Scheduled runs skip the upload when the live site already serves the latest commit.
+
+## Country access (managed in hPanel, not in this repo)
+Path: hPanel > Websites > sifufinds.com > CDN > Traffic blocking.
+The repo cannot change this. Target policy: allow all 54 African countries and the United Kingdom, and never block verified search crawlers.
+Check after any change: `https://globalping.io`, HTTP test of `sifufinds.com/deploy-stamp.txt` from the country in question; 200 is allowed, 403 is blocked. Test several networks per country, because IP-to-country data is sometimes wrong.
+The site has country pages for fewer than 54 countries. Access and content coverage are separate things.
+
+## Homepage routing
+A visitor detected in a supported country goes to that country's page. Everyone else, including UK visitors and crawlers, sees the generic homepage. `?intl=1` forces it.
+
+## Publishing
+| Slot | Source | Time (UTC) |
+|---|---|---|
+| 1 | RapidWombat | 07:10 |
+| 2 | Claude | 12:10 |
+| 3 | Claude | 17:10 |
+
+Breaking news and transfer news are not counted in these slots. On 31 December 2026 their workflows, and the priority writer, translation, backfill and RapidWombat workflows, were disabled in GitHub Actions. Re-enable them only when the owner asks.
+The two-hourly evergreen writer (`agent_priority_content.yml`) is manual-only.
+
+### Approve, reject, publish
+Actions tab > "Publishing Queue" > Run workflow. Choose `list`, `approve` (paste the item id), `reject` or `publish`. Or locally: `python3 agents/python/publish_queue.py list`.
+Drafts are JSON files in `agents/content_queue/items/`. The repo is public, so drafts are visible there before publication. Each file keeps its own history.
+
+Before approving, a person checks: facts against the listed sources, offers and licence statements, right to publish (RapidWombat), originality and usefulness.
+Automatic checks: length, title and description length, slug, near-duplicate title or body, relevance, banned wording, internal link and dated sources (Claude), dead external links.
+
+### RapidWombat
+The daily pull (06:30 UTC) and the webhook only add articles to the queue. Needs secret `RAPIDWOMBAT_API_KEY`. Confirm your plan's terms allow republication.
+Manual import: save `{"id":..,"title":..,"content":..}` and run `python3 agents/python/agent_rapidwombat_import.py --payload-file file.json --queue`.
+
+### Claude drafts
+No paid LLM API is used by this repo. Drafts come from a Claude Code session or a scheduled Claude task that follows these rules:
+pick from Search Console queries and gaps in existing pages; check `posts.json` for the same intent; verify time-sensitive facts at the source and record url and date in `sources`; follow `CONTENT-RULEBOOK.md` and the voice rules in `CLAUDE.md`; add with `publish_queue.py add draft.json`. Never approve your own drafts.
+Draft fields: id, source, title, slug, excerpt, body (markdown), author, category, tags, sources.
+
+### Pause and resume
+Set `"paused": true` in `agents/content_queue/settings.json`; set it back to resume.
+
+## Weekly review
+Run `scripts/content_inventory.py` after updating `docs/gsc_pages.csv` from Search Console. Compare clicks, impressions, position, CTR, and URL Inspection status of the priority pages and each new article. Do not call a page indexed unless URL Inspection says so.
+
+## Troubleshooting
+| Symptom | Check |
+|---|---|
+| Deploy fails at a validate step | The log names the check and URL |
+| "Hostinger reported success but the live site does not serve this build" | hPanel CDN status, then rerun |
+| Deploy returns 429 | Hostinger rate limit; the cooldown job retries later |
+| Issue "Publishing queue needs attention" | Open the run: empty slot or failed article |

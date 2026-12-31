@@ -24,6 +24,7 @@ on:
       - ".github/workflows/seo_sitemap.yml"
       - ".github/workflows/telegram_growth.yml"
       - ".github/workflows/telegram_offers.yml"
+      - "docs/**"
       - "*.md"
       - "*.py"
       - "pyproject.toml"
@@ -75,6 +76,10 @@ jobs:
     outputs:
       should_deploy: ${{ steps.check.outputs.should_deploy }}
     steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts
+
       - name: Check time since last real deploy attempt
         id: check
         env:
@@ -83,6 +88,13 @@ jobs:
           CURRENT_RUN_ID: ${{ github.run_id }}
         run: |
           BASE_COOLDOWN_MIN=15
+
+          # Scheduled runs exist to publish commits whose push event was dropped.
+          # If the live site already serves HEAD there is nothing to upload.
+          if [ "$GITHUB_EVENT_NAME" = "schedule" ] && python3 scripts/verify_live.py "$GITHUB_SHA"; then
+            echo "should_deploy=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
 
           # limit 30, not 15: the in-progress run triggering this very check
           # occupies one of the N slots gh run list returns before the
@@ -179,7 +191,7 @@ jobs:
     needs: check-cooldown
     if: needs.check-cooldown.outputs.should_deploy == 'true'
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     env:
       FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
 
@@ -242,6 +254,9 @@ jobs:
         run: |
           python3 scripts/hide_brands.py --apply
 
+      - name: Prepare the deploy copy (translation links, homepage month)
+        run: python3 scripts/prepare_deploy_copy.py --root .
+
       - name: Write RapidWombat webhook secrets into the deploy copy
         # webhooks/rapidwombat.php reads its bearer token and GitHub dispatch
         # token from webhooks/rapidwombat-secrets.php. The repo is public, so
@@ -302,7 +317,7 @@ jobs:
           # Deploy every top-level content directory by default (exclude-list, not
           # allow-list) so a new public section is never silently dropped from the
           # archive just because nobody remembered to add it here.
-          EXCLUDE_DIRS=(agents scripts supabase firecrawl geo-content-writer node_modules ".git" ".github" ".venv" ".vscode" "__pycache__" ".firecrawl" ".claude")
+          EXCLUDE_DIRS=(agents docs scripts supabase firecrawl geo-content-writer node_modules ".git" ".github" ".venv" ".vscode" "__pycache__" ".firecrawl" ".claude")
           for d in */; do
             d="${d%/}"
             skip=false
@@ -315,7 +330,8 @@ jobs:
           # Deploy stamp: lets the deploy step confirm this exact archive went
           # live when Hostinger's deploy API reports an error anyway (see the
           # stamp check in the next step).
-          DEPLOY_STAMP="${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          # The commit sha lets the cooldown job skip re-uploading what is already live.
+          DEPLOY_STAMP="${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT} ${GITHUB_SHA}"
           echo "$DEPLOY_STAMP" > deploy-stamp.txt
           FILES+=("deploy-stamp.txt")
           echo "DEPLOY_STAMP=$DEPLOY_STAMP" >> "$GITHUB_ENV"
@@ -405,18 +421,15 @@ jobs:
             # deploy stamp before retrying.
             if echo "$STATUS" | grep -q "upload=success"; then
               echo "Upload succeeded — checking whether this archive went live anyway..."
-              for poll in $(seq 1 24); do
-                LIVE_STAMP=$(curl -fsS -H 'Cache-Control: no-cache' \
-                  "https://sifufinds.com/deploy-stamp.txt?nc=$(date +%s%N)" 2>/dev/null | tr -d '[:space:]')
-                if [ "$LIVE_STAMP" = "$DEPLOY_STAMP" ]; then
-                  echo "✅ Live site serves deploy stamp $DEPLOY_STAMP — deploy succeeded despite the API error"
+              for poll in $(seq 1 8); do
+                if python3 scripts/verify_live.py "$DEPLOY_STAMP"; then
                   SUCCESS=true
                   break
                 fi
                 sleep 10
               done
               [ "$SUCCESS" = "true" ] && break
-              echo "Deploy stamp not live after 4 min (live: '${LIVE_STAMP:-none}')"
+              echo "Deploy stamp not live yet"
             fi
 
             if [ "$attempt" -lt 3 ]; then
@@ -434,6 +447,11 @@ jobs:
               fi
             fi
           done
+
+          if [ "$SUCCESS" = "true" ] && ! { sleep 20; python3 scripts/verify_live.py "$DEPLOY_STAMP"; }; then
+            echo "❌ Hostinger reported success but the live site does not serve this build"
+            exit 1
+          fi
 
           if [ "$SUCCESS" != "true" ]; then
             echo "❌ Deploy failed after $MAX_ATTEMPTS attempts"

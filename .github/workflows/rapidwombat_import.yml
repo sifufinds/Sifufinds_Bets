@@ -91,70 +91,28 @@ jobs:
           fi
           jq -r '"Article id=\(.id) attempt=\(.attempt // 1): \(.title)"' "$RUNNER_TEMP/article.json"
 
-      - name: Import article into blog/posts.json
+      - name: Queue the article for approval
         id: import
         working-directory: agents/python
         run: |
           set +e
-          python agent_rapidwombat_import.py --payload-file "$RUNNER_TEMP/article.json"
+          python agent_rapidwombat_import.py --payload-file "$RUNNER_TEMP/article.json" --queue
           code=$?
           echo "exit_code=$code" >> "$GITHUB_OUTPUT"
           exit $code
 
-      - name: Generate static blog post pages
-        run: python3 gen_blog_post_pages.py
-
-      # Imported copy can carry phrases the compliance gate bans (e.g.
-      # "guaranteed win"); reword them the same way blog_self_heal.yml does
-      # instead of failing the whole import.
-      - name: Heal posts that would fail the deploy gates
-        run: python3 scripts/heal_blog_gates.py
-
-      - name: Run every pre-deploy gate before committing
-        id: gates
+      - name: Commit the queue
         run: |
-          python3 scripts/validate_site.py
-          python3 scripts/audit_titles.py
-          python3 scripts/check_indexability.py
-          python3 scripts/seo_check.py
-          python3 scripts/compliance_check.py
-          python3 scripts/check_country_count.py
-
-      - name: Commit and push
-        id: push
-        run: |
-          git config --local user.email "rapidwombat-bot@sifufinds.com"
-          git config --local user.name "SifuFinds RapidWombat Import"
-          SLUG="${{ steps.import.outputs.slug }}"
-          git add blog/posts.json blog/posts-data.js blog/ assets/og/
-          if git diff --cached --quiet; then
-            echo "No changes to commit"
-            exit 0
-          fi
-          scripts/assert_no_conflict_markers.sh || exit 1
-          git commit -m "feat: publish RapidWombat article /blog/$SLUG/"
-
-          for _attempt in 1 2 3 4 5; do
-            if git push; then
-              echo "✅ Pushed on attempt $_attempt — live at https://sifufinds.com/blog/$SLUG/ after the next deploy"
-              break
-            fi
-            if [ "$_attempt" -eq 5 ]; then
-              echo "❌ Push failed after 5 attempts"
-              exit 1
-            fi
-            echo "Push rejected (attempt $_attempt/5) — merging and retrying in 5s..."
+          git config user.email "queue-bot@sifufinds.com"
+          git config user.name "SifuFinds Publishing Queue"
+          git add agents/content_queue
+          git diff --cached --quiet && exit 0
+          git commit -m "content: queue RapidWombat webhook article for approval"
+          for _ in 1 2 3 4 5; do
+            git pull --rebase origin main && git push && exit 0
             sleep 5
-            git fetch origin main
-            git merge --no-edit origin/main || true
-            python3 scripts/resolve_json_conflicts.py
-            python3 agents/python/merge_posts.py
-            git diff --name-only --diff-filter=U | grep -E '^blog/.+/index\.html$' | xargs -r rm -f
-            python3 gen_blog_post_pages.py
-            git add -A
-            scripts/assert_no_conflict_markers.sh || exit 1
-            git commit -m "feat: publish RapidWombat article /blog/$SLUG/ (merged)" --allow-empty
           done
+          exit 1
 
       - name: Classify failure
         id: classify
@@ -166,9 +124,6 @@ jobs:
             echo "::error::RapidWombat article rejected — see the import step log, fix it in RapidWombat and republish."
             echo "retryable=false" >> "$GITHUB_OUTPUT"
           else
-            if [ "${{ steps.gates.outcome }}" = "failure" ]; then
-              echo "::warning::A pre-deploy gate failed — the gate log shows whether it was this article or an existing issue on main."
-            fi
             echo "retryable=true" >> "$GITHUB_OUTPUT"
           fi
 
