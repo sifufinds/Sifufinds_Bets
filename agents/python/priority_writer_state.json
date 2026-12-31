@@ -4143,31 +4143,39 @@
     "CAN 2028 la CAF annoncera le pays hôte betting tips Liberia": {
       "slug": "can-2028-host-country-unveiled-liberia-betting-tips",
       "posted_at": "2026-12-31T00:49:06.686127+00:00"
+    },
+    "CAN 2028 la CAF annoncera le pays hôte betting tips Rwanda": {
+      "slug": "can-2028-caf-host-betting-tips-rwanda",
+      "posted_at": "2026-12-31T02:48:50.565967+00:00"
+    },
+    "CAN 2028 la CAF annoncera le pays hôte betting tips Angola": {
+      "slug": "caf-2028-angola-betting-guide",
+      "posted_at": "2026-12-31T02:49:58.244126+00:00"
     }
   },
   "last_run": {
-    "checked_at": "2026-12-31T00:49:10.194022+00:00",
-    "candidates_available": 191,
+    "checked_at": "2026-12-31T02:50:03.701223+00:00",
+    "candidates_available": 188,
     "attempted": 3,
-    "written": 3,
+    "written": 2,
     "attempts": [
       {
-        "keyword": "CAN 2028 la CAF annoncera le pays hôte betting tips Zimbabwe",
-        "country": "Zimbabwe",
+        "keyword": "CAN 2028 la CAF annoncera le pays hôte betting tips Rwanda",
+        "country": "Rwanda",
         "result": "written",
-        "slug": "can-2028-host-reveal-betting-tips-zimbabwe"
+        "slug": "can-2028-caf-host-betting-tips-rwanda"
       },
       {
-        "keyword": "CAN 2028 la CAF annoncera le pays hôte betting tips Sierra Leone",
-        "country": "Sierra Leone",
-        "result": "written",
-        "slug": "can-2028-host-betting-tips-sierra-leone"
+        "keyword": "CAN 2028 la CAF annoncera le pays hôte betting tips Malawi",
+        "country": "Malawi",
+        "result": "failed",
+        "reason": "quality_gate: final line was 'Mobile money options such as Airtel Money Malawi and TNM Mpamba deliver instant deposits, making them the quickest route to start betting on CAN 2028 fixtures.', must be exactly '*18+ | Bet Responsibly | T&Cs Apply*'"
       },
       {
-        "keyword": "CAN 2028 la CAF annoncera le pays hôte betting tips Liberia",
-        "country": "Liberia",
+        "keyword": "CAN 2028 la CAF annoncera le pays hôte betting tips Angola",
+        "country": "Angola",
         "result": "written",
-        "slug": "can-2028-host-country-unveiled-liberia-betting-tips"
+        "slug": "caf-2028-angola-betting-guide"
       }
     ]
   }
