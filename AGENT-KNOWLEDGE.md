@@ -2144,3 +2144,8 @@ While following up on the blog-pipeline work above (checking whether the 3-5 pos
 - 31 Dec probes: one of three Kenyan networks got 403. Check country access from several networks.
 **Code Patterns**
 - Approval queue: `agents/python/publish_queue.py`. Deploy-copy fix-ups: `scripts/prepare_deploy_copy.py`.
+
+## 2026-12-31 — Publishing partly resumed (supersedes the PAUSED note above)
+- Owner approved re-enabling: breaking_news, transfer_news, rapidwombat_pull, rapidwombat_import. RapidWombat only queues; nothing planned publishes without approval.
+- Still disabled: agent_priority_content, agent_translate, content_backfill.
+- A deploy run can show success while the upload was skipped (cooldown). Confirm with `scripts/verify_live.py <run id or sha>`.
