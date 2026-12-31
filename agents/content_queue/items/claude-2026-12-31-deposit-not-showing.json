@@ -1,0 +1,54 @@
+{
+  "id": "claude-2026-12-31-deposit-not-showing",
+  "title": "Betting Deposit Not Showing? What to Do Next",
+  "slug": "betting-deposit-not-showing-mobile-money",
+  "excerpt": "Money gone from M-Pesa or MoMo but not in your betting account? Check these things, send support the right details and know the reversal routes.",
+  "body": "If money has left your mobile wallet but your betting account is not credited, check the confirmation message and your betting statement, then send the operator your phone number and transaction ID. Do not send a second payment to test it. The first one may still arrive or be traced.\n\n## Check these before you contact anyone\n\n1. Read the mobile money message. Confirm the amount, the recipient name and the business or account number.\n2. Open your statement or transaction history in the betting account.\n3. Refresh the page or log out and back in.\n4. Check which phone number paid. It may not be the number on your betting account.\n\nThe number matters. betPawa's Cameroon help page says a deposit made from a different phone number goes to the account linked to that number. Its Uganda FAQ says such a deposit does not arrive by itself, and asks you to contact support with the payment details.\n\n## Where the problem usually sits\n\n| What you see | Likely place to start | What to have ready |\n|---|---|---|\n| No money left your wallet | Your mobile money provider | Time, amount and any error message |\n| Money left, right recipient, no credit | The betting operator | Transaction ID and your phone number |\n| Paid from a second phone | The betting operator | Both phone numbers and the transaction ID |\n| Sent to the wrong person or number | Your mobile money provider, at once | The full confirmation message |\n\nThis table is a starting point rather than a rule. If one side cannot help, ask the other and quote the same transaction ID.\n\n## A message you can copy\n\n\"I paid [amount] on [date and time] from [phone number]. The transaction ID is [ID]. My betting account number or phone is [number], and the deposit is not showing.\"\n\nAttach a screenshot of the confirmation. Never share your mobile money PIN, betting password or one-time code, and be wary of anyone who messages you first offering to fix it.\n\n## Money sent to the wrong recipient\n\nIn Kenya, Safaricom's M-PESA reversal page says to forward the whole transaction message to 456. It says the process applies as long as the recipient has not used the money, and transaction charges are not reversed. A wrong Pay Bill payment is different, and Safaricom's Pay Bill terms describe reversal as best effort, so call customer care as well.\n\nIn Ghana, MTN's help centre describes a self-service route: dial *170#, choose My Wallet, then Reversal. The recipient gets a prompt to approve it. Menus can change, so follow what your phone shows.\n\nNeither route promises that you will get the money back. Act quickly, and do not treat a reversal as a way to cancel a bet or a deposit you regret.\n\n## If the operator does not resolve it\n\nKeep the ticket or reference number for every contact. If the operator does not answer or refuses without a reason, complain to the regulator that licensed it. An unlicensed site may give you no route at all.\n\nCheck licences before you deposit, not after a problem. Our [deposits and withdrawals guide](https://sifufinds.com/guides/deposits-and-withdrawals/) covers common delays, and the [M-Pesa betting page](https://sifufinds.com/betting/mpesa-betting-sites/) looks at that payment method for East African bettors. Country details are in our [Kenya](https://sifufinds.com/best-betting-in-kenya/) and [Ghana](https://sifufinds.com/best-betting-in-ghana/) betting guides.\n\n## FAQ\n\n### How long should I wait before contacting support?\n\nThere is no single time limit that applies to every operator. betPawa says successful deposits should show instantly, so if yours has not appeared after a refresh, it is reasonable to ask.\n\n### Should I pay again if the first deposit is missing?\n\nNo. You could end up with two payments gone and more money in play than you planned.\n\n### Can my mobile money provider add the money to my betting account?\n\nThe betting account belongs to the operator, so the operator has to credit it. The provider can help you confirm where the payment went.\n\n## Keep deposits under control\n\nA missing deposit can be stressful, especially if the money was needed elsewhere. Set a limit before you pay, using [deposit limits and time-outs](https://bettingbrainiac.com/blog-post/?post=responsible-gambling-tools-deposit-limits-time-outs-self-exclusion) where your operator offers them. Betting is for adults aged 18 and over, and free confidential help is available at BeGambleAware.org.\n",
+  "tags": [
+    "Kenya",
+    "Ghana",
+    "Uganda",
+    "M-Pesa",
+    "MTN MoMo"
+  ],
+  "search_intent": "Troubleshoot a mobile money deposit that has not been credited to a betting account",
+  "sources": [
+    {
+      "url": "https://www.betpawa.cm/help",
+      "checked": "2026-12-31"
+    },
+    {
+      "url": "https://www.betpawa.ug/faq",
+      "checked": "2026-12-31"
+    },
+    {
+      "url": "https://www.safaricom.co.ke/media-center-landing/terms-and-conditions/m-pesa-reversal",
+      "checked": "2026-12-31"
+    },
+    {
+      "url": "https://www.safaricom.co.ke/images/Downloads/Pay_Bill_Contract_Terms_and_Conditions.pdf",
+      "checked": "2026-12-31"
+    },
+    {
+      "url": "https://help-center.mtn.com.gh/hc/en-us/articles/28353061724946-Self-Initiated-MoMo-Reversal",
+      "checked": "2026-12-31"
+    },
+    {
+      "url": "https://paybillke.com/guides/betpawa-paybill-explained",
+      "checked": "2026-12-31"
+    }
+  ],
+  "review_notes": "IMPORTANT: none of the sources could be opened from the drafting session (network policy blocks them). Claims come from web search result excerpts only; 'checked' dates mean excerpt seen. Open the betPawa, Safaricom and MTN pages before approving: 456 reversal wording, Pay Bill best-effort wording, MTN *170# menu path. The Safaricom reversal page may be several years old. The BettingBrainiac slug was not confirmed in their sitemap (host blocked); it is the slug already used widely in this repo. Duplication: guides/deposits-and-withdrawals has only a two-sentence 'If money is missing' note and focuses on withdrawals; no blog post found on uncredited deposits.",
+  "source": "claude",
+  "author": "SifuFinds Editorial Team",
+  "category": "betting",
+  "status": "pending",
+  "problems": [],
+  "created_at": "2026-12-31T19:20:00+00:00",
+  "history": [
+    {
+      "at": "2026-12-31T19:20:00+00:00",
+      "event": "queued"
+    }
+  ]
+}
