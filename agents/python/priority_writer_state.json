@@ -4131,31 +4131,43 @@
     "CAN 2028 la CAF annoncera le pays hôte betting tips Namibia": {
       "slug": "can-2028-host-announcement-betting-tips-namibia",
       "posted_at": "2026-12-30T22:57:08.341421+00:00"
+    },
+    "CAN 2028 la CAF annoncera le pays hôte betting tips Zimbabwe": {
+      "slug": "can-2028-host-reveal-betting-tips-zimbabwe",
+      "posted_at": "2026-12-31T00:48:43.860685+00:00"
+    },
+    "CAN 2028 la CAF annoncera le pays hôte betting tips Sierra Leone": {
+      "slug": "can-2028-host-betting-tips-sierra-leone",
+      "posted_at": "2026-12-31T00:48:56.039190+00:00"
+    },
+    "CAN 2028 la CAF annoncera le pays hôte betting tips Liberia": {
+      "slug": "can-2028-host-country-unveiled-liberia-betting-tips",
+      "posted_at": "2026-12-31T00:49:06.686127+00:00"
     }
   },
   "last_run": {
-    "checked_at": "2026-12-30T22:57:12.368048+00:00",
-    "candidates_available": 193,
+    "checked_at": "2026-12-31T00:49:10.194022+00:00",
+    "candidates_available": 191,
     "attempted": 3,
-    "written": 2,
+    "written": 3,
     "attempts": [
       {
         "keyword": "CAN 2028 la CAF annoncera le pays hôte betting tips Zimbabwe",
         "country": "Zimbabwe",
-        "result": "failed",
-        "reason": "quality_gate: final line was 'The standard requirement is to wager the bonus amount five times. The minimum odds for each bet must be 1.40 or higher. The rollover must be completed within 30 days of the bonus being credited.', must be exactly '*18+ | Bet Responsibly | T&Cs Apply*'"
+        "result": "written",
+        "slug": "can-2028-host-reveal-betting-tips-zimbabwe"
       },
       {
-        "keyword": "CAN 2028 la CAF annoncera le pays hôte betting tips Mozambique",
-        "country": "Mozambique",
+        "keyword": "CAN 2028 la CAF annoncera le pays hôte betting tips Sierra Leone",
+        "country": "Sierra Leone",
         "result": "written",
-        "slug": "can-2028-la-caf-annoncera-pays-hote-betting-tips-mozambique"
+        "slug": "can-2028-host-betting-tips-sierra-leone"
       },
       {
-        "keyword": "CAN 2028 la CAF annoncera le pays hôte betting tips Namibia",
-        "country": "Namibia",
+        "keyword": "CAN 2028 la CAF annoncera le pays hôte betting tips Liberia",
+        "country": "Liberia",
         "result": "written",
-        "slug": "can-2028-host-announcement-betting-tips-namibia"
+        "slug": "can-2028-host-country-unveiled-liberia-betting-tips"
       }
     ]
   }
