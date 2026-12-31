@@ -2125,3 +2125,9 @@ While following up on the blog-pipeline work above (checking whether the 3-5 pos
 - Fixed: noindexed the 4 machine stub pages (mcp/, md/, well-known/, well-known/mcp/) that were in the sitemap.
 - Open (owner decision): slow the priority writer, noindex low-value translations/expired news.
 - The primary checkout had diverged badly from origin/main (ahead 21114, behind 2360). Audit and commit from a fresh clone until it is reconciled.
+
+## 2026-12-31 — Hostinger country block and audit fixes (Errors to Never Repeat)
+- US clients got 403 "Your country is not allowed to access this resource" from between 29 Dec 17:14 and 22:43 UTC. It is a Hostinger setting, not repo code. GitHub runners are in the US, so live checks and the deploy-stamp poll fail while it is on. Real Googlebot still crawled on 30-31 Dec.
+- `check_indexability.py --live` only warned on 403, so nothing failed. A country block is now CRITICAL, and `site_monitor.yml` goes red on it.
+- Removed: random-country redirect for non-African visitors; `sed` overwrite of `sitemap.xml` lastmod; retired sitemap pings.
+- Publishing slowed: priority writer once a day, translations weekly.

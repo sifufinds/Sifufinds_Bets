@@ -273,3 +273,16 @@ jobs:
           echo "Google blocked: ${{ steps.indexability.outputs.blocked || '0' }}"
           echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
           exit 0
+
+      # The one step allowed to turn this workflow red: a redeploy cannot fix a
+      # Hostinger country block, so a human has to see it. GitHub runners are in
+      # the US. Added 2026-12-31 after the block went unnoticed for two days.
+      - name: Fail if Hostinger is blocking US visitors
+        if: always()
+        run: |
+          BODY=$(curl -s --max-time 20 "https://sifufinds.com/robots.txt" || true)
+          if echo "$BODY" | grep -qi "country is not allowed"; then
+            echo "::error::sifufinds.com is blocking US visitors. Remove the country block in Hostinger hPanel."
+            exit 1
+          fi
+          echo "OK   no country block seen from this runner"

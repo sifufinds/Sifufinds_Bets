@@ -40,7 +40,9 @@ name: Priority Content — write evergreen guides + country trending posts from 
 
 on:
   schedule:
-    - cron: "0 */2 * * *"
+    # One cycle a day (was a ~2h loop until 2026-12-31): Google was not crawling
+    # the volume we published.
+    - cron: "20 4 * * *"
   workflow_dispatch:
     inputs:
       count:
@@ -223,6 +225,8 @@ jobs:
                 git commit -m "content: priority guides $(date -u '+%Y-%m-%d %H:%M') UTC (merged)" --allow-empty
               done
             fi
+
+            break  # one cycle per run, see the schedule above
 
             NOW=$(date +%s)
             ITER_ELAPSED=$(( NOW - ITER_START ))

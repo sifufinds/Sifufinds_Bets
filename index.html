@@ -57,17 +57,9 @@
   Promise.race([req,timeout]).then(function(d){
     var code=(d&&d.country_code||'').toUpperCase();
     if(MAP[code]){stamp(code);localStorage.setItem('sf_cty_geo',code);go(code);return;}
-    // 2026-11-13 (user request): a successfully detected NON-African visitor (e.g. UK)
-    // is sent to a different random country page on every visit, never sticky, never
-    // the same one twice in a row. A failed/timed-out lookup (code '') still renders
-    // this generic page in place rather than guessing.
-    if(code){
-      var keys=Object.keys(MAP),last=localStorage.getItem('sf_cty_rot')||'';
-      var pool=keys.filter(function(k){return k!==last;});
-      var pick=pool[Math.floor(Math.random()*pool.length)];
-      localStorage.setItem('sf_cty_rot',pick);
-      go(pick);
-    }
+    // Everyone else (non-African, unknown, failed lookup) stays on this generic page.
+    // Never send them to a random country: Googlebot renders from the US and would
+    // see "/" bouncing between country pages (removed 2026-12-31).
   }).catch(function(){/* no redirect — render this generic homepage as-is */});
 })();
 </script>
