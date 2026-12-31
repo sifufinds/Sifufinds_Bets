@@ -34,6 +34,7 @@ QUEUE = REPO_ROOT / "agents" / "content_queue"
 POSTS = REPO_ROOT / "blog" / "posts.json"
 
 SLOTS = {1: "rapidwombat", 2: "claude", 3: "claude"}
+EXIT_UNFILLED = 3
 MIN_WORDS = {"rapidwombat": 300, "claude": 500}
 TITLE_LEN = (20, 70)
 EXCERPT_LEN = (50, 160)
@@ -269,7 +270,7 @@ def publish(slot: int, dry_run: bool) -> int:
         print(f"  ✓  published /blog/{item['slug']}/")
         return 0
     print(f"  ✗  slot {slot}: no approved {source} article is ready")
-    return 3
+    return EXIT_UNFILLED
 
 
 def main() -> None:
