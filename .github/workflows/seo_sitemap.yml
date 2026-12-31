@@ -31,24 +31,19 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Update sitemap lastmod dates
-        run: |
-          TODAY=$(date -u '+%Y-%m-%d')
-          # Replace all lastmod dates in sitemap.xml with today's date
-          sed -i "s|<lastmod>[0-9]\{4\}-[0-9]\{2\}-[0-9]\{2\}</lastmod>|<lastmod>${TODAY}</lastmod>|g" sitemap.xml
-          echo "Sitemap lastmod updated to ${TODAY}"
-          python3 gen_html_sitemap.py
+      - name: Refresh HTML sitemap
+        run: python3 gen_html_sitemap.py
 
       - name: Commit updated sitemap
         run: |
           git config --local user.email "seo@sifufinds.com"
           git config --local user.name "SifuFinds SEO Bot"
-          git add sitemap.xml site-map
+          git add site-map
           if git diff --cached --quiet; then
-            echo "No sitemap changes"
+            echo "No site-map changes"
             exit 0
           fi
-          git commit -m "seo: update sitemap lastmod to $(date -u '+%Y-%m-%d')"
+          git commit -m "seo: refresh HTML sitemap"
 
           # Retry push up to 5 times — handles concurrent bot pushes
           for _attempt in 1 2 3 4 5; do
@@ -65,16 +60,3 @@ jobs:
             git fetch origin main
             git rebase FETCH_HEAD -X theirs || git rebase --abort
           done
-
-      # ── Ping search engines so they re-crawl immediately ─────────────
-      - name: Ping Google Search Console
-        run: |
-          STATUS=$(curl -s -o /dev/null -w "%{http_code}" \
-            "https://www.google.com/ping?sitemap=https://sifufinds.com/sitemap.xml")
-          echo "Google ping status: $STATUS"
-
-      - name: Ping Bing Webmaster Tools
-        run: |
-          STATUS=$(curl -s -o /dev/null -w "%{http_code}" \
-            "https://www.bing.com/ping?sitemap=https://sifufinds.com/sitemap.xml")
-          echo "Bing ping status: $STATUS"

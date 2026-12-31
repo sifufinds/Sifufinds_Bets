@@ -27,7 +27,7 @@ A visitor detected in a supported country goes to that country's page. Everyone 
 | 2 | Claude | 12:10 |
 | 3 | Claude | 17:10 |
 
-Breaking news and transfer news publish on their own schedules and are not counted in these slots.
+Breaking news and transfer news are not counted in these slots. On 31 December 2026 their workflows, and the priority writer, translation, backfill and RapidWombat workflows, were disabled in GitHub Actions. Re-enable them only when the owner asks.
 The two-hourly evergreen writer (`agent_priority_content.yml`) is manual-only.
 
 ### Approve, reject, publish

@@ -224,6 +224,8 @@ jobs:
               done
             fi
 
+            break  # one cycle per run, see the schedule above
+
             NOW=$(date +%s)
             ITER_ELAPSED=$(( NOW - ITER_START ))
             SLEEP_FOR=$(( CYCLE_SECONDS - ITER_ELAPSED ))

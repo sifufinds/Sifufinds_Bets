@@ -57,8 +57,9 @@
   Promise.race([req,timeout]).then(function(d){
     var code=(d&&d.country_code||'').toUpperCase();
     if(MAP[code]){stamp(code);localStorage.setItem('sf_cty_geo',code);go(code);return;}
-    // Visitors outside the supported countries (including the UK admin and
-    // search crawlers rendering from the US) stay on this generic page.
+    // Everyone else (non-African, unknown, failed lookup) stays on this generic page.
+    // Never send them to a random country: Googlebot renders from the US and would
+    // see "/" bouncing between country pages (removed 2026-12-31).
   }).catch(function(){/* no redirect — render this generic homepage as-is */});
 })();
 </script>

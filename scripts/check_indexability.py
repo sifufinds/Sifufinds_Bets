@@ -34,6 +34,7 @@ import json
 import os
 import re
 import sys
+import urllib.error
 import urllib.request
 from pathlib import Path
 
@@ -93,6 +94,12 @@ def _noindex_exclusions() -> set[str]:
                     excluded.add(f"blog/{p['slug']}/index.html")
         except Exception:
             pass
+    # Translated blog pages are intentionally noindex (see
+    # INDEXED_TRANSLATIONS in gen_blog_post_pages.py for the exceptions).
+    for page in (ROOT / "blog").glob("*/index.html"):
+        if re.search(r"-(fr|de|es|pt|sw)$", page.parent.name) and \
+                'data-locale="' in page.read_text(errors="ignore"):
+            excluded.add(f"blog/{page.parent.name}/index.html")
     return excluded
 
 
@@ -307,6 +314,13 @@ def check_sitemap_vs_robots() -> None:
 
 # ── 5. live probe (optional, network required) ────────────────────────────────
 
+def _is_country_block(err: Exception) -> bool:
+    """Hostinger's geo block. Other 403s can be its bot protection, so only warn on those."""
+    if not isinstance(err, urllib.error.HTTPError) or err.code != 403:
+        return False
+    return b"country is not allowed" in err.read(2000).lower()
+
+
 def check_live() -> None:
     print("\n── Live probe (production) ──")
     try:
@@ -321,7 +335,10 @@ def check_live() -> None:
         else:
             print(f"  OK  live robots.txt reachable ({status})")
     except Exception as e:
-        print(f"  WARN could not reach live robots.txt: {e}")
+        if _is_country_block(e):
+            issue(CRITICAL, "live_country_block", "robots.txt", "Hostinger is blocking this country (HTTP 403)")
+        else:
+            print(f"  WARN could not reach live robots.txt: {e}")
 
     try:
         req = urllib.request.Request(f"{SITE_URL}/", headers={"User-Agent": "Googlebot"})
@@ -335,7 +352,10 @@ def check_live() -> None:
         else:
             print(f"  OK  live homepage reachable to Googlebot UA ({status})")
     except Exception as e:
-        print(f"  WARN could not reach live homepage: {e}")
+        if _is_country_block(e):
+            issue(CRITICAL, "live_country_block", "/", "Hostinger is blocking this country (HTTP 403)")
+        else:
+            print(f"  WARN could not reach live homepage: {e}")
 
 
 # ── main ──────────────────────────────────────────────────────────────────────
@@ -386,6 +406,8 @@ def main() -> int:
     if critical and args.fix:
         # Re-run detection once more after fixes to confirm they actually resolved.
         issues.clear()
+        if args.live:
+            check_live()
         check_robots_txt(False)
         check_noindex(False)
         check_event_schema(False)

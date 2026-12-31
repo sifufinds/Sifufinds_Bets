@@ -2126,6 +2126,17 @@ While following up on the blog-pipeline work above (checking whether the 3-5 pos
 - Open (owner decision): slow the priority writer, noindex low-value translations/expired news.
 - The primary checkout had diverged badly from origin/main (ahead 21114, behind 2360). Audit and commit from a fresh clone until it is reconciled.
 
+## 2026-12-31 — Hostinger country block and audit fixes (Errors to Never Repeat)
+- US clients got 403 "Your country is not allowed to access this resource" from between 29 Dec 17:14 and 22:43 UTC. It is a Hostinger setting, not repo code. GitHub runners are in the US, so live checks and the deploy-stamp poll fail while it is on. Real Googlebot still crawled on 30-31 Dec.
+- `check_indexability.py --live` only warned on 403, so nothing failed. A country block is now CRITICAL, and `site_monitor.yml` goes red on it.
+- Removed: random-country redirect for non-African visitors; `sed` overwrite of `sitemap.xml` lastmod; retired sitemap pings.
+- Publishing slowed: priority writer once a day, translations weekly.
+## 2026-12-31 — Indexing fixes (stage 2, part 1)
+- Publishing is PAUSED at the owner's request: breaking_news, transfer_news, agent_priority_content, agent_translate, content_backfill, rapidwombat_pull, rapidwombat_import are disabled. Do not re-enable without the owner. While import is off, webhook articles are not published.
+- "Crawled - not indexed" on accumulator pages was not noindex: last Google crawl was 12-18 Jul. Read lastCrawlTime before judging the current page.
+- Blog country links now point to best-betting-in-<c> (was best-bonus-in-<c>).
+- Translated blog pages are noindex except INDEXED_TRANSLATIONS. 330 of 577 had no translation entry and were never rebuilt; noindex_leftover_translations() covers them.
+
 ## 2026-12-31 — Deploy verification, access and publishing queue
 **Errors to Never Repeat**
 - The CDN answers US IPs with 403, so GitHub runners cannot `curl` the live site. Verify with `scripts/verify_live.py`. Runs polled until the job timeout and showed "cancelled" although the upload went live.

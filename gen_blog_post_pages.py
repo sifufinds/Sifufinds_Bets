@@ -1338,33 +1338,33 @@ def official_bookmaker_url(brand_name: str) -> str | None:
 
 # Country page slugs and keywords that trigger a link to the country page
 COUNTRY_LINKS = {
-    'nigeria':       ('Nigeria betting guide',      '../../best-bonus-in-nigeria/'),
-    'nigerian':      ('Nigeria betting guide',      '../../best-bonus-in-nigeria/'),
-    'kenyan':        ('Kenya betting guide',        '../../best-bonus-in-kenya/'),
-    'kenya':         ('Kenya betting guide',        '../../best-bonus-in-kenya/'),
-    'ghana':         ('Ghana betting guide',        '../../best-bonus-in-ghana/'),
-    'ghanaian':      ('Ghana betting guide',        '../../best-bonus-in-ghana/'),
-    'south africa':  ('South Africa guide',         '../../best-bonus-in-south-africa/'),
-    'south african': ('South Africa guide',         '../../best-bonus-in-south-africa/'),
-    'tanzania':      ('Tanzania betting guide',     '../../best-bonus-in-tanzania/'),
-    'uganda':        ('Uganda betting guide',       '../../best-bonus-in-uganda/'),
-    'zambia':        ('Zambia betting guide',       '../../best-bonus-in-zambia/'),
-    'ethiopia':      ('Ethiopia betting guide',     '../../best-bonus-in-ethiopia/'),
-    'ethiopia':      ('Ethiopia betting guide',     '../../best-bonus-in-ethiopia/'),
-    'egypt':         ('Egypt betting guide',        '../../best-bonus-in-egypt/'),
-    'morocco':       ('Morocco betting guide',      '../../best-bonus-in-morocco/'),
-    'cameroon':      ('Cameroon guide',             '../../best-bonus-in-cameroon/'),
-    'senegal':       ('Senegal guide',              '../../best-bonus-in-senegal/'),
-    'zimbabwe':      ('Zimbabwe guide',             '../../best-bonus-in-zimbabwe/'),
-    'ivory coast':   ('Ivory Coast betting guide',  '../../best-bonus-in-ivory-coast/'),
-    "côte d'ivoire": ('Ivory Coast betting guide',  '../../best-bonus-in-ivory-coast/'),
-    'rwanda':        ('Rwanda betting guide',       '../../best-bonus-in-rwanda/'),
-    'angola':        ('Angola betting guide',       '../../best-bonus-in-angola/'),
-    'dr congo':      ('DR Congo betting guide',     '../../best-bonus-in-dr-congo/'),
-    'mozambique':    ('Mozambique betting guide',   '../../best-bonus-in-mozambique/'),
-    'botswana':      ('Botswana betting guide',     '../../best-bonus-in-botswana/'),
-    'namibia':       ('Namibia betting guide',      '../../best-bonus-in-namibia/'),
-    'malawi':        ('Malawi betting guide',       '../../best-bonus-in-malawi/'),
+    'nigeria':       ('Nigeria betting guide',      '../../best-betting-in-nigeria/'),
+    'nigerian':      ('Nigeria betting guide',      '../../best-betting-in-nigeria/'),
+    'kenyan':        ('Kenya betting guide',        '../../best-betting-in-kenya/'),
+    'kenya':         ('Kenya betting guide',        '../../best-betting-in-kenya/'),
+    'ghana':         ('Ghana betting guide',        '../../best-betting-in-ghana/'),
+    'ghanaian':      ('Ghana betting guide',        '../../best-betting-in-ghana/'),
+    'south africa':  ('South Africa guide',         '../../best-betting-in-south-africa/'),
+    'south african': ('South Africa guide',         '../../best-betting-in-south-africa/'),
+    'tanzania':      ('Tanzania betting guide',     '../../best-betting-in-tanzania/'),
+    'uganda':        ('Uganda betting guide',       '../../best-betting-in-uganda/'),
+    'zambia':        ('Zambia betting guide',       '../../best-betting-in-zambia/'),
+    'ethiopia':      ('Ethiopia betting guide',     '../../best-betting-in-ethiopia/'),
+    'ethiopia':      ('Ethiopia betting guide',     '../../best-betting-in-ethiopia/'),
+    'egypt':         ('Egypt betting guide',        '../../best-betting-in-egypt/'),
+    'morocco':       ('Morocco betting guide',      '../../best-betting-in-morocco/'),
+    'cameroon':      ('Cameroon guide',             '../../best-betting-in-cameroon/'),
+    'senegal':       ('Senegal guide',              '../../best-betting-in-senegal/'),
+    'zimbabwe':      ('Zimbabwe guide',             '../../best-betting-in-zimbabwe/'),
+    'ivory coast':   ('Ivory Coast betting guide',  '../../best-betting-in-ivory-coast/'),
+    "côte d'ivoire": ('Ivory Coast betting guide',  '../../best-betting-in-ivory-coast/'),
+    'rwanda':        ('Rwanda betting guide',       '../../best-betting-in-rwanda/'),
+    'angola':        ('Angola betting guide',       '../../best-betting-in-angola/'),
+    'dr congo':      ('DR Congo betting guide',     '../../best-betting-in-dr-congo/'),
+    'mozambique':    ('Mozambique betting guide',   '../../best-betting-in-mozambique/'),
+    'botswana':      ('Botswana betting guide',     '../../best-betting-in-botswana/'),
+    'namibia':       ('Namibia betting guide',      '../../best-betting-in-namibia/'),
+    'malawi':        ('Malawi betting guide',       '../../best-betting-in-malawi/'),
 }
 
 def _load_bookmaker_entries() -> list[dict]:
@@ -1405,21 +1405,21 @@ CORE_LINKS = [
 # Only the FIRST match per pattern is linked. All use target="_blank" rel="noopener noreferrer".
 # Maps tag / category values to internal country page links for the resources box
 _TAG_COUNTRY: dict[str, tuple[str, str]] = {
-    'nigeria':      ('Nigeria Betting Guide',     '../../best-bonus-in-nigeria/'),
-    'kenya':        ('Kenya Betting Guide',       '../../best-bonus-in-kenya/'),
-    'ghana':        ('Ghana Betting Guide',       '../../best-bonus-in-ghana/'),
-    'south africa': ('South Africa Betting Guide','../../best-bonus-in-south-africa/'),
-    'tanzania':     ('Tanzania Betting Guide',    '../../best-bonus-in-tanzania/'),
-    'uganda':       ('Uganda Betting Guide',      '../../best-bonus-in-uganda/'),
-    'zambia':       ('Zambia Betting Guide',      '../../best-bonus-in-zambia/'),
-    'ethiopia':     ('Ethiopia Betting Guide',    '../../best-bonus-in-ethiopia/'),
-    'ivory coast':  ('Ivory Coast Betting Guide', '../../best-bonus-in-ivory-coast/'),
-    'cameroon':     ('Cameroon Betting Guide',    '../../best-bonus-in-cameroon/'),
-    'senegal':      ('Senegal Betting Guide',     '../../best-bonus-in-senegal/'),
-    'zimbabwe':     ('Zimbabwe Betting Guide',    '../../best-bonus-in-zimbabwe/'),
-    'rwanda':       ('Rwanda Betting Guide',      '../../best-bonus-in-rwanda/'),
-    'egypt':        ('Egypt Betting Guide',       '../../best-bonus-in-egypt/'),
-    'morocco':      ('Morocco Betting Guide',     '../../best-bonus-in-morocco/'),
+    'nigeria':      ('Nigeria Betting Guide',     '../../best-betting-in-nigeria/'),
+    'kenya':        ('Kenya Betting Guide',       '../../best-betting-in-kenya/'),
+    'ghana':        ('Ghana Betting Guide',       '../../best-betting-in-ghana/'),
+    'south africa': ('South Africa Betting Guide','../../best-betting-in-south-africa/'),
+    'tanzania':     ('Tanzania Betting Guide',    '../../best-betting-in-tanzania/'),
+    'uganda':       ('Uganda Betting Guide',      '../../best-betting-in-uganda/'),
+    'zambia':       ('Zambia Betting Guide',      '../../best-betting-in-zambia/'),
+    'ethiopia':     ('Ethiopia Betting Guide',    '../../best-betting-in-ethiopia/'),
+    'ivory coast':  ('Ivory Coast Betting Guide', '../../best-betting-in-ivory-coast/'),
+    'cameroon':     ('Cameroon Betting Guide',    '../../best-betting-in-cameroon/'),
+    'senegal':      ('Senegal Betting Guide',     '../../best-betting-in-senegal/'),
+    'zimbabwe':     ('Zimbabwe Betting Guide',    '../../best-betting-in-zimbabwe/'),
+    'rwanda':       ('Rwanda Betting Guide',      '../../best-betting-in-rwanda/'),
+    'egypt':        ('Egypt Betting Guide',       '../../best-betting-in-egypt/'),
+    'morocco':      ('Morocco Betting Guide',     '../../best-betting-in-morocco/'),
 }
 
 # Maps sport category to one authoritative external link
@@ -1955,6 +1955,10 @@ _ALL_POSTS: list = []
 # — country pages, bookmaker reviews, tools, external authority links — keeps
 # working unmodified for translated pages too.
 LOCALES = ['fr', 'de', 'es', 'pt', 'sw']
+# Translated pages are noindex (2026-12-31 indexing audit): 577 of them had one
+# Search Console impression between them in 16 months. Only the pages listed
+# here stay indexable and appear in hreflang.
+INDEXED_TRANSLATIONS = {'betika-review-sw'}
 OG_LOCALE = {'en': 'en_GB', 'fr': 'fr_FR', 'de': 'de_DE', 'es': 'es_ES', 'pt': 'pt_PT', 'sw': 'sw_KE'}
 TRANSLATIONS_DIR = os.path.join(BASE, 'blog', 'translations')
 
@@ -1966,6 +1970,28 @@ def load_translations(locale: str) -> dict:
         return {}
     with open(path, 'r', encoding='utf-8') as f:
         return json.load(f)
+
+
+def noindex_leftover_translations(blog_dir: str) -> int:
+    """noindex translated pages that no translation file rebuilds any more."""
+    changed = 0
+    for name in os.listdir(blog_dir):
+        path = os.path.join(blog_dir, name, 'index.html')
+        if name in INDEXED_TRANSLATIONS or not re.search(r'-(%s)$' % '|'.join(LOCALES), name):
+            continue
+        if not os.path.exists(path):
+            continue
+        with open(path, encoding='utf-8') as f:
+            html = f.read()
+        if 'data-locale="' not in html:
+            continue
+        new = re.sub(r'(<meta name="robots" content=")[^"]*(")', r'\1noindex, follow\2', html, count=1)
+        new = re.sub(r'<link rel="alternate" hreflang="[^"]*"[^>]*>\n?', '', new)
+        if new != html:
+            with open(path, 'w', encoding='utf-8') as f:
+                f.write(new)
+            changed += 1
+    return changed
 
 
 def build_post_page(post: dict, locale: str = 'en', translations: dict | None = None,
@@ -1998,10 +2024,12 @@ def build_post_page(post: dict, locale: str = 'en', translations: dict | None = 
     out_slug = slug if locale == 'en' else f'{slug}-{locale}'
     hreflang_links = '\n'.join(
         f'<link rel="alternate" hreflang="{lg}" href="https://sifufinds.com/blog/{slug if lg == "en" else slug + "-" + lg}/">'
-        for lg in ['en'] + (available_locales or [])
+        for lg in ['en'] + [l for l in (available_locales or []) if f'{slug}-{l}' in INDEXED_TRANSLATIONS]
     )
     hreflang_links += f'\n<link rel="alternate" hreflang="x-default" href="https://sifufinds.com/blog/{slug}/">'
     html_lang_attr = f'lang="{locale}"' + ('' if locale == 'en' else f' data-locale="{locale}"')
+    if locale != 'en' and out_slug not in INDEXED_TRANSLATIONS:
+        hreflang_links = ''
     body_html = markdown_to_html(body_md)
     body_html = inject_contextual_links(body_html, post)
     body_html = inject_external_links(body_html)
@@ -2096,7 +2124,7 @@ def build_post_page(post: dict, locale: str = 'en', translations: dict | None = 
     # translations but its noindex target, bet9ja-vs-sportybet-nigeria-2026,
     # had none — cascading noindex would have deindexed the only fr/de
     # coverage of that topic with no replacement, not fixed a duplicate).
-    noindex = (post.get('noindex', False) or is_thin_post(post)) if locale == 'en' else False
+    noindex = (post.get('noindex', False) or is_thin_post(post)) if locale == 'en' else out_slug not in INDEXED_TRANSLATIONS
     canonical_href = canonical_override if canonical_override else canonical
     robots_content = ('noindex, follow' if noindex
                       else 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1')
@@ -2660,6 +2688,8 @@ def main():
             pages_created += 1
             marker = '↻' if force else '✓'
             print(f'  {marker}  blog/{out_slug}/index.html')
+
+    print(f'  noindexed {noindex_leftover_translations(blog_dir)} leftover translated pages')
 
     print(f'\n✅  {pages_created} static blog post pages created ({pages_skipped} already existed).')
     print(f'    Total blog posts in JSON: {len(data["posts"])}')
