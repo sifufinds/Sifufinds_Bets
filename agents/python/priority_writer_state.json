@@ -4155,31 +4155,39 @@
     "CAN 2028 la CAF annoncera le pays hôte betting tips Botswana": {
       "slug": "can-2028-la-caf-annoncera-le-pays-hote-betting-tips-botswana",
       "posted_at": "2026-12-31T04:56:35.273713+00:00"
+    },
+    "South African rugby's 2026 Glory, heartbreak everything between betting tips Kenya": {
+      "slug": "south-african-rugby-2026-betting-tips-kenya",
+      "posted_at": "2026-12-31T12:54:45.806807+00:00"
+    },
+    "Former Black Stars coach Chris Hughton awarded OBE betting tips Ghana": {
+      "slug": "chris-hughton-obe-betting-tips-ghana",
+      "posted_at": "2026-12-31T12:55:17.168343+00:00"
     }
   },
   "last_run": {
-    "checked_at": "2026-12-31T10:54:39.132522+00:00",
+    "checked_at": "2026-12-31T12:55:21.008991+00:00",
     "candidates_available": 198,
     "attempted": 3,
-    "written": 0,
+    "written": 2,
     "attempts": [
       {
         "keyword": "FULL LIST Top 10 goalkeepers most clean sheets betting tips Nigeria",
         "country": "Nigeria",
         "result": "failed",
-        "reason": "quality_gate: final line was 'OPay and PalmPay typically process withdrawals within a few hours, making them the quickest options for most Nigerian bettors. Bank transfers can take up to one business day.', must be exactly '*18+ | Bet Responsibly | T&Cs Apply*'"
+        "reason": "quality_gate: final line was 'Log into your account, locate the responsible‑gaming or self‑exclusion section, and follow the prompts to suspend betting for a chosen period. You can also contact the NLRC for additional assistance.', must be exactly '*18+ | Bet Responsibly | T&Cs Apply*'"
       },
       {
         "keyword": "South African rugby's 2026 Glory, heartbreak everything between betting tips Kenya",
         "country": "Kenya",
-        "result": "failed",
-        "reason": "quality_gate: found a stray '#' character inside a '### ' FAQ heading line (e.g. a doubled '### ### question' marker) — the heading must contain only the question text after '### '"
+        "result": "written",
+        "slug": "south-african-rugby-2026-betting-tips-kenya"
       },
       {
         "keyword": "Former Black Stars coach Chris Hughton awarded OBE betting tips Ghana",
         "country": "Ghana",
-        "result": "failed",
-        "reason": "quality_gate: final line was 'No, the OBE award is a recognition of Chris Hughton’s coaching achievements.  The betting offers are independent promotions from the bookmakers listed above.', must be exactly '*18+ | Bet Responsibly | T&Cs Apply*'"
+        "result": "written",
+        "slug": "chris-hughton-obe-betting-tips-ghana"
       }
     ]
   }
