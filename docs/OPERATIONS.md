@@ -42,14 +42,20 @@ The daily pull (06:30 UTC) and the webhook only add articles to the queue. Needs
 Manual import: save `{"id":..,"title":..,"content":..}` and run `python3 agents/python/agent_rapidwombat_import.py --payload-file file.json --queue`.
 
 ### Claude drafts
-No paid LLM API is used by this repo. Drafts come from a Claude Code session or a scheduled Claude task that follows these rules:
+No paid LLM API is used by this repo. Drafts come from the daily scheduled task described in `docs/DRAFTING.md`, or a Claude Code session, following these rules:
 pick from Search Console queries and gaps in existing pages; check `posts.json` for the same intent; verify time-sensitive facts at the source and record url and date in `sources`; follow `CONTENT-RULEBOOK.md` and the voice rules in `CLAUDE.md`; add with `publish_queue.py add draft.json`. Never approve your own drafts.
-Draft fields: id, source, title, slug, excerpt, body (markdown), author, category, tags, sources.
+Draft fields: id, source, title, slug, excerpt, body (markdown), author, category, tags, sources, search_intent, review_notes.
+Set `updates` to an existing post's slug to rewrite that post in place instead of creating a competing page.
+
+### How a slot runs
+Each slot takes new drafts from `claude/drafts-*` branches, publishes one approved article, runs the validators and pushes. A second run 90 minutes later retries. An article that fails the validators is marked failed and the next one is tried; if the site fails them without the article, nothing is published. A separate job then waits for the live site to show the commit, re-dispatching the deploy if needed. An empty slot or failed article opens one issue.
+Pull requests rehearse all three slots on test articles (`scripts/rehearse_publishing.py`); nothing is published.
 
 ### Pause and resume
 Set `"paused": true` in `agents/content_queue/settings.json`; set it back to resume.
 
 ## Weekly review
+Report: `docs/WEEKLY-REPORT.md`.
 Run `scripts/content_inventory.py` after updating `docs/gsc_pages.csv` from Search Console. Compare clicks, impressions, position, CTR, and URL Inspection status of the priority pages and each new article. Do not call a page indexed unless URL Inspection says so.
 
 ## Troubleshooting
