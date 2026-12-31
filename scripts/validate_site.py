@@ -26,7 +26,7 @@ SITE_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SKIP_DIRS = {
     ".git", ".venv", ".github", ".claude",
     "__pycache__", "node_modules",
-    "agents", "firecrawl", "geo-content-writer", "supabase",
+    "agents", "firecrawl", "geo-content-writer", "supabase", "docs",
     "data", "assets", "scripts", "brands",
     "translations",  # blog/translations/ — build-time source JSON, never a served page
 }
