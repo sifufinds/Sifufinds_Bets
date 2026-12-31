@@ -2149,3 +2149,12 @@ While following up on the blog-pipeline work above (checking whether the 3-5 pos
 - Owner approved re-enabling: breaking_news, transfer_news, rapidwombat_pull, rapidwombat_import. RapidWombat only queues; nothing planned publishes without approval.
 - Still disabled: agent_priority_content, agent_translate, content_backfill.
 - A deploy run can show success while the upload was skipped (cooldown). Confirm with `scripts/verify_live.py <run id or sha>`.
+
+## 2026-12-31: Publishing queue phase 2 and site audit
+
+- Commits pushed with `GITHUB_TOKEN` do not trigger the deploy workflow. The publishing queue dispatches it and waits for the live build stamp (`scripts/wait_live.py`).
+- `gen_blog_post_pages.py` skips pages that exist. Rewriting a post in place means deleting its page first (queue `updates` field).
+- `/blog/` loads `posts-data.js` (26.8 MB, 8.5 MB compressed) as a blocking script. Open problem, see `docs/AUDIT-2026-12-31.md`.
+- gra.go.ke's TLS certificate expired on 25 July 2026, so link checkers fail on a genuine regulator URL.
+- PageSpeed Insights without a key returned 429 (quota). The US country block also stops US-hosted tools reaching the site.
+- On the owner's Mac the repo `.venv` sits on iCloud-synced Desktop with files offloaded: importing g4f from it hangs. Stub it for local tests.

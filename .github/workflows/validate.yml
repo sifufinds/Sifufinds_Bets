@@ -34,3 +34,17 @@ jobs:
           python3 scripts/soften_licence_claims.py --apply --root .
           python3 scripts/hide_brands.py --apply
           python3 scripts/prepare_deploy_copy.py --root .
+
+  rehearsal:
+    name: Rehearse all three publishing slots (nothing is committed)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: |
+          pip install requests python-dotenv Pillow beautifulsoup4
+          sudo apt-get update -qq && sudo apt-get install -y -qq fonts-dejavu-core fonts-noto-color-emoji
+      - run: python3 scripts/rehearse_publishing.py
