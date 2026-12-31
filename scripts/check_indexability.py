@@ -94,6 +94,12 @@ def _noindex_exclusions() -> set[str]:
                     excluded.add(f"blog/{p['slug']}/index.html")
         except Exception:
             pass
+    # Translated blog pages are intentionally noindex (see
+    # INDEXED_TRANSLATIONS in gen_blog_post_pages.py for the exceptions).
+    for page in (ROOT / "blog").glob("*/index.html"):
+        if re.search(r"-(fr|de|es|pt|sw)$", page.parent.name) and \
+                'data-locale="' in page.read_text(errors="ignore"):
+            excluded.add(f"blog/{page.parent.name}/index.html")
     return excluded
 
 

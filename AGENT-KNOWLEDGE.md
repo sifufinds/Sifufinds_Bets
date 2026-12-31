@@ -2131,3 +2131,8 @@ While following up on the blog-pipeline work above (checking whether the 3-5 pos
 - `check_indexability.py --live` only warned on 403, so nothing failed. A country block is now CRITICAL, and `site_monitor.yml` goes red on it.
 - Removed: random-country redirect for non-African visitors; `sed` overwrite of `sitemap.xml` lastmod; retired sitemap pings.
 - Publishing slowed: priority writer once a day, translations weekly.
+## 2026-12-31 — Indexing fixes (stage 2, part 1)
+- Publishing is PAUSED at the owner's request: breaking_news, transfer_news, agent_priority_content, agent_translate, content_backfill, rapidwombat_pull, rapidwombat_import are disabled. Do not re-enable without the owner. While import is off, webhook articles are not published.
+- "Crawled - not indexed" on accumulator pages was not noindex: last Google crawl was 12-18 Jul. Read lastCrawlTime before judging the current page.
+- Blog country links now point to best-betting-in-<c> (was best-bonus-in-<c>).
+- Translated blog pages are noindex except INDEXED_TRANSLATIONS. 330 of 577 had no translation entry and were never rebuilt; noindex_leftover_translations() covers them.
