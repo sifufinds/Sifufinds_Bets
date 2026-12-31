@@ -62,5 +62,55 @@ class PublishQueueTest(unittest.TestCase):
             self.assertIn(expected, problems)
 
 
+    def test_rejected_article_never_publishes(self):
+        q.add(DRAFT)
+        q.set_status("claude-test", "rejected", "editorial rejection")
+        self.assertEqual(q.publish(2, False), 3)
+        self.assertEqual(self.saved, [])
+
+    def test_each_slot_only_publishes_its_assigned_source(self):
+        rapid = {**DRAFT, "id": "rapid-test", "source": "rapidwombat",
+                 "title": "African football betting guide from RapidWombat",
+                 "slug": "rapid-african-football-guide"}
+        claude_two = {**DRAFT, "id": "claude-test-two",
+                      "title": "How decimal odds work for Kenyan football",
+                      "slug": "decimal-odds-kenya"}
+        with mock.patch.object(q, "validate", return_value=[]):
+            q.add(rapid)
+            q.add(DRAFT)
+            q.add(claude_two)
+            q.set_status("rapid-test", "approved", "test")
+            q.set_status("claude-test", "approved", "test")
+            q.set_status("claude-test-two", "approved", "test")
+
+        self.assertEqual(q.publish(1, False), 0)
+        self.assertEqual(self.saved[0]["_source"], "rapidwombat")
+        self.assertEqual(q.publish(2, False), 0)
+        self.assertEqual(self.saved[0]["_source"], "claude")
+        self.assertEqual(self.saved[0]["id"], "claude-test")
+        self.assertEqual(q.publish(3, False), 0)
+        self.assertEqual(self.saved[0]["id"], "claude-test-two")
+
+    def test_invalid_approved_item_does_not_block_next_valid_item(self):
+        second = {**DRAFT, "id": "claude-test-two",
+                  "title": "How decimal odds work for Kenyan football",
+                  "slug": "decimal-odds-kenya"}
+        with mock.patch.object(q, "validate", return_value=[]):
+            q.add(DRAFT)
+            q.add(second)
+            q.set_status("claude-test", "approved", "test")
+            q.set_status("claude-test-two", "approved", "test")
+
+        with mock.patch.object(q, "validate", side_effect=[["factual check failed"], []]), \
+             mock.patch.object(q, "dead_links", return_value=[]):
+            self.assertEqual(q.publish(2, False), 0)
+
+        statuses = {item["id"]: item["status"] for item in q.items()}
+        self.assertEqual(statuses["claude-test"], "failed")
+        self.assertEqual(statuses["claude-test-two"], "published")
+        self.assertEqual(len(self.saved), 1)
+        self.assertEqual(self.saved[0]["id"], "claude-test-two")
+
+
 if __name__ == "__main__":
     unittest.main()
