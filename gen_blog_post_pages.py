@@ -953,7 +953,26 @@ def _reserved_site_titles() -> dict[str, str]:
     return reserved
 
 
-def resolve_title_collisions(posts: list, locale_translations: dict | None = None) -> None:
+def _existing_blog_titles() -> dict[str, str]:
+    """{out_slug: <title>} for every blog page already on disk."""
+    titles: dict[str, str] = {}
+    blog_dir = os.path.join(BASE, 'blog')
+    if not os.path.isdir(blog_dir):
+        return titles
+    for out_slug in sorted(os.listdir(blog_dir)):
+        try:
+            with open(os.path.join(blog_dir, out_slug, 'index.html'), encoding='utf-8', errors='ignore') as f:
+                content = f.read()
+        except OSError:
+            continue
+        m = re.search(r'<title>(.*?)</title>', content, re.IGNORECASE | re.DOTALL)
+        if m:
+            titles[out_slug] = m.group(1).strip()
+    return titles
+
+
+def resolve_title_collisions(posts: list, locale_translations: dict | None = None,
+                             keep_existing: bool = False) -> set[str]:
     """Ensure every post/locale-variant's rendered <title> tag is unique,
     and doesn't collide with any non-blog page's <title> either.
 
@@ -965,6 +984,11 @@ def resolve_title_collisions(posts: list, locale_translations: dict | None = Non
     titles collide independently of their English source. When a collision
     is found, disambiguate every occurrence after the first using
     distinctive words from that page's own out_slug.
+
+    keep_existing (incremental runs, which only write missing pages): pages
+    already on disk keep their title and new pages are fitted around them.
+    Returns the out_slugs of existing pages that already clash and therefore
+    have to be rewritten. The oldest post keeps the shared title.
     """
     global _TITLE_TAG_OVERRIDES
     _TITLE_TAG_OVERRIDES = {}
@@ -978,13 +1002,34 @@ def resolve_title_collisions(posts: list, locale_translations: dict | None = Non
         slug = post.get('slug')
         if not slug:
             continue
-        candidates.append((slug, post['title']))
+        published = str(post.get('published_at') or '')
+        candidates.append((slug, post['title'], published))
         for lg in locales:
             tr = locale_translations[lg].get(slug)
             if tr:
-                candidates.append((f'{slug}-{lg}', tr['title']))
+                candidates.append((f'{slug}-{lg}', tr['title'], published))
 
-    for out_slug, title in candidates:
+    stale: set[str] = set()
+    if keep_existing:
+        on_disk = _existing_blog_titles()
+        known = {c[0] for c in candidates}
+        # Pages with no post behind them can't be rewritten, so they go first.
+        for out_slug, existing in on_disk.items():
+            if out_slug not in known:
+                seen.setdefault(existing, out_slug)
+        candidates.sort(key=lambda c: c[2])
+        pending = []
+        for out_slug, title, published in candidates:
+            existing = on_disk.get(out_slug)
+            if existing is not None and existing not in seen:
+                seen[existing] = out_slug
+                continue
+            if existing is not None:
+                stale.add(out_slug)
+            pending.append((out_slug, title, published))
+        candidates = pending
+
+    for out_slug, title, _published in candidates:
         rendered = seo_title(title)
         if rendered not in seen:
             seen[rendered] = out_slug
@@ -1002,6 +1047,7 @@ def resolve_title_collisions(posts: list, locale_translations: dict | None = Non
             n += 1
         seen[candidate] = out_slug
         _TITLE_TAG_OVERRIDES[out_slug] = candidate
+    return stale
 
 
 def slugify(text: str) -> str:
@@ -2413,6 +2459,8 @@ _INTERNAL_LINK_RE = re.compile(r'(?<!!)\[([^\]]+)\]\((?:https://sifufinds\.com)?
 # "[text]([url](url))" -> "[text](url)"; "[Source](**3h ago**)" -> "Source" (the
 # writer sometimes puts a timestamp where the URL belongs, rendering href="<strong>").
 _NESTED_LINK_RE = re.compile(r'\[([^\]]+)\]\(\[[^\]]*\]\(([^)\s]+)\)\)')
+# "[text]([url](url)" with the closing bracket cut off -> "text".
+_UNCLOSED_LINK_RE = re.compile(r'\[([^\]]+)\]\(\[[^\]]*\]\([^)\s]*\)?')
 _NON_URL_LINK_RE = re.compile(r'(?<!!)\[([^\]]+)\]\((?![a-z][a-z0-9+.-]*:|/|\.|#)[^)]*[\s*<>][^)]*\)', re.I)
 
 
@@ -2448,6 +2496,7 @@ def sanitize_internal_links(posts: list) -> bool:
         if 'sifufinds.com/' not in body and '](' not in body:
             continue
         new_body = _NESTED_LINK_RE.sub(r'[\1](\2)', body)
+        new_body = _UNCLOSED_LINK_RE.sub(r'\1', new_body)
         new_body = _NON_URL_LINK_RE.sub(r'\1', new_body)
         new_body = _INTERNAL_LINK_RE.sub(resolve, new_body)
         if new_body != body:
@@ -2583,7 +2632,8 @@ def main():
 
     locale_translations = {lg: load_translations(lg) for lg in LOCALES}
     sanitize_translation_links(locale_translations)
-    resolve_title_collisions(data['posts'], locale_translations)
+    stale_titles = resolve_title_collisions(data['posts'], locale_translations,
+                                            keep_existing=not force)
 
     for post in data['posts']:
         slug = post.get('slug')
@@ -2597,7 +2647,7 @@ def main():
             post_dir = os.path.join(blog_dir, out_slug)
             out_path = os.path.join(post_dir, 'index.html')
 
-            if os.path.exists(out_path) and not force:
+            if os.path.exists(out_path) and not force and out_slug not in stale_titles:
                 pages_skipped += 1
                 continue
 

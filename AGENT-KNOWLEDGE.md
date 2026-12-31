@@ -2111,3 +2111,10 @@ While following up on the blog-pipeline work above (checking whether the 3-5 pos
 - Cause: `403 https://x.com/home` plus a Cloudflare challenge on GitHub runners, so the page never draws. Do not try to bypass the challenge.
 - Fix path: official API. Add repo secrets `X_API_SECRET`, `X_ACCESS_TOKEN`, `X_ACCESS_TOKEN_SECRET` (`X_API_KEY` exists). The code then uses the API automatically. Paid per post, and posts with a link cost far more.
 - `twitter_posts.yml` setup alone takes about 4 minutes; its timeout is now 15.
+
+### 2026-12-31 — Incremental page generation created duplicate <title> tags and blocked RapidWombat imports
+
+**Symptom**: RapidWombat runs failed `scripts/audit_titles.py` on duplicate titles belonging to other posts (country-targeted ones), e.g. the 27 and 29 December articles.
+**Cause**: without `--force`, `gen_blog_post_pages.py` writes only missing pages, but `resolve_title_collisions()` assigned titles as if every page were rewritten. The newest post (first in the list) got the plain title while an older page on disk still had it.
+**Fix**: incremental runs pass `keep_existing=True`: on-disk titles are reserved, and any pages already clashing are rewritten (oldest keeps the title). Test: `python3 scripts/test_title_collisions.py`.
+**Rule**: a generator that skips existing files must read their state before allocating anything that has to be unique.
