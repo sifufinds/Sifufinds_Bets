@@ -1,19 +1,24 @@
 name: Publishing Queue — 3 approved articles a day
 
-# Slot 1 RapidWombat (07:10 UTC), slots 2 and 3 Claude (12:10, 17:10 UTC).
-# Publishes only approved items. Approve, reject or retry from the Actions tab
-# with "Run workflow". See docs/OPERATIONS.md.
+# Slot 1 RapidWombat (07:10 UTC), slots 2 and 3 Claude (12:10, 17:10 UTC), each
+# with a second try 90 minutes later because GitHub can drop scheduled runs.
+# Publishes only approved items. Approve, reject, retry (approve again) or pause
+# from the Actions tab with "Run workflow". See docs/OPERATIONS.md.
 
 on:
   schedule:
     - cron: "10 7 * * *"
+    - cron: "40 8 * * *"
     - cron: "10 12 * * *"
+    - cron: "40 13 * * *"
     - cron: "10 17 * * *"
+    - cron: "40 18 * * *"
+    - cron: "20 5 * * *"   # collect new drafts before the working day
   workflow_dispatch:
     inputs:
       action:
         type: choice
-        options: [list, approve, reject, publish]
+        options: [list, intake, approve, reject, publish]
         default: list
       id:
         description: "Queue item id (approve/reject)"
@@ -24,18 +29,20 @@ on:
         options: ["1", "2", "3"]
         default: "1"
 
-concurrency:
-  group: rapidwombat-import   # one queue writer at a time
-  cancel-in-progress: false
-
 permissions:
   contents: write
   issues: write
+  actions: write   # start the deploy after a publication
 
 jobs:
   queue:
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    concurrency:
+      group: rapidwombat-import   # one queue writer at a time
+      cancel-in-progress: false
+    outputs:
+      published_sha: ${{ steps.queue.outputs.published_sha }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -47,8 +54,10 @@ jobs:
 
       - name: Install dependencies
         run: |
-          pip install requests python-dotenv Pillow
+          pip install requests python-dotenv Pillow beautifulsoup4
           sudo apt-get update -qq && sudo apt-get install -y -qq fonts-dejavu-core fonts-noto-color-emoji
+          git config user.email "queue-bot@sifufinds.com"
+          git config user.name "SifuFinds Publishing Queue"
 
       - name: Run the queue action
         id: queue
@@ -59,44 +68,72 @@ jobs:
           SLOT: ${{ github.event.inputs.slot }}
           SCHEDULE: ${{ github.event.schedule }}
         run: |
-          case "$SCHEDULE" in "10 7 * * *") SLOT=1;; "10 12 * * *") SLOT=2;; "10 17 * * *") SLOT=3;; esac
-          case "$ACTION" in
-            list) python3 agents/python/publish_queue.py list ;;
-            approve) python3 agents/python/publish_queue.py approve "$ITEM" --by "$GITHUB_ACTOR" ;;
-            reject) python3 agents/python/publish_queue.py reject "$ITEM" --reason "${REASON:-not suitable}" ;;
-            publish) python3 agents/python/publish_queue.py publish --slot "$SLOT" ;;
+          case "$SCHEDULE" in
+            "10 7 * * *"|"40 8 * * *") SLOT=1;;
+            "10 12 * * *"|"40 13 * * *") SLOT=2;;
+            "10 17 * * *"|"40 18 * * *") SLOT=3;;
+            "20 5 * * *") ACTION=intake;;
           esac
           echo "slot=$SLOT" >> "$GITHUB_OUTPUT"
 
-      - name: Build pages and run every deploy gate
-        id: build
-        run: |
-          git diff --quiet -- blog/posts.json && exit 0
-          python3 gen_blog_post_pages.py
-          python3 scripts/heal_blog_gates.py
-          python3 scripts/validate_site.py
-          python3 scripts/audit_titles.py
-          python3 scripts/check_indexability.py
-          python3 scripts/seo_check.py
-          python3 scripts/compliance_check.py
-          python3 scripts/check_country_count.py
+          # Queue-only changes: retry from a fresh main if another bot pushed first.
+          queue_change() {
+            for attempt in 1 2 3 4 5; do
+              git fetch -q origin main && git reset -q --hard origin/main
+              "$@"
+              git add agents/content_queue
+              git diff --cached --quiet && return 0
+              git commit -qm "content: publishing queue update"
+              git push -q origin HEAD:main && return 0
+            done
+            return 1
+          }
 
-      - name: Commit and push
-        if: always() && steps.build.outcome != 'failure'
-        run: |
-          git config user.email "queue-bot@sifufinds.com"
-          git config user.name "SifuFinds Publishing Queue"
-          git add agents/content_queue blog assets/og
-          git diff --cached --quiet && exit 0
-          scripts/assert_no_conflict_markers.sh
-          git commit -m "content: publishing queue update"
-          git pull --rebase origin main && git push
+          case "$ACTION" in
+            list) python3 agents/python/publish_queue.py list ;;
+            intake) queue_change python3 agents/python/queue_intake.py ;;
+            approve) queue_change python3 agents/python/publish_queue.py approve "$ITEM" --by "$GITHUB_ACTOR" ;;
+            reject) queue_change python3 agents/python/publish_queue.py reject "$ITEM" --reason "${REASON:-not suitable}" ;;
+            publish)
+              queue_change python3 agents/python/queue_intake.py || echo "::warning::draft intake failed"
+              python3 agents/python/run_publish_slot.py --slot "$SLOT" ;;
+          esac
 
       - name: Alert when a slot is missed or an article fails
-        if: failure()
+        if: failure() || steps.queue.outputs.failed_items != ''
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           SLOT: ${{ steps.queue.outputs.slot }}
+          FAILED: ${{ steps.queue.outputs.failed_items }}
         run: |
-          gh issue create --title "Publishing queue needs attention ($(date -u +%F))" \
-            --body "A slot could not be filled or an article failed checks: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          TITLE="Publishing queue needs attention ($(date -u +%F) slot $SLOT)"
+          OPEN=$(gh issue list --search "\"$TITLE\" in:title" --json number -q length)
+          [ "$OPEN" != "0" ] && exit 0
+          gh issue create --title "$TITLE" \
+            --body "The slot could not be filled or an article failed checks. Failed items: ${FAILED:-none}. Run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+
+  confirm-live:
+    name: Deploy and confirm the article is live
+    needs: queue
+    if: needs.queue.outputs.published_sha != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Deploy and wait
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SHA: ${{ needs.queue.outputs.published_sha }}
+        run: python3 scripts/wait_live.py "$SHA"
+
+      - name: Alert if it never went live
+        if: failure()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh issue create --title "Published article is not live ($(date -u +%F))" \
+            --body "Committed but not deployed: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"

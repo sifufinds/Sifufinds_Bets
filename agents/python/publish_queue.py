@@ -9,7 +9,11 @@ publishes until a person approves it. Items live in agents/content_queue/items/
   publish_queue.py list
   publish_queue.py approve ID --by NAME
   publish_queue.py reject ID --reason TEXT
+  publish_queue.py fail ID --reason TEXT
   publish_queue.py publish --slot 1|2|3 [--dry-run]
+
+An item with "updates": "<slug>" replaces that existing post in place (same
+URL, same publish date) instead of creating a competing page.
 
 Exit codes: 0 ok or nothing to do, 1 error, 3 slot could not be filled.
 Pause by setting "paused": true in agents/content_queue/settings.json.
@@ -30,6 +34,7 @@ QUEUE = REPO_ROOT / "agents" / "content_queue"
 POSTS = REPO_ROOT / "blog" / "posts.json"
 
 SLOTS = {1: "rapidwombat", 2: "claude", 3: "claude"}
+EXIT_UNFILLED = 3
 MIN_WORDS = {"rapidwombat": 300, "claude": 500}
 TITLE_LEN = (20, 70)
 EXCERPT_LEN = (50, 160)
@@ -89,8 +94,14 @@ def validate(item: dict, posts: list[dict]) -> list[str]:
     source, title, body = item.get("source"), item.get("title", ""), item.get("body", "")
     if source not in MIN_WORDS:
         return [f"unknown source {source!r}"]
-    others = [p for p in posts if p.get("id") != item["id"]]
+    target = item.get("updates")
+    others = [p for p in posts if p.get("id") != item["id"] and not (target and p.get("slug") == target)]
     problems = []
+    if target:
+        if item.get("slug") != target:
+            problems.append("an update must keep the existing slug")
+        if not any(p.get("slug") == target for p in posts):
+            problems.append(f"nothing to update at /blog/{target}/")
     if len(_words(body)) < MIN_WORDS[source]:
         problems.append(f"body under {MIN_WORDS[source]} words")
     if not TITLE_LEN[0] <= len(title) <= TITLE_LEN[1]:
@@ -150,6 +161,11 @@ def add(draft: dict) -> dict:
     return store(item, "queued")
 
 
+def queued_as_posts(skip_id: str = "") -> list[dict]:
+    """Articles still waiting, so a new draft cannot duplicate one of them."""
+    return [i for i in items() if i["status"] in ("pending", "approved") and i["id"] != skip_id]
+
+
 def add_rapidwombat(article: dict) -> dict | None:
     """Queue a raw RapidWombat article. Returns None if already published or queued."""
     from agent_rapidwombat_import import ID_PREFIX, build_post, decode_payload
@@ -162,7 +178,7 @@ def add_rapidwombat(article: dict) -> dict | None:
         return None
     post = build_post(decoded, None, {p.get("slug") for p in posts})
     draft = {**post, "source": "rapidwombat", "cover_image": decoded["cover_image"]}
-    return add({**draft, "problems": validate(draft, posts)})
+    return add({**draft, "problems": validate(draft, posts + queued_as_posts(item_id))})
 
 
 def set_status(item_id: str, status: str, note: str) -> None:
@@ -179,6 +195,19 @@ def set_status(item_id: str, status: str, note: str) -> None:
     print(f"  ✓  {item_id} {status}")
 
 
+def apply_to_posts(item: dict, post: dict, posts: list[dict]) -> list[dict]:
+    """New list of posts with this article added, or merged over the one it updates."""
+    if not item.get("updates"):
+        return [post] + posts
+    changes = {k: post[k] for k in ("title", "excerpt", "body", "tags", "read_time")}
+    changes.update(updated_at=now(), _queue_id=item["id"])
+    return [{**p, **changes} if p.get("slug") == item["updates"] else p for p in posts]
+
+
+def already_published(item: dict, posts: list[dict]) -> bool:
+    return any(p.get("id") == item["id"] or p.get("_queue_id") == item["id"] for p in posts)
+
+
 def to_post(item: dict) -> dict:
     keys = ("id", "category", "title", "slug", "excerpt", "body", "author", "image_color",
             "image_icon", "tags", "featured", "bookmaker_featured", "read_time")
@@ -187,6 +216,20 @@ def to_post(item: dict) -> dict:
                 "read_time": max(3, round(len(item["body"].split()) / 200))}
     return {**{k: item.get(k, defaults.get(k)) for k in keys},
             "published_at": now(), "_source": item["source"]}
+
+
+def publish_item(item: dict, posts: list[dict], save_posts) -> None:
+    from agent_rapidwombat_import import save_cover_image
+    from generate_blog_feature_image import ensure_feature_image
+
+    post = to_post(item)
+    if item.get("updates"):
+        # The generator only builds missing pages, so drop the old one.
+        (REPO_ROOT / "blog" / item["updates"] / "index.html").unlink(missing_ok=True)
+    else:
+        cover = save_cover_image(item["cover_image"], post["slug"]) if item.get("cover_image") else None
+        post["feature_image"] = cover or ensure_feature_image(post)
+    save_posts(apply_to_posts(item, post, posts))
 
 
 def publish(slot: int, dry_run: bool) -> int:
@@ -203,31 +246,31 @@ def publish(slot: int, dry_run: bool) -> int:
     source = SLOTS[slot]
     posts = load_posts()
     for item in (i for i in queue if i["status"] == "approved" and i["source"] == source):
-        done = {"status": "published", "slot": slot, "published_at": now()}
-        if any(p.get("id") == item["id"] for p in posts):
-            store({**item, **done}, "already in posts.json")
+        if already_published(item, posts):
+            # Recorded without a slot, so it cannot use up today's publication.
+            if not dry_run:
+                store({**item, "status": "published", "published_at": ""}, "already on the site")
             continue
-        problems = validate(item, posts) + [f"dead link {u}" for u in dead_links(item["body"])]
+        try:
+            problems = validate(item, posts) + [f"dead link {u}" for u in dead_links(item["body"])]
+            if not problems:
+                if dry_run:
+                    print(f"  would publish {item['id']} → /blog/{item['slug']}/")
+                    return 0
+                publish_item(item, posts, save_posts)
+        except Exception as exc:  # one broken article must not block the others
+            problems = [f"{type(exc).__name__}: {exc}"]
         if problems:
             print(f"  ✗  {item['id']}: {'; '.join(problems)}")
             if not dry_run:
                 store({**item, "status": "failed", "problems": problems}, "failed validation")
             continue
-        post = to_post(item)
-        if dry_run:
-            print(f"  would publish {item['id']} → /blog/{post['slug']}/")
-            return 0
-        from agent_rapidwombat_import import save_cover_image
-        from generate_blog_feature_image import ensure_feature_image
-
-        cover = save_cover_image(item["cover_image"], post["slug"]) if item.get("cover_image") else None
-        post["feature_image"] = cover or ensure_feature_image(post)
-        save_posts([post] + posts)
-        store({**item, **done}, f"published to /blog/{post['slug']}/")
-        print(f"  ✓  published /blog/{post['slug']}/")
+        store({**item, "status": "published", "slot": slot, "published_at": now()},
+              f"published to /blog/{item['slug']}/")
+        print(f"  ✓  published /blog/{item['slug']}/")
         return 0
     print(f"  ✗  slot {slot}: no approved {source} article is ready")
-    return 3
+    return EXIT_UNFILLED
 
 
 def main() -> None:
@@ -241,6 +284,9 @@ def main() -> None:
     reject = sub.add_parser("reject")
     reject.add_argument("id")
     reject.add_argument("--reason", required=True)
+    failed = sub.add_parser("fail")
+    failed.add_argument("id")
+    failed.add_argument("--reason", required=True)
     pub = sub.add_parser("publish")
     pub.add_argument("--slot", type=int, choices=sorted(SLOTS), required=True)
     pub.add_argument("--dry-run", action="store_true")
@@ -249,7 +295,7 @@ def main() -> None:
     if args.cmd == "add":
         from agent_sports_blog import load_posts
         draft = json.loads(args.file.read_text(encoding="utf-8"))
-        item = add({**draft, "problems": validate(draft, load_posts())})
+        item = add({**draft, "problems": validate(draft, load_posts() + queued_as_posts(draft["id"]))})
         print(f"  +  {item['id']}: {item['problems'] or 'passes automatic checks'}")
     elif args.cmd == "list":
         for i in items():
@@ -258,6 +304,8 @@ def main() -> None:
         set_status(args.id, "approved", f"by {args.by} (facts and rights checked)")
     elif args.cmd == "reject":
         set_status(args.id, "rejected", args.reason)
+    elif args.cmd == "fail":
+        set_status(args.id, "failed", args.reason)
     else:
         sys.exit(publish(args.slot, args.dry_run))
 

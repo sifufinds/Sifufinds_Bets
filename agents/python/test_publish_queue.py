@@ -31,6 +31,87 @@ class PublishQueueTest(unittest.TestCase):
     def _save(self, posts):
         self.saved = posts
 
+    def article(self, item_id, source, approve=True):
+        n = sum(map(ord, item_id))
+        body = ("Kenya football betting. [Guides](https://sifufinds.com/guides/). "
+                + " ".join(f"{item_id}{i}{n}" for i in range(600)))
+        q.add({**DRAFT, "id": item_id, "source": source, "title": " ".join(f"{item_id}{w}" for w in ("odds", "guide", "kenya")),
+               "slug": f"{item_id}-guide", "body": body})
+        if approve:
+            q.set_status(item_id, "approved", "test")
+
+    def status(self, item_id):
+        return q.load(item_id)["status"]
+
+    def test_each_slot_takes_its_own_source_once(self):
+        for item_id, source in (("claude-a", "claude"), ("wombat-a", "rapidwombat"), ("claude-b", "claude")):
+            self.article(item_id, source)
+        self.assertEqual([q.publish(n, False) for n in (1, 2, 3)], [0, 0, 0])
+        self.assertEqual([p["id"] for p in self.saved], ["claude-b", "claude-a", "wombat-a"])
+        self.assertEqual([q.load(i)["slot"] for i in ("wombat-a", "claude-a", "claude-b")], [1, 2, 3])
+
+    def test_slot_one_never_takes_a_claude_article(self):
+        self.article("claude-a", "claude")
+        self.assertEqual(q.publish(1, False), 3)
+        self.assertEqual(self.saved, [])
+
+    def test_rejected_article_is_skipped_and_listed(self):
+        self.article("claude-a", "claude", approve=False)
+        q.set_status("claude-a", "rejected", "off topic")
+        self.assertEqual(q.publish(2, False), 3)
+        self.assertEqual([(i["id"], i["status"]) for i in q.items()], [("claude-a", "rejected")])
+
+    def test_published_article_cannot_be_changed_or_published_again(self):
+        self.article("claude-a", "claude")
+        q.publish(2, False)
+        with self.assertRaises(SystemExit):
+            q.set_status("claude-a", "approved", "again")
+        q.add(q.load("claude-a"))
+        self.assertEqual(self.status("claude-a"), "published")
+
+    def test_failed_article_does_not_block_the_next_and_can_be_retried(self):
+        self.article("claude-a", "claude")
+        self.article("claude-b", "claude")
+        with mock.patch.object(q, "dead_links", lambda body: ["https://x/404"] if "claude-a" in body else []):
+            self.assertEqual(q.publish(2, False), 0)
+        self.assertEqual((self.status("claude-a"), self.status("claude-b")), ("failed", "published"))
+        q.set_status("claude-a", "approved", "link fixed")
+        self.assertEqual(q.publish(3, False), 0)
+        self.assertEqual(self.status("claude-a"), "published")
+
+    def test_crash_while_building_one_article_marks_only_that_one_failed(self):
+        self.article("claude-a", "claude")
+        with mock.patch.object(q, "publish_item", side_effect=OSError("disk full")):
+            self.assertEqual(q.publish(2, False), 3)
+        self.assertEqual(self.status("claude-a"), "failed")
+
+    def test_dry_run_changes_nothing(self):
+        self.article("claude-a", "claude")
+        self.assertEqual(q.publish(2, True), 0)
+        self.assertEqual((self.saved, self.status("claude-a")), ([], "approved"))
+
+    def test_draft_duplicating_a_queued_one_is_flagged(self):
+        self.article("claude-a", "claude", approve=False)
+        first = q.load("claude-a")
+        problems = " | ".join(q.validate({**first, "id": "claude-z"}, q.queued_as_posts("claude-z")))
+        self.assertIn("slug already used", problems)
+
+    def test_update_replaces_the_old_article_without_adding_a_page(self):
+        old = {"id": "post-1", "slug": "old-guide", "title": DRAFT["title"], "body": BODY,
+               "published_at": "2026-07-01T00:00:00+00:00"}
+        self.saved = [old]
+        q.add({**DRAFT, "slug": "old-guide", "updates": "old-guide"})
+        q.set_status("claude-test", "approved", "test")
+        self.assertEqual(q.publish(2, False), 0)
+        self.assertEqual(len(self.saved), 1)
+        post = self.saved[0]
+        self.assertEqual((post["id"], post["published_at"]), ("post-1", old["published_at"]))
+        self.assertIn("updated_at", post)
+
+    def test_update_needs_an_existing_article(self):
+        problems = " | ".join(q.validate({**DRAFT, "updates": DRAFT["slug"]}, []))
+        self.assertIn("nothing to update", problems)
+
     def test_pending_article_is_not_published(self):
         q.add(DRAFT)
         self.assertEqual(q.publish(2, False), 3)
