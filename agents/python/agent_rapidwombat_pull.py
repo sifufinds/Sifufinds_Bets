@@ -1,22 +1,14 @@
 """
 RapidWombat Pull Agent
-Pulls articles straight from the RapidWombat project API and imports each one
-through agent_rapidwombat_import.import_article(), so every guard (thin-content
-refusal, Africa-framing check, sanitising, idempotent upsert keyed on
-`rapidwombat-<id>`) applies exactly as it does for webhook deliveries.
+Fetches new articles from the RapidWombat project API into the approval queue
+(publish_queue.py). Nothing is published here: a person approves each article
+and slot 1 of publish_queue.yml publishes at most one a day.
 
-Drafts with no title/body are skipped. Already-imported articles are skipped
-unless --update is passed.
-
-Usage:
-  python3 agent_rapidwombat_pull.py --dry-run
-  python3 agent_rapidwombat_pull.py [--update] [--then-generate]
-
-Needs RAPIDWOMBAT_API_KEY in agents/python/.env (gitignored). Never commit it.
+Usage: python3 agent_rapidwombat_pull.py [--dry-run]
+Needs RAPIDWOMBAT_API_KEY. Never commit it.
 """
 import argparse
 import os
-import subprocess
 import sys
 from pathlib import Path
 
@@ -26,12 +18,11 @@ from dotenv import load_dotenv
 sys.path.insert(0, os.path.dirname(__file__))
 load_dotenv(Path(__file__).parent / ".env")
 
-from agent_rapidwombat_import import ID_PREFIX, ArticleRejected, import_article  # noqa: E402
+from agent_rapidwombat_import import ID_PREFIX, ArticleRejected  # noqa: E402
 
 BASE_URL = "https://api.rapidwombat.com/api/integrations/project/articles/"
 PAGE_SIZE = 100
 TIMEOUT_SECS = 30
-REPO_ROOT = Path(__file__).resolve().parent.parent.parent
 
 
 def _headers() -> dict:
@@ -63,17 +54,17 @@ def fetch_article(headers: dict, article_id: str) -> dict:
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--dry-run", action="store_true")
-    parser.add_argument("--update", action="store_true", help="re-import articles already in posts.json")
-    parser.add_argument("--then-generate", action="store_true", help="run gen_blog_post_pages.py afterwards")
     args = parser.parse_args()
 
     from agent_sports_blog import load_posts
-    have = {p.get("id") for p in load_posts()}
+    from publish_queue import QUEUE, add_rapidwombat
+
+    have = {p.get("id") for p in load_posts()} | {p.stem for p in (QUEUE / "items").glob("*.json")}
     headers = _headers()
 
-    imported = skipped = rejected = 0
+    queued = skipped = rejected = 0
     for item in list_article_ids(headers):
-        if f"{ID_PREFIX}{item['id']}" in have and not args.update:
+        if f"{ID_PREFIX}{item['id']}" in have:
             skipped += 1
             continue
         article = fetch_article(headers, item["id"])
@@ -81,15 +72,16 @@ def main() -> None:
             skipped += 1  # unfinished draft on the RapidWombat side
             continue
         try:
-            import_article(article, dry_run=args.dry_run)
-            imported += 1
+            if args.dry_run:
+                print(f"  would queue: {article['title']}")
+                queued += 1
+            elif add_rapidwombat(article):
+                queued += 1
         except ArticleRejected as exc:
             rejected += 1
             print(f"  ✗  {article['id']} rejected: {exc}")
 
-    print(f"Done: {imported} {'would be ' if args.dry_run else ''}imported, {skipped} skipped, {rejected} rejected")
-    if args.then_generate and imported and not args.dry_run:
-        subprocess.run([sys.executable, "gen_blog_post_pages.py"], cwd=REPO_ROOT, check=True)
+    print(f"Done: {queued} {'would be ' if args.dry_run else ''}queued for approval, {skipped} skipped, {rejected} rejected")
 
 
 if __name__ == "__main__":

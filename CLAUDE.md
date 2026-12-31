@@ -31,6 +31,15 @@
 
 ---
 
+## STANDING RULE — Planned Publishing and Review (added 2026-12-31)
+
+Read `docs/OPERATIONS.md`. It overrides older text in this file on publishing, deployment, country access and homepage routing.
+- Planned articles (1 RapidWombat, 2 Claude a day) go through `agents/content_queue/` and need human approval. Never add them straight to `blog/posts.json`. Breaking and transfer news continue as before.
+- Code, template, workflow and SEO changes go on a branch with a pull request, not straight to `main` (this narrows "Always Commit and Push").
+- Homepage: never redirect visitors from unsupported countries. No random country rotation.
+- Sitemap dates come from content changes (`data/sitemap_lastmod.json`), never file modification times.
+- No target word count: answer the question fully. 600 words is only the automatic noindex floor.
+
 ## STANDING RULE — Auto-Retry on Failure
 
 **Any job, run, agent, or task that fails must be automatically retried after 5–15 minutes. No exceptions.**

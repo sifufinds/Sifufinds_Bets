@@ -39,8 +39,8 @@ name: Priority Content — write evergreen guides + country trending posts from 
 # fewer guides written this cycle; the loop tries again next cycle.
 
 on:
-  schedule:
-    - cron: "0 */2 * * *"
+  # Schedule removed 2026-12-31: planned articles now go through the approval
+  # queue (publish_queue.yml). Breaking and transfer news are unaffected.
   workflow_dispatch:
     inputs:
       count:

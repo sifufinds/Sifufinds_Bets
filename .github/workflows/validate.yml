@@ -1,0 +1,36 @@
+name: Validate pull request
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests python-dotenv Pillow beautifulsoup4
+      - name: Unit tests
+        run: |
+          python3 -m unittest discover -s scripts -p 'test_*.py'
+          python3 -m unittest discover -s agents/python -p 'test_*.py'
+      - name: Deploy gates
+        run: |
+          python3 scripts/validate_site.py
+          python3 scripts/audit_titles.py
+          python3 scripts/check_indexability.py
+          python3 scripts/seo_check.py
+          python3 scripts/compliance_check.py
+          python3 scripts/check_country_count.py
+      - name: Build the deploy copy
+        run: |
+          python3 scripts/soften_licence_claims.py --apply --root .
+          python3 scripts/hide_brands.py --apply
+          python3 scripts/prepare_deploy_copy.py --root .

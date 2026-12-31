@@ -1,3 +1,5 @@
+> **Historical (June 2026).** Superseded; do not use to plan work. See `docs/OPERATIONS.md`.
+
 # SifuFinds — SEO Action Plan
 **Generated:** 2026-06-15  
 **Current Score:** 71/100  

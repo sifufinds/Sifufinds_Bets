@@ -333,12 +333,18 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--payload-file", required=True, type=Path)
     parser.add_argument("--dry-run", action="store_true")
+    parser.add_argument("--queue", action="store_true", help="hold for approval instead of publishing")
     args = parser.parse_args()
 
     try:
         payload = json.loads(args.payload_file.read_text(encoding="utf-8"))
         if not isinstance(payload, dict):
             raise ArticleRejected("payload is not a JSON object")
+        if args.queue:
+            from publish_queue import add_rapidwombat
+            item = add_rapidwombat(payload)
+            print(f"  +  queued for approval: {item['id']}" if item else "  =  already queued or published")
+            return
         post = import_article(payload, dry_run=args.dry_run)
     except (ArticleRejected, json.JSONDecodeError) as exc:
         print(f"  ✗  RapidWombat article rejected: {exc}")

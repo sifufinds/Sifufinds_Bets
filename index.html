@@ -57,17 +57,8 @@
   Promise.race([req,timeout]).then(function(d){
     var code=(d&&d.country_code||'').toUpperCase();
     if(MAP[code]){stamp(code);localStorage.setItem('sf_cty_geo',code);go(code);return;}
-    // 2026-11-13 (user request): a successfully detected NON-African visitor (e.g. UK)
-    // is sent to a different random country page on every visit, never sticky, never
-    // the same one twice in a row. A failed/timed-out lookup (code '') still renders
-    // this generic page in place rather than guessing.
-    if(code){
-      var keys=Object.keys(MAP),last=localStorage.getItem('sf_cty_rot')||'';
-      var pool=keys.filter(function(k){return k!==last;});
-      var pick=pool[Math.floor(Math.random()*pool.length)];
-      localStorage.setItem('sf_cty_rot',pick);
-      go(pick);
-    }
+    // Visitors outside the supported countries (including the UK admin and
+    // search crawlers rendering from the US) stay on this generic page.
   }).catch(function(){/* no redirect — render this generic homepage as-is */});
 })();
 </script>
@@ -447,7 +438,7 @@
 
 <!-- HERO -->
 <div class="hero"><div class="wrap">
-  <h1 id="hero-h1">Best Betting Sites in Africa · <span id="hero-mon">August 2026</span></h1>
+  <h1 id="hero-h1">Best Betting Sites in Africa · <span id="hero-mon">December 2026</span></h1>
   <p>Compare bookmakers across Africa by welcome offer, minimum deposit, payment methods, cash out and listed licence, in your local currency. Tick Compare on up to three to see them side by side.</p>
   <div class="ctrs">
     <div class="ctr"><div class="ctr-n" id="top-bonus">₦1.2M</div><div class="ctr-l">largest welcome bonus</div></div>
@@ -668,6 +659,14 @@
     <p class="faddr">📧 <a href="mailto:info@sifufinds.com">info@sifufinds.com</a> · Online Business · Africa's Betting Comparison Platform</p>
     <p>SifuFinds is an independent affiliate comparison site. Bonus information verified as of <span id="foot-date"></span>. Always check the bookmaker's official site for current offers and T&Cs.</p>
     <p>Gambling is entertainment only. Bet responsibly. 18+ only. Not available where prohibited by law.</p>
+    <nav aria-label="Popular pages"><p><a href="guides/">Betting guides</a> ·
+      <a href="guides/accumulator-tips/">Accumulator tips</a> ·
+      <a href="best-betting-in-nigeria/">Betting sites in Nigeria</a> ·
+      <a href="best-betting-in-kenya/">Betting sites in Kenya</a> ·
+      <a href="best-betting-in-ghana/">Betting sites in Ghana</a> ·
+      <a href="best-betting-in-south-africa/">Betting sites in South Africa</a> ·
+      <a href="best-bonus-in-ghana/">Ghana betting bonuses</a> ·
+      <a href="bookmakers/1xbet-africa/">1xBet Africa review</a></p></nav>
     <p>© <span id="foot-yr"></span> SifuFinds ·
       <a href="site-map/">Site Map</a> ·
       <a href="privacy/">Privacy Policy</a> ·

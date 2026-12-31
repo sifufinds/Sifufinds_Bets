@@ -1,0 +1,35 @@
+{
+  "id": "claude-2026-12-31-implied-probability",
+  "source": "claude",
+  "title": "Implied Probability: What Betting Odds Really Say",
+  "slug": "implied-probability-betting-odds-explained",
+  "excerpt": "How to turn decimal odds into implied probability, spot the bookmaker's margin and compare prices, with worked examples for African bettors.",
+  "body": "Implied probability is the chance of an outcome that a price suggests. With decimal odds, divide 1 by the odds and multiply by 100. Odds of 2.50 imply a 40% chance, because 1 divided by 2.50 is 0.40.\n\n## A quick reference table\n\n| Decimal odds | Implied probability | Return on a stake of 100 |\n|---|---|---|\n| 1.25 | 80% | 125 |\n| 1.50 | 66.7% | 150 |\n| 2.00 | 50% | 200 |\n| 2.50 | 40% | 250 |\n| 4.00 | 25% | 400 |\n| 10.00 | 10% | 1,000 |\n\nThe return includes your stake. Whether you bet in naira in Nigeria, shillings in Kenya or cedis in Ghana, the arithmetic is the same. Taxes on stakes or winnings are not included and differ by market.\n\n## Why the percentages add up to more than 100\n\nTake an imaginary football match priced at 2.10 for the home side, 3.30 for the draw and 3.60 for the away side. These figures are made up to show the method.\n\n1. Home: 1 divided by 2.10 is 47.6%.\n2. Draw: 1 divided by 3.30 is 30.3%.\n3. Away: 1 divided by 3.60 is 27.8%.\n\nThe total is 105.7%. The extra 5.7 points above 100 is the bookmaker's margin, sometimes called the overround. It is one reason betting loses money for most people over time.\n\n## Estimating the price without the margin\n\nDivide each percentage by the total. For the home side, 47.6 divided by 105.7 is about 45%. The draw becomes about 28.7% and the away side about 26.3%. This spreads the margin evenly, which is a simplification, because a bookmaker may not load every outcome equally.\n\n## Comparing two prices\n\nIf one bookmaker offers 2.10 and another offers 2.20 on the same outcome, the implied probability falls from 47.6% to 45.5%. The second price pays 10 more on every 100 staked if it wins. Check that both markets settle the same way, for example whether extra time counts.\n\n## What this does not tell you\n\nA price is not a forecast you can rely on. An outcome with an 80% implied probability still fails to happen often enough to matter. Multiplying several selections into an accumulator also multiplies the chance of losing, and the margin builds with each leg. Our [accumulator guide](https://sifufinds.com/guides/accumulator-tips/) looks at that in more detail.\n\nFor further reading, see this explainer on [how implied probability works in football](https://bettingbrainiac.com/blog-post/?post=understanding-implied-probability-football-odds). You can compare fixtures and prices on our [odds page](https://sifufinds.com/odds/).\n\n## Keep it in proportion\n\nOnly stake money you can afford to lose. Decide your limit before you look at the prices, and never raise a stake to win back a loss. Betting is for adults aged 18 and over.\n\n## FAQ\n\n### What probability do odds of 2.00 imply?\n\nThey imply 50%, before allowing for the bookmaker's margin.\n\n### Does a higher price mean better value?\n\nOnly if the real chance is higher than the price implies, and nobody can know that chance with certainty.\n\n### What is an overround?\n\nIt is the amount by which the implied probabilities of every outcome in a market exceed 100%.\n",
+  "author": "SifuFinds Editorial Team",
+  "category": "betting",
+  "tags": [
+    "Nigeria",
+    "Kenya",
+    "Ghana"
+  ],
+  "sources": [
+    {
+      "url": "https://bettingbrainiac.com/blog-post/?post=understanding-implied-probability-football-odds",
+      "checked": "2026-12-31"
+    }
+  ],
+  "review_notes": "Arithmetic only; the match prices are labelled as made up.",
+  "problems": [],
+  "status": "pending",
+  "created_at": "2026-12-31T14:47:54.463819+00:00",
+  "history": [
+    {
+      "at": "2026-12-31T14:47:54.465652+00:00",
+      "event": "queued"
+    },
+    {
+      "at": "2026-12-31T14:48:25.254776+00:00",
+      "event": "revised before review"
+    }
+  ]
+}
