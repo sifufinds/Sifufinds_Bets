@@ -4151,31 +4151,35 @@
     "CAN 2028 la CAF annoncera le pays hôte betting tips Angola": {
       "slug": "caf-2028-angola-betting-guide",
       "posted_at": "2026-12-31T02:49:58.244126+00:00"
+    },
+    "CAN 2028 la CAF annoncera le pays hôte betting tips Botswana": {
+      "slug": "can-2028-la-caf-annoncera-le-pays-hote-betting-tips-botswana",
+      "posted_at": "2026-12-31T04:56:35.273713+00:00"
     }
   },
   "last_run": {
-    "checked_at": "2026-12-31T02:50:03.701223+00:00",
-    "candidates_available": 188,
+    "checked_at": "2026-12-31T04:56:39.887751+00:00",
+    "candidates_available": 186,
     "attempted": 3,
-    "written": 2,
+    "written": 1,
     "attempts": [
-      {
-        "keyword": "CAN 2028 la CAF annoncera le pays hôte betting tips Rwanda",
-        "country": "Rwanda",
-        "result": "written",
-        "slug": "can-2028-caf-host-betting-tips-rwanda"
-      },
       {
         "keyword": "CAN 2028 la CAF annoncera le pays hôte betting tips Malawi",
         "country": "Malawi",
         "result": "failed",
-        "reason": "quality_gate: final line was 'Mobile money options such as Airtel Money Malawi and TNM Mpamba deliver instant deposits, making them the quickest route to start betting on CAN 2028 fixtures.', must be exactly '*18+ | Bet Responsibly | T&Cs Apply*'"
+        "reason": "quality_gate: final line was 'The regulator is mentioned for each operator, but the status is noted as unverified. Players should verify the licence on the Malawi Gaming Board’s official register before depositing.', must be exactly '*18+ | Bet Responsibly | T&Cs Apply*'"
       },
       {
-        "keyword": "CAN 2028 la CAF annoncera le pays hôte betting tips Angola",
-        "country": "Angola",
+        "keyword": "CAN 2028 la CAF annoncera le pays hôte betting tips DR Congo",
+        "country": "DR Congo",
+        "result": "failed",
+        "reason": "quality_gate: found a stray '#' character inside a '### ' FAQ heading line (e.g. a doubled '### ### question' marker) — the heading must contain only the question text after '### '"
+      },
+      {
+        "keyword": "CAN 2028 la CAF annoncera le pays hôte betting tips Botswana",
+        "country": "Botswana",
         "result": "written",
-        "slug": "caf-2028-angola-betting-guide"
+        "slug": "can-2028-la-caf-annoncera-le-pays-hote-betting-tips-botswana"
       }
     ]
   }
