@@ -1,9 +1,9 @@
 {
   "date": "2026-12-31",
-  "total": 243,
+  "total": 240,
   "by_severity": {
     "CRITICAL": 0,
-    "HIGH": 4,
+    "HIGH": 1,
     "MEDIUM": 238,
     "INFO": 1
   },
@@ -11,26 +11,8 @@
     {
       "severity": "HIGH",
       "check": "title_length",
-      "page": "chris-hughton-obe-betting-tips-ghana",
-      "detail": "Title 61 chars (max 60): 'Chris Hughton OBE: Best Ghana Betting Sites & Offers for 2024'"
-    },
-    {
-      "severity": "HIGH",
-      "check": "title_length",
-      "page": "south-african-rugby-2026-betting-tips-kenya",
-      "detail": "Title 63 chars (max 60): 'South African Rugby 2026: Betting Tips & Kenya Bookmakers Guide'"
-    },
-    {
-      "severity": "HIGH",
-      "check": "title_length",
       "page": "coupe-caf-tous-les-resultats-de-ce-samedi-betting-tips-senegal",
       "detail": "Title too short (5 chars)"
-    },
-    {
-      "severity": "HIGH",
-      "check": "meta_desc_length",
-      "page": "south-african-rugby-2026-betting-tips-kenya",
-      "detail": "Excerpt 166 chars (max 155)"
     },
     {
       "severity": "MEDIUM",
