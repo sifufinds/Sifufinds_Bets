@@ -2118,3 +2118,10 @@ While following up on the blog-pipeline work above (checking whether the 3-5 pos
 **Cause**: without `--force`, `gen_blog_post_pages.py` writes only missing pages, but `resolve_title_collisions()` assigned titles as if every page were rewritten. The newest post (first in the list) got the plain title while an older page on disk still had it.
 **Fix**: incremental runs pass `keep_existing=True`: on-disk titles are reserved, and any pages already clashing are rewritten (oldest keeps the title). Test: `python3 scripts/test_title_collisions.py`.
 **Rule**: a generator that skips existing files must read their state before allocating anything that has to be unique.
+
+## 2026-12-31 — Search Console "not indexed" (~3.2k) audit (SEO Learnings)
+- Live site: ~3,560 sitemap URLs, no noindex/redirect/canonical/duplicate-title blockers, no orphans, all within 3 clicks. Googlebot fetched pages successfully after the 29 Dec US block.
+- Posts published: 461 (Oct), 311 (Nov), 501 (Dec; 473 tagged "betting"). "Discovered - currently not indexed" is Google declining to crawl; the likely drivers are volume and low authority, not a code defect.
+- Fixed: noindexed the 4 machine stub pages (mcp/, md/, well-known/, well-known/mcp/) that were in the sitemap.
+- Open (owner decision): slow the priority writer, noindex low-value translations/expired news.
+- The primary checkout had diverged badly from origin/main (ahead 21114, behind 2360). Audit and commit from a fresh clone until it is reconciled.

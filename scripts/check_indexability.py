@@ -64,7 +64,7 @@ _RENAMED_COUNTRY_SLUGS = [
     "zimbabwe", "malawi", "mozambique", "angola", "dr-congo", "botswana",
     "namibia", "egypt", "morocco", "sierra-leone", "liberia",
 ]
-INTENTIONAL_NOINDEX_FILES = {"404.html", "analytics.html", "webhooks/index.html"} | {
+INTENTIONAL_NOINDEX_FILES = {"404.html", "analytics.html", "webhooks/index.html", "mcp/index.html", "md/index.html", "well-known/index.html", "well-known/mcp/index.html"} | {
     f"countries/{slug}/index.html" for slug in _RENAMED_COUNTRY_SLUGS
 }
 
