@@ -4158,28 +4158,28 @@
     }
   },
   "last_run": {
-    "checked_at": "2026-12-31T04:56:39.887751+00:00",
-    "candidates_available": 186,
+    "checked_at": "2026-12-31T08:53:54.971947+00:00",
+    "candidates_available": 185,
     "attempted": 3,
-    "written": 1,
+    "written": 0,
     "attempts": [
       {
         "keyword": "CAN 2028 la CAF annoncera le pays hôte betting tips Malawi",
         "country": "Malawi",
         "result": "failed",
-        "reason": "quality_gate: final line was 'The regulator is mentioned for each operator, but the status is noted as unverified. Players should verify the licence on the Malawi Gaming Board’s official register before depositing.', must be exactly '*18+ | Bet Responsibly | T&Cs Apply*'"
+        "reason": "quality_gate: final line was 'All promotions require the bonus amount to be wagered five times on odds of at least 1.40 within 30 days. After meeting this condition, remaining funds can be withdrawn.', must be exactly '*18+ | Bet Responsibly | T&Cs Apply*'"
       },
       {
         "keyword": "CAN 2028 la CAF annoncera le pays hôte betting tips DR Congo",
         "country": "DR Congo",
         "result": "failed",
-        "reason": "quality_gate: found a stray '#' character inside a '### ' FAQ heading line (e.g. a doubled '### ### question' marker) — the heading must contain only the question text after '### '"
+        "reason": "quality_gate: final line was 'Betting on the host before the official announcement is considered high-risk speculation. There is no statistical basis for predicting the outcome, and odds can change rapidly as the bidding process progresses. It is safer to wait for the official decision and then focus on team performance markets, where you can apply more analytical value.', must be exactly '*18+ | Bet Responsibly | T&Cs Apply*'"
       },
       {
-        "keyword": "CAN 2028 la CAF annoncera le pays hôte betting tips Botswana",
-        "country": "Botswana",
-        "result": "written",
-        "slug": "can-2028-la-caf-annoncera-le-pays-hote-betting-tips-botswana"
+        "keyword": "Nigeria NPFL - Kano Pillars Beat Rivers United betting tips Benin",
+        "country": "Benin",
+        "result": "failed",
+        "reason": "unknown_country_code"
       }
     ]
   }
