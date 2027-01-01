@@ -144,6 +144,12 @@ def _public_https_url(url: str) -> bool:
         return False
 
 
+class _NoRedirect(urllib.request.HTTPRedirectHandler):
+    """Do not follow source redirects: the destination has not been vetted."""
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
+
+
 def source_access_problems(item: dict) -> list[str]:
     problems = []
     for source in item.get("sources", []):
@@ -153,11 +159,8 @@ def source_access_problems(item: dict) -> list[str]:
             continue
         try:
             req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 SifuFindsSourceCheck/1.0"})
-            with urllib.request.urlopen(req, timeout=15) as response:
-                final_url = response.geturl()
-                if not _public_https_url(final_url):
-                    problems.append(f"source redirected to an invalid URL: {url}")
-                    continue
+            opener = urllib.request.build_opener(_NoRedirect)
+            with opener.open(req, timeout=15) as response:
                 if not 200 <= response.status < 300 or not response.read(1024 * 1024):
                     problems.append(f"source unavailable: {url}")
         except urllib.error.HTTPError as exc:
