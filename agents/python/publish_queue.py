@@ -88,17 +88,89 @@ def _shingles(text: str) -> set[tuple]:
 
 FIRST_HAND_RE = re.compile(
     r"SifuFinds[^.]{0,80}\b(tests?|tested|testing|tracks?|tracking|verif(?:y|ies|ied)|validat\w+)\b", re.I)
-UNCHECKED_RE = re.compile(r"UNVERIFIED|could be opened", re.I)
+UNCHECKED_RE = re.compile(
+    r"\b(unverified|not opened|not accessed|network blocked|search excerpt only|"
+    r"could not verify|unable to verify|verification failed|source unavailable|"
+    r"not independently checked)\b", re.I)
 
 
 def eligible(item: dict, settings: dict) -> bool:
-    """Approved by a person, or pending with auto-approval on and its sources opened."""
-    if item["status"] == "approved":
-        return True
-    if item["status"] != "pending" or not settings.get("auto_approve"):
+    """Apply non-negotiable source and rights gates before approval state."""
+    source = item.get("source")
+    status = item.get("status")
+    if source not in SLOTS.values():
         return False
-    return bool(settings.get("publish_unverified")) or not UNCHECKED_RE.search(item.get("review_notes", ""))
+    if source == "rapidwombat" and not settings.get("rapidwombat_republication_rights_confirmed", False):
+        return False
+    if status == "approved":
+        return True
+    if not settings.get("auto_approve", False):
+        return False
+    if status == "failed":
+        failures = item.get("problems", [])
+        return bool(failures) and all(
+            p.startswith(("source could not be accessed", "source unavailable:")) for p in failures
+        )
+    if status != "pending":
+        return False
+    if source == "claude":
+        sources = item.get("sources", [])
+        if not sources or not all(
+            isinstance(src, dict) and src.get("url", "").startswith("https://") and src.get("checked")
+            for src in sources
+        ):
+            return False
+    return not UNCHECKED_RE.search(item.get("review_notes", ""))
 
+
+def _public_https_url(url: str) -> bool:
+    """Reject non-HTTPS, credential-bearing, local and private-literal source URLs."""
+    from ipaddress import ip_address
+    from urllib.parse import urlsplit
+
+    try:
+        parsed = urlsplit(url)
+        if parsed.scheme != "https" or not parsed.hostname or parsed.username or parsed.password:
+            return False
+        host = parsed.hostname.rstrip(".").lower()
+        if host in {"localhost", "localhost.localdomain"} or host.endswith(".localhost") or host.endswith(".local"):
+            return False
+        try:
+            address = ip_address(host)
+        except ValueError:
+            return True
+        return address.is_global
+    except ValueError:
+        return False
+
+
+class _NoRedirect(urllib.request.HTTPRedirectHandler):
+    """Do not follow source redirects: the destination has not been vetted."""
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
+
+
+def source_access_problems(item: dict) -> list[str]:
+    problems = []
+    for source in item.get("sources", []):
+        url = source.get("url", "") if isinstance(source, dict) else ""
+        if not _public_https_url(url):
+            problems.append(f"invalid or non-public HTTPS source URL: {url!r}")
+            continue
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 SifuFindsSourceCheck/1.0"})
+            opener = urllib.request.build_opener(_NoRedirect)
+            with opener.open(req, timeout=15) as response:
+                if not 200 <= response.status < 300 or not response.read(1024 * 1024):
+                    problems.append(f"source unavailable: {url}")
+        except urllib.error.HTTPError as exc:
+            if exc.code in (408, 425, 429, 500, 502, 503, 504):
+                problems.append(f"source could not be accessed ({type(exc).__name__}): {url}")
+            else:
+                problems.append(f"source unavailable: {url}")
+        except Exception as exc:
+            problems.append(f"source could not be accessed ({type(exc).__name__}): {url}")
+    return problems
 
 def validate(item: dict, posts: list[dict]) -> list[str]:
     """Automatic checks only. Factual accuracy is what the human approval is for."""
@@ -272,7 +344,10 @@ def publish(slot: int, dry_run: bool) -> int:
                 store({**item, "status": "published", "published_at": ""}, "already on the site")
             continue
         try:
-            problems = validate(item, posts) + [f"dead link {u}" for u in dead_links(item["body"])]
+            problems = validate(item, posts)
+            if item.get('source') == 'claude':
+                problems += source_access_problems(item)
+            problems += [f"dead link {u}" for u in dead_links(item["body"])]
             if not problems:
                 if dry_run:
                     print(f"  would publish {item['id']} → /blog/{item['slug']}/")

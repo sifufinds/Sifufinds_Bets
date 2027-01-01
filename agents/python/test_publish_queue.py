@@ -17,7 +17,7 @@ DRAFT = {"id": "claude-test", "source": "claude", "title": "How accumulator odds
 class PublishQueueTest(unittest.TestCase):
     def setUp(self):
         root = Path(tempfile.mkdtemp())
-        (root / "settings.json").write_text('{"paused": false}')
+        (root / "settings.json").write_text('{"paused": false, "auto_approve": true, "rapidwombat_republication_rights_confirmed": true}')
         self.saved = []
         for patch in (mock.patch.object(q, "QUEUE", root),
                       mock.patch.object(agent_sports_blog, "load_posts", lambda: list(self.saved)),
@@ -112,14 +112,37 @@ class PublishQueueTest(unittest.TestCase):
         problems = " | ".join(q.validate({**DRAFT, "updates": DRAFT["slug"]}, []))
         self.assertIn("nothing to update", problems)
 
-    def test_auto_approval_takes_checked_drafts_only(self):
-        item = {"status": "pending", "review_notes": "Sources opened."}
-        on = {"auto_approve": True}
-        self.assertTrue(q.eligible(item, on))
-        self.assertFalse(q.eligible(item, {}))
-        self.assertFalse(q.eligible({**item, "review_notes": "UNVERIFIED SOURCES: x"}, on))
-        self.assertTrue(q.eligible({**item, "review_notes": "UNVERIFIED"}, {**on, "publish_unverified": True}))
-        self.assertFalse(q.eligible({**item, "status": "rejected"}, on))
+    def test_auto_approval_requires_source_notes_and_rapidwombat_rights(self):
+        item = {"status": "pending", "source": "claude", "sources": [{"url": "https://example.org"}], "review_notes": "Sources opened."}
+        settings = {"auto_approve": True, "publish_unverified": False}
+        self.assertTrue(q.eligible(item, settings))
+        self.assertFalse(q.eligible({**item, "review_notes": "not opened; network blocked"}, settings))
+        self.assertFalse(q.eligible({**item, "sources": []}, settings))
+        self.assertFalse(q.eligible({**item, "status": "rejected"}, settings))
+        transient = {**item, "status": "failed", "problems": ["source could not be accessed (URLError): https://example.org"]}
+        self.assertTrue(q.eligible(transient, settings))
+        permanent = {**item, "status": "failed", "problems": ["body under 500 words"]}
+        self.assertFalse(q.eligible(permanent, settings))
+        rapid = {**item, "source": "rapidwombat"}
+        self.assertFalse(q.eligible(rapid, settings))
+        self.assertTrue(q.eligible(rapid, {**settings, "rapidwombat_republication_rights_confirmed": True}))
+        self.assertFalse(q.eligible({**rapid, "status": "approved"}, settings))
+        self.assertTrue(q.eligible({**rapid, "status": "approved"}, {**settings, "rapidwombat_republication_rights_confirmed": True}))
+        self.assertTrue(q.eligible({**item, "status": "approved"}, settings))
+        for note in ("unable to verify", "not independently checked", "verification failed"):
+            self.assertFalse(q.eligible({**item, "review_notes": note}, settings))
+
+    def test_source_access_check_rejects_invalid_and_unreachable_sources(self):
+        self.assertTrue(q.source_access_problems({"sources": [{"url": "not-a-url"}]}))
+        with mock.patch("publish_queue.urllib.request.build_opener", side_effect=OSError("blocked")):
+            problems = q.source_access_problems({"sources": [{"url": "https://example.org"}]})
+        self.assertIn("could not be accessed", problems[0])
+        for url in ("http://example.org", "https://localhost/admin", "https://127.0.0.1/"):
+            self.assertTrue(q.source_access_problems({"sources": [{"url": url}]}))
+        handler = q._NoRedirect()
+        self.assertIsNone(handler.redirect_request(
+            mock.Mock(), mock.Mock(), 302, "Found", {}, "https://127.0.0.1/internal"
+        ))
 
     def test_rapidwombat_testing_claims_are_caught(self):
         self.assertTrue(q.FIRST_HAND_RE.search("SifuFinds tracks withdrawal times"))
