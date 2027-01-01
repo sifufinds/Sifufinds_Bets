@@ -1,18 +1,5 @@
 {
-  "critical": 2,
+  "critical": 0,
   "warnings": 0,
-  "issues": [
-    {
-      "severity": "CRITICAL",
-      "check": "live_country_block",
-      "page": "robots.txt",
-      "detail": "Hostinger is blocking this country (HTTP 403)"
-    },
-    {
-      "severity": "CRITICAL",
-      "check": "live_country_block",
-      "page": "/",
-      "detail": "Hostinger is blocking this country (HTTP 403)"
-    }
-  ]
+  "issues": []
 }
