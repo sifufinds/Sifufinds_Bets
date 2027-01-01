@@ -112,6 +112,19 @@ class PublishQueueTest(unittest.TestCase):
         problems = " | ".join(q.validate({**DRAFT, "updates": DRAFT["slug"]}, []))
         self.assertIn("nothing to update", problems)
 
+    def test_auto_approval_takes_checked_drafts_only(self):
+        item = {"status": "pending", "review_notes": "Sources opened."}
+        on = {"auto_approve": True}
+        self.assertTrue(q.eligible(item, on))
+        self.assertFalse(q.eligible(item, {}))
+        self.assertFalse(q.eligible({**item, "review_notes": "UNVERIFIED SOURCES: x"}, on))
+        self.assertTrue(q.eligible({**item, "review_notes": "UNVERIFIED"}, {**on, "publish_unverified": True}))
+        self.assertFalse(q.eligible({**item, "status": "rejected"}, on))
+
+    def test_rapidwombat_testing_claims_are_caught(self):
+        self.assertTrue(q.FIRST_HAND_RE.search("SifuFinds tracks withdrawal times"))
+        self.assertFalse(q.FIRST_HAND_RE.search("SifuFinds lists bookmakers"))
+
     def test_pending_article_is_not_published(self):
         q.add(DRAFT)
         self.assertEqual(q.publish(2, False), 3)

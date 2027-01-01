@@ -20,7 +20,7 @@
   ],
   "review_notes": "Arithmetic only; all match prices are labelled as made up.",
   "problems": [],
-  "status": "pending",
+  "status": "approved",
   "created_at": "2026-12-31T14:47:54.463819+00:00",
   "history": [
     {
@@ -38,6 +38,10 @@
     {
       "at": "2026-12-31T17:58:24.625804+00:00",
       "event": "automatic checks"
+    },
+    {
+      "at": "2027-01-01T14:45:48.813232+00:00",
+      "event": "approved: by Claude on the owner's instruction (1 January 2027): facts checked"
     }
   ],
   "search_intent": "A bettor wants to know what odds mean and how much the bookmaker keeps."

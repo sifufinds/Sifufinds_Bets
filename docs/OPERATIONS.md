@@ -37,6 +37,8 @@ Drafts are JSON files in `agents/content_queue/items/`. The repo is public, so d
 Before approving, a person checks: facts against the listed sources, offers and licence statements, right to publish (RapidWombat), originality and usefulness.
 Automatic checks: length, title and description length, slug, near-duplicate title or body, relevance, banned wording, internal link and dated sources (Claude), dead external links.
 
+Auto-approval (on since 2027-01-01, owner's request): in `agents/content_queue/settings.json`, `auto_approve` publishes pending drafts that pass the automatic checks. Drafts whose notes say their sources are unverified are held unless `publish_unverified` is true. RapidWombat articles claiming SifuFinds tested something are refused. Set `auto_approve` to false to go back to manual approval.
+
 ### RapidWombat
 The daily pull (06:30 UTC) and the webhook only add articles to the queue. Needs secret `RAPIDWOMBAT_API_KEY`. Confirm your plan's terms allow republication.
 Manual import: save `{"id":..,"title":..,"content":..}` and run `python3 agents/python/agent_rapidwombat_import.py --payload-file file.json --queue`.

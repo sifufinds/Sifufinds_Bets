@@ -86,6 +86,20 @@ def _shingles(text: str) -> set[tuple]:
     return {tuple(words[i:i + SHINGLE]) for i in range(len(words) - SHINGLE + 1)}
 
 
+FIRST_HAND_RE = re.compile(
+    r"SifuFinds[^.]{0,80}\b(tests?|tested|testing|tracks?|tracking|verif(?:y|ies|ied)|validat\w+)\b", re.I)
+UNCHECKED_RE = re.compile(r"UNVERIFIED|could be opened", re.I)
+
+
+def eligible(item: dict, settings: dict) -> bool:
+    """Approved by a person, or pending with auto-approval on and its sources opened."""
+    if item["status"] == "approved":
+        return True
+    if item["status"] != "pending" or not settings.get("auto_approve"):
+        return False
+    return bool(settings.get("publish_unverified")) or not UNCHECKED_RE.search(item.get("review_notes", ""))
+
+
 def validate(item: dict, posts: list[dict]) -> list[str]:
     """Automatic checks only. Factual accuracy is what the human approval is for."""
     from compliance_check import BANNED_PHRASES
@@ -131,6 +145,8 @@ def validate(item: dict, posts: list[dict]) -> list[str]:
     mismatch = check_africa_framing(title, item.get("slug", ""), body)
     if mismatch:
         problems.append(f"title/content mismatch: {mismatch}")
+    if source == "rapidwombat" and FIRST_HAND_RE.search(body):
+        problems.append("claims SifuFinds tested or verified something; no such testing is recorded")
     if source == "claude":
         if not INTERNAL_LINK_RE.search(body):
             problems.append("no internal link")
@@ -233,7 +249,8 @@ def publish_item(item: dict, posts: list[dict], save_posts) -> None:
 
 
 def publish(slot: int, dry_run: bool) -> int:
-    if json.loads((QUEUE / "settings.json").read_text()).get("paused"):
+    settings = json.loads((QUEUE / "settings.json").read_text())
+    if settings.get("paused"):
         print("publishing is paused")
         return 0
     from agent_sports_blog import load_posts, save_posts
@@ -245,7 +262,10 @@ def publish(slot: int, dry_run: bool) -> int:
         return 0
     source = SLOTS[slot]
     posts = load_posts()
-    for item in (i for i in queue if i["status"] == "approved" and i["source"] == source):
+    # A person's approvals go first, then auto-approved drafts.
+    ready = sorted((i for i in queue if i["source"] == source and eligible(i, settings)),
+                   key=lambda i: i["status"] != "approved")
+    for item in ready:
         if already_published(item, posts):
             # Recorded without a slot, so it cannot use up today's publication.
             if not dry_run:

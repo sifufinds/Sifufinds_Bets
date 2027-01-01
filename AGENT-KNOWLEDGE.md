@@ -2164,3 +2164,8 @@ While following up on the blog-pipeline work above (checking whether the 3-5 pos
 - `scripts/prepare_deploy_copy.py` now rewrites `blog/posts-data.js` without bodies in the deploy copy and versions `shared.js`/`shared.css` by content hash, so no site-wide `?v=` bump is needed.
 - Blog posts have no `#hbrands`, so any banner space reservation must also target `.post-hero`/`.blog-hero`.
 - `pgrep -f`/`pkill -f` with a pattern that appears in your own shell command kills that shell.
+
+### 2027-01-01: auto-approval of the daily drafts (owner's request)
+- `agents/content_queue/settings.json`: `auto_approve: true` publishes pending drafts that pass the automatic checks. `publish_unverified: false` holds drafts whose notes say sources are unverified or could not be opened.
+- The cloud drafting environment cannot open most source sites, so its drafts are held until the owner allows network access there.
+- RapidWombat writes first-hand testing claims about SifuFinds ("SifuFinds tracks withdrawal timelines"). `validate()` now refuses them. The 1 January article was rejected for this.
