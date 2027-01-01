@@ -20,7 +20,7 @@
   ],
   "review_notes": "Arithmetic only; all match prices are labelled as made up.",
   "problems": [],
-  "status": "approved",
+  "status": "published",
   "created_at": "2026-12-31T14:47:54.463819+00:00",
   "history": [
     {
@@ -42,7 +42,13 @@
     {
       "at": "2027-01-01T14:45:48.813232+00:00",
       "event": "approved: by Claude on the owner's instruction (1 January 2027): facts checked"
+    },
+    {
+      "at": "2027-01-01T20:51:05.352186+00:00",
+      "event": "published to /blog/implied-probability-betting-odds-explained/"
     }
   ],
-  "search_intent": "A bettor wants to know what odds mean and how much the bookmaker keeps."
+  "search_intent": "A bettor wants to know what odds mean and how much the bookmaker keeps.",
+  "slot": 3,
+  "published_at": "2027-01-01T20:51:05.352151+00:00"
 }
