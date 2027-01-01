@@ -295,7 +295,7 @@ def publish(slot: int, dry_run: bool) -> int:
             problems = validate(item, posts)
             if item.get('source') == 'claude':
                 problems += source_access_problems(item)
-            problems += [f'dead link {u}' for u in dead_links(item['body'])]
+            problems += [f"dead link {u}" for u in dead_links(item["body"])]
             if not problems:
                 if dry_run:
                     print(f"  would publish {item['id']} → /blog/{item['slug']}/")
