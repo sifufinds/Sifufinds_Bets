@@ -2312,3 +2312,11 @@ window.addEventListener('load',function(){applyI18n();syncLangUI();});
   });
   if(read()===null)show();
 })();
+
+// Accessible names for the header country picker and the bookmaker sort control.
+document.addEventListener('DOMContentLoaded',()=>{
+  [['ctySel','Choose your country'],['srt','Sort bookmakers']].forEach(([id,label])=>{
+    const el=document.getElementById(id);
+    if(el&&!el.getAttribute('aria-label'))el.setAttribute('aria-label',label);
+  });
+});

@@ -468,3 +468,18 @@ a.pay-chip{text-decoration:none;color:var(--g);font-weight:700;display:inline-fl
 a.pay-chip:hover{border-color:var(--g)}
 
 @media(max-width:700px){body:has(.feat-bar):not(.sf-ad-ready) #hbrands{margin-bottom:0}}
+
+/* Blog posts have no #hbrands, so the banner lands above the hero: hold its space (layout shift 0.118) */
+body:not(.sf-ad-ready) .post-hero,body:not(.sf-ad-ready) .blog-hero{margin-top:110px}
+@media(max-width:760px){body:not(.sf-ad-ready) .post-hero,body:not(.sf-ad-ready) .blog-hero{margin-top:120px}}
+/* The blog list is drawn by script: keep the footer below the fold until it arrives */
+.blog-bg{min-height:100vh}
+
+/* Contrast (audit 2026-12-31). "html body" outranks the pages' inline styles. */
+html body .bk-meta span,html body .bk-rk,html body .xbtn,html body .faq-arr,html body .fr-label,html body .cbox2 .sec-lbl{color:#6b6b6b}
+html body .sec-bg .breadcrumb,html body .sec-bg .breadcrumb a,html body .sec-bg .breadcrumb span,html body .sec-bg .sec-lbl{color:#5f5f5f}
+html body .fc-stars{color:#b45309}
+html body .badge-new{background:#b91c1c}
+html body .badge-hot,html body .badge-nd{color:#1a1a1a}
+/* Payment chips take a brand colour inline: darken behind the white text */
+html body .pmc{box-shadow:inset 0 0 0 40px rgba(0,0,0,.38)}

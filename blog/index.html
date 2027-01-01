@@ -1165,6 +1165,8 @@ function openArticle(e,id){
   if(e&&(e.ctrlKey||e.metaKey||e.shiftKey||e.button===1))return true;
   const post=_allPosts.find(p=>p.id===id);
   if(!post)return false;
+  // The index carries summaries only: follow the link to the article's own page.
+  if(!post.body)return true;
   const cat=CAT_META[post.category]||{label:post.category,icon:'📰',color:'#666'};
   // Reviews: find brand-specific banner; fallback to any active inline banner
   let inlineBanner=null;
