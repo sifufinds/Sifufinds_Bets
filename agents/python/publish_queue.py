@@ -94,7 +94,12 @@ UNCHECKED_RE = re.compile(r'UNVERIFIED|not opened|network blocked|search excerpt
 def eligible(item: dict, settings: dict) -> bool:
     if item.get('status') == 'approved':
         return True
-    if item.get('status') != 'pending' or not settings.get('auto_approve', False):
+    if not settings.get('auto_approve', False):
+        return False
+    if item.get('status') == 'failed':
+        failures = item.get('problems', [])
+        return bool(failures) and all(p.startswith(('source could not be accessed', 'source unavailable:')) for p in failures)
+    if item.get('status') != 'pending':
         return False
     if item.get('source') == 'rapidwombat' and not settings.get('rapidwombat_republication_rights_confirmed', False):
         return False
