@@ -119,6 +119,10 @@ class PublishQueueTest(unittest.TestCase):
         self.assertFalse(q.eligible({**item, "review_notes": "not opened; network blocked"}, settings))
         self.assertFalse(q.eligible({**item, "sources": []}, settings))
         self.assertFalse(q.eligible({**item, "status": "rejected"}, settings))
+        transient = {**item, "status": "failed", "problems": ["source could not be accessed (URLError): https://example.org"]}
+        self.assertTrue(q.eligible(transient, settings))
+        permanent = {**item, "status": "failed", "problems": ["body under 500 words"]}
+        self.assertFalse(q.eligible(permanent, settings))
         rapid = {**item, "source": "rapidwombat"}
         self.assertFalse(q.eligible(rapid, settings))
         self.assertTrue(q.eligible(rapid, {**settings, "rapidwombat_republication_rights_confirmed": True}))
