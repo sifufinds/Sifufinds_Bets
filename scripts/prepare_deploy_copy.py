@@ -4,10 +4,16 @@
 1. English blog posts list every translation that exists. Pages are generated
    once, so posts translated later never linked back and Google ignored the pair.
 2. The homepage heading carries the current month even before JavaScript runs.
+3. The blog index gets post summaries only. Article bodies made it a 27 MB
+   blocking script; each article has its own page.
+4. shared.js and shared.css are versioned by content, so a change reaches
+   returning visitors without editing thousands of pages.
 
 Usage: prepare_deploy_copy.py --root DIR
 """
 import argparse
+import hashlib
+import json
 import re
 from datetime import datetime, timezone
 from pathlib import Path
@@ -60,12 +66,41 @@ def stamp_month(root: Path, now: datetime) -> bool:
     return new != old
 
 
+CARD_FIELDS = ("id", "slug", "title", "excerpt", "category", "tags", "author", "published_at",
+               "read_time", "image_color", "image_icon", "feature_image", "stars",
+               "bookmaker_featured")
+ASSET_RE = re.compile(r"(shared\.(?:js|css))\?v=[\w-]+")
+
+
+def slim_blog_index(root: Path) -> int:
+    data = json.loads((root / "blog" / "posts.json").read_text(encoding="utf-8"))
+    cards = [{k: post[k] for k in CARD_FIELDS if k in post} for post in data["posts"]]
+    payload = json.dumps({**data, "posts": cards}, ensure_ascii=False, separators=(",", ":"))
+    (root / "blog" / "posts-data.js").write_text(f"window.POSTS_DATA={payload};\n", encoding="utf-8")
+    return len(cards)
+
+
+def version_assets(root: Path) -> int:
+    versions = {name: hashlib.sha1((root / "assets" / name).read_bytes()).hexdigest()[:8]
+                for name in ("shared.js", "shared.css")}
+    changed = 0
+    for page in root.rglob("*.html"):
+        old = page.read_text(encoding="utf-8", errors="surrogateescape")
+        new = ASSET_RE.sub(lambda m: f"{m[1]}?v={versions[m[1]]}", old)
+        if new != old:
+            page.write_text(new, encoding="utf-8", errors="surrogateescape")
+            changed += 1
+    return changed
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--root", type=Path, required=True)
     root = parser.parse_args().root
     print(f"hreflang: rewrote {sync_hreflang(root)} pages")
     print(f"homepage month updated: {stamp_month(root, datetime.now(timezone.utc))}")
+    print(f"blog index: {slim_blog_index(root)} post summaries")
+    print(f"asset versions: rewrote {version_assets(root)} pages")
 
 
 if __name__ == "__main__":

@@ -2158,3 +2158,9 @@ While following up on the blog-pipeline work above (checking whether the 3-5 pos
 - gra.go.ke's TLS certificate expired on 25 July 2026, so link checkers fail on a genuine regulator URL.
 - PageSpeed Insights without a key returned 429 (quota). The US country block also stops US-hosted tools reaching the site.
 - On the owner's Mac the repo `.venv` sits on iCloud-synced Desktop with files offloaded: importing g4f from it hangs. Stub it for local tests.
+
+## 2027-01-01: Audit fixes
+
+- `scripts/prepare_deploy_copy.py` now rewrites `blog/posts-data.js` without bodies in the deploy copy and versions `shared.js`/`shared.css` by content hash, so no site-wide `?v=` bump is needed.
+- Blog posts have no `#hbrands`, so any banner space reservation must also target `.post-hero`/`.blog-hero`.
+- `pgrep -f`/`pkill -f` with a pattern that appears in your own shell command kills that shell.
