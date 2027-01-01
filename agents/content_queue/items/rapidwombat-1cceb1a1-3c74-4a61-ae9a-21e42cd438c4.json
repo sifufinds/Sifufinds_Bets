@@ -24,12 +24,16 @@
   "source": "rapidwombat",
   "cover_image": "",
   "problems": [],
-  "status": "pending",
+  "status": "rejected",
   "created_at": "2027-01-01T02:15:31.731171+00:00",
   "history": [
     {
       "at": "2027-01-01T02:15:31.731188+00:00",
       "event": "queued"
+    },
+    {
+      "at": "2027-01-01T14:45:55.185496+00:00",
+      "event": "rejected: claims SifuFinds tests withdrawals and payments; no such testing is recorded"
     }
   ]
 }
