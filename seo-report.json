@@ -1,9 +1,9 @@
 {
   "date": "2027-01-01",
-  "total": 240,
+  "total": 242,
   "by_severity": {
     "CRITICAL": 0,
-    "HIGH": 1,
+    "HIGH": 3,
     "MEDIUM": 238,
     "INFO": 1
   },
@@ -11,8 +11,20 @@
     {
       "severity": "HIGH",
       "check": "title_length",
+      "page": "premier-league-transfer-window-january-plans-deals-and-battles",
+      "detail": "Title 65 chars (max 60): 'Premier League Transfer Window: January Plans, Deals, and Battles'"
+    },
+    {
+      "severity": "HIGH",
+      "check": "title_length",
       "page": "coupe-caf-tous-les-resultats-de-ce-samedi-betting-tips-senegal",
       "detail": "Title too short (5 chars)"
+    },
+    {
+      "severity": "HIGH",
+      "check": "meta_desc_length",
+      "page": "premier-league-transfer-window-january-plans-deals-and-battles",
+      "detail": "Excerpt 188 chars (max 155)"
     },
     {
       "severity": "MEDIUM",
