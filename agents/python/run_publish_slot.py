@@ -8,7 +8,9 @@ site is at fault and nothing is blamed on the article.
 
 This discards local changes (git reset --hard), so it refuses to run outside CI.
 
-Usage: run_publish_slot.py --slot 1|2|3
+Usage: run_publish_slot.py --slot 1|2|3|due
+"due" tries every slot whose time has passed today, so a late or dropped
+scheduled run is made up by the next one. An empty slot is reported, not failed.
 Exit codes: 0 published or nothing to do, 1 error, 3 slot could not be filled.
 """
 import argparse
@@ -16,11 +18,13 @@ import json
 import os
 import subprocess
 import sys
+from datetime import datetime, timezone
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent.parent
 MAX_ATTEMPTS = 6
 UNFILLED = 3
+SLOT_HOURS = {1: 7, 2: 12, 3: 17}  # UTC
 SITE_PATHS = ("agents/content_queue", "blog", "assets/og", "sitemap*.xml")
 BUILD = (
     "gen_blog_post_pages.py",
@@ -33,6 +37,23 @@ BUILD = (
     "scripts/compliance_check.py",
     "scripts/check_country_count.py",
 )
+
+
+def due_slots(at: datetime) -> list[int]:
+    return [slot for slot, hour in SLOT_HOURS.items() if at.hour >= hour]
+
+
+def run_due(runner, slots: list[int]) -> tuple[int, str, list[str], list[int]]:
+    """Returns (exit code, last published sha or '', failed ids, unfilled slots)."""
+    sha, failed, unfilled = "", [], []
+    for slot in slots:
+        code, published, bad = runner.run(slot)
+        sha, failed = published or sha, failed + bad
+        if code == UNFILLED:
+            unfilled.append(slot)
+        elif code:
+            return code, sha, failed, unfilled
+    return 0, sha, failed, unfilled
 
 
 class Runner:
@@ -108,14 +129,19 @@ class Runner:
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--slot", type=int, choices=(1, 2, 3), required=True)
+    parser.add_argument("--slot", choices=("1", "2", "3", "due"), required=True)
     slot = parser.parse_args().slot
     if not os.getenv("CI"):
         sys.exit("refusing to run outside CI: this resets the working copy")
-    code, sha, failed = Runner().run(slot)
+    unfilled: list[int] = []
+    if slot == "due":
+        code, sha, failed, unfilled = run_due(Runner(), due_slots(datetime.now(timezone.utc)))
+    else:
+        code, sha, failed = Runner().run(int(slot))
     if os.getenv("GITHUB_OUTPUT"):
         with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
-            out.write(f"published_sha={sha}\nfailed_items={' '.join(failed)}\n")
+            out.write(f"published_sha={sha}\nfailed_items={' '.join(failed)}\n"
+                      f"unfilled={' '.join(map(str, unfilled))}\n")
     sys.exit(code)
 
 
