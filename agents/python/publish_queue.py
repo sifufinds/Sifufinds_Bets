@@ -88,16 +88,36 @@ def _shingles(text: str) -> set[tuple]:
 
 FIRST_HAND_RE = re.compile(
     r"SifuFinds[^.]{0,80}\b(tests?|tested|testing|tracks?|tracking|verif(?:y|ies|ied)|validat\w+)\b", re.I)
-UNCHECKED_RE = re.compile(r"UNVERIFIED|could be opened", re.I)
+UNCHECKED_RE = re.compile(r'UNVERIFIED|not opened|network blocked|search excerpt only|could not verify', re.I)
 
 
 def eligible(item: dict, settings: dict) -> bool:
-    """Approved by a person, or pending with auto-approval on and its sources opened."""
-    if item["status"] == "approved":
+    if item.get('status') == 'approved':
         return True
-    if item["status"] != "pending" or not settings.get("auto_approve"):
+    if item.get('status') != 'pending' or not settings.get('auto_approve', False):
         return False
-    return bool(settings.get("publish_unverified")) or not UNCHECKED_RE.search(item.get("review_notes", ""))
+    if item.get('source') == 'rapidwombat' and not settings.get('rapidwombat_republication_rights_confirmed', False):
+        return False
+    if item.get('source') == 'claude' and not item.get('sources'):
+        return False
+    return not UNCHECKED_RE.search(item.get('review_notes', ''))
+
+
+def source_access_problems(item: dict) -> list[str]:
+    problems = []
+    for source in item.get('sources', []):
+        url = source.get('url', '')
+        if not url.startswith(('https://', 'http://')):
+            problems.append(f'invalid source URL: {url!r}')
+            continue
+        try:
+            req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0 SifuFindsSourceCheck/1.0'})
+            with urllib.request.urlopen(req, timeout=15) as response:
+                if response.status != 200 or not response.read(1024 * 1024):
+                    problems.append(f'source unavailable: {url}')
+        except Exception as exc:
+            problems.append(f'source could not be accessed ({type(exc).__name__}): {url}')
+    return problems
 
 
 def validate(item: dict, posts: list[dict]) -> list[str]:
@@ -272,7 +292,10 @@ def publish(slot: int, dry_run: bool) -> int:
                 store({**item, "status": "published", "published_at": ""}, "already on the site")
             continue
         try:
-            problems = validate(item, posts) + [f"dead link {u}" for u in dead_links(item["body"])]
+            problems = validate(item, posts)
+            if item.get('source') == 'claude':
+                problems += source_access_problems(item)
+            problems += [f'dead link {u}' for u in dead_links(item['body'])]
             if not problems:
                 if dry_run:
                     print(f"  would publish {item['id']} → /blog/{item['slug']}/")
