@@ -1,18 +1,14 @@
 name: Publishing Queue — 3 approved articles a day
 
-# Slot 1 RapidWombat (07:10 UTC), slots 2 and 3 Claude (12:10, 17:10 UTC), each
-# with a second try 90 minutes later because GitHub can drop scheduled runs.
-# Publishes only approved items. Approve, reject, retry (approve again) or pause
+# Slot 1 RapidWombat (due 07:00 UTC), slots 2 and 3 Claude (due 12:00, 17:00 UTC).
+# GitHub runs schedules hours late or drops them, so every hourly run fills each
+# slot that is due and still empty today.
+# Publishes only eligible items. Approve, reject, retry (approve again) or pause
 # from the Actions tab with "Run workflow". See docs/OPERATIONS.md.
 
 on:
   schedule:
-    - cron: "10 7 * * *"
-    - cron: "40 8 * * *"
-    - cron: "10 12 * * *"
-    - cron: "40 13 * * *"
-    - cron: "10 17 * * *"
-    - cron: "40 18 * * *"
+    - cron: "17 7-23 * * *"
     - cron: "20 5 * * *"   # collect new drafts before the working day
   workflow_dispatch:
     inputs:
@@ -69,10 +65,8 @@ jobs:
           SCHEDULE: ${{ github.event.schedule }}
         run: |
           case "$SCHEDULE" in
-            "10 7 * * *"|"40 8 * * *") SLOT=1;;
-            "10 12 * * *"|"40 13 * * *") SLOT=2;;
-            "10 17 * * *"|"40 18 * * *") SLOT=3;;
             "20 5 * * *") ACTION=intake;;
+            "17 7-23 * * *") SLOT=due;;
           esac
           echo "slot=$SLOT" >> "$GITHUB_OUTPUT"
 
@@ -98,6 +92,18 @@ jobs:
               queue_change python3 agents/python/queue_intake.py || echo "::warning::draft intake failed"
               python3 agents/python/run_publish_slot.py --slot "$SLOT" ;;
           esac
+
+      - name: Note an empty slot
+        if: steps.queue.outputs.unfilled != ''
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          UNFILLED: ${{ steps.queue.outputs.unfilled }}
+        run: |
+          TITLE="Publishing slot empty ($(date -u +%F) slot $UNFILLED)"
+          COUNT=$(gh issue list --state all --search "\"$TITLE\" in:title" --json number -q length)
+          [ "$COUNT" != "0" ] && exit 0
+          gh issue create --title "$TITLE" \
+            --body "No eligible article for this slot yet. Later runs today try again."
 
       - name: Alert when a slot is missed or an article fails
         if: failure() || steps.queue.outputs.failed_items != ''

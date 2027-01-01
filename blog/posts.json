@@ -1,6 +1,28 @@
 {
   "posts": [
     {
+      "id": "claude-2026-12-31-implied-probability",
+      "category": "betting",
+      "title": "Implied Probability: What Betting Odds Really Say",
+      "slug": "implied-probability-betting-odds-explained",
+      "excerpt": "Turn decimal odds into implied probability, work out the bookmaker's margin and compare prices, with a full worked example.",
+      "body": "Implied probability is the chance of an outcome that a price suggests. With decimal odds, divide 1 by the odds and multiply by 100. Odds of 2.50 imply a 40% chance, because 1 divided by 2.50 is 0.40.\n\n## A quick reference table\n\n| Decimal odds | Implied probability | Return on a stake of 100 |\n|---|---|---|\n| 1.25 | 80% | 125 |\n| 1.50 | 66.7% | 150 |\n| 2.00 | 50% | 200 |\n| 2.50 | 40% | 250 |\n| 4.00 | 25% | 400 |\n| 10.00 | 10% | 1,000 |\n\nThe return includes your stake. The arithmetic is the same in naira, shillings, cedis or rand. Taxes are left out because they differ by market.\n\n## Working out the bookmaker's margin\n\nTake an imaginary football match. These prices are made up to show the method.\n\n| Result | Odds | Implied probability | Stake needed to get 100 back |\n|---|---|---|---|\n| Home | 2.10 | 47.6% | 47.62 |\n| Draw | 3.30 | 30.3% | 30.30 |\n| Away | 3.60 | 27.8% | 27.78 |\n| Total | | 105.7% | 105.70 |\n\nOnly one of the three can happen. Back all of them as shown and you pay 105.70 to receive 100, a certain loss of 5.70. That extra is the margin, also called the overround. As a share of the money staked it is about 5.4%.\n\n## Removing the margin\n\nDivide each percentage by the total, then turn it back into odds by dividing 100 by the result.\n\n| Result | Share after removing margin | Price without margin | Price offered |\n|---|---|---|---|\n| Home | 45.0% | 2.22 | 2.10 |\n| Draw | 28.7% | 3.49 | 3.30 |\n| Away | 26.3% | 3.81 | 3.60 |\n\nOn a 500 naira stake on the home side, 2.10 returns 1,050 naira, while 2.22 would return 1,110. This method spreads the margin evenly, which is a simplification, because a bookmaker may not load every outcome equally.\n\n## Comparing bookmakers\n\nSuppose a second bookmaker offers 2.20, 3.20 and 3.50 on the same match. Its total is 105.3%, a similar margin, but the home price is better and the other two are worse.\n\n| Choice | Total implied probability |\n|---|---|\n| First bookmaker only | 105.7% |\n| Second bookmaker only | 105.3% |\n| Best price from each | 103.5% |\n\nThe best prices are 2.20 for the home side from the second and 3.30 and 3.60 from the first. Checking more than one price before a bet lowers what you pay, although it does not remove the margin. Make sure both markets settle the same way, for example whether extra time counts. You can compare prices on our [odds page](https://sifufinds.com/odds/).\n\n## Why accumulators cost more\n\nMargins multiply. Three legs, each from a market with a 105.7% total, give 1.057 times 1.057 times 1.057, about 1.18. The combined price is shorter than a margin-free one by a much bigger gap than on a single bet. Our [accumulator guide](https://sifufinds.com/guides/accumulator-tips/) looks at this in more detail.\n\n## Practical points for bettors in Africa\n\n- Check whether your app shows decimal or fractional odds before comparing. This article uses decimal.\n- Ask whether a tax is taken from your stake or your winnings, because it changes what you actually receive.\n- Check the licence before the price. A good price is worth nothing if you cannot withdraw.\n\nFor further reading, see this explainer on [how implied probability works in football](https://bettingbrainiac.com/blog-post/?post=understanding-implied-probability-football-odds).\n\n## Keep it in proportion\n\nA price is not a forecast you can rely on. An outcome with an 80% implied probability still fails often enough to matter. Only stake money you can afford to lose, decide your limit before you look at prices, and never raise a stake to win back a loss. Betting is for adults aged 18 and over.\n\n## FAQ\n\n### What probability do odds of 2.00 imply?\n\nThey imply 50%, before allowing for the bookmaker's margin.\n\n### Does a higher price mean better value?\n\nOnly if the real chance is higher than the price implies, and nobody can know that chance with certainty.\n\n### What is an overround?\n\nIt is the amount by which the implied probabilities of every outcome in a market add up to more than 100%.\n",
+      "author": "SifuFinds Editorial Team",
+      "image_color": "#f2c464",
+      "image_icon": "📊",
+      "tags": [
+        "Nigeria",
+        "Kenya",
+        "Ghana"
+      ],
+      "featured": false,
+      "bookmaker_featured": "",
+      "read_time": 4,
+      "published_at": "2027-01-01T20:51:02.202638+00:00",
+      "_source": "claude",
+      "feature_image": "/assets/og/implied-probability-betting-odds-explained.png"
+    },
+    {
       "id": "post-20270101122823-894",
       "category": "football",
       "title": "Premier League Transfer Window: January Plans, Deals",
