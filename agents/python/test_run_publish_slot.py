@@ -3,8 +3,10 @@ import shutil
 import subprocess
 import tempfile
 import unittest
+from datetime import datetime, timezone
 from pathlib import Path
 
+import run_publish_slot as r
 from run_publish_slot import Runner
 
 # Stand-in for publish_queue.py inside the sandbox repo: publishes the first
@@ -108,6 +110,21 @@ class RunnerTest(unittest.TestCase):
 
         code, _, _ = Raced(self.work, ["gate.py"]).run(2)
         self.assertEqual((code, self.published()), (0, ["good"]))
+
+
+class DueSlotTest(unittest.TestCase):
+    def test_a_late_run_makes_up_every_due_slot(self):
+        at = lambda hour: datetime(2027, 1, 1, hour, tzinfo=timezone.utc)
+        self.assertEqual(r.due_slots(at(6)), [])
+        self.assertEqual(r.due_slots(at(12)), [1, 2])
+        self.assertEqual(r.due_slots(at(23)), [1, 2, 3])
+
+    def test_empty_slot_does_not_block_later_ones_or_lose_the_sha(self):
+        class Fake:
+            def run(self, slot):
+                return {1: (r.UNFILLED, "", []), 2: (0, "abc", []), 3: (0, "", [])}[slot]
+
+        self.assertEqual(r.run_due(Fake(), [1, 2, 3]), (0, "abc", [], [1]))
 
 
 if __name__ == "__main__":

@@ -39,6 +39,8 @@ Automatic checks: length, title and description length, slug, near-duplicate tit
 
 Auto-approval (on since 2027-01-01, owner's request): in `agents/content_queue/settings.json`, `auto_approve` publishes pending drafts that pass the automatic checks. Drafts whose notes say their sources are unverified are held unless `publish_unverified` is true. RapidWombat articles claiming SifuFinds tested something are refused. Set `auto_approve` to false to go back to manual approval.
 
+Schedule (2027-01-01): the queue runs hourly from 07:17 to 23:17 UTC and fills every slot that is due and empty, so a late GitHub run catches up.
+
 ### RapidWombat
 The daily pull (06:30 UTC) and the webhook only add articles to the queue. Needs secret `RAPIDWOMBAT_API_KEY`. Confirm your plan's terms allow republication.
 Manual import: save `{"id":..,"title":..,"content":..}` and run `python3 agents/python/agent_rapidwombat_import.py --payload-file file.json --queue`.
