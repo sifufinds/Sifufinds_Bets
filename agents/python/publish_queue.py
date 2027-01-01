@@ -88,42 +88,86 @@ def _shingles(text: str) -> set[tuple]:
 
 FIRST_HAND_RE = re.compile(
     r"SifuFinds[^.]{0,80}\b(tests?|tested|testing|tracks?|tracking|verif(?:y|ies|ied)|validat\w+)\b", re.I)
-UNCHECKED_RE = re.compile(r'UNVERIFIED|not opened|network blocked|search excerpt only|could not verify', re.I)
+UNCHECKED_RE = re.compile(
+    r"\b(unverified|not opened|not accessed|network blocked|search excerpt only|"
+    r"could not verify|unable to verify|verification failed|source unavailable|"
+    r"not independently checked)\b", re.I)
 
 
 def eligible(item: dict, settings: dict) -> bool:
-    if item.get('status') == 'approved':
+    """Apply non-negotiable source and rights gates before approval state."""
+    source = item.get("source")
+    status = item.get("status")
+    if source not in SLOTS.values():
+        return False
+    if source == "rapidwombat" and not settings.get("rapidwombat_republication_rights_confirmed", False):
+        return False
+    if status == "approved":
         return True
-    if not settings.get('auto_approve', False):
+    if not settings.get("auto_approve", False):
         return False
-    if item.get('status') == 'failed':
-        failures = item.get('problems', [])
-        return bool(failures) and all(p.startswith(('source could not be accessed', 'source unavailable:')) for p in failures)
-    if item.get('status') != 'pending':
+    if status == "failed":
+        failures = item.get("problems", [])
+        return bool(failures) and all(
+            p.startswith(("source could not be accessed", "source unavailable:")) for p in failures
+        )
+    if status != "pending":
         return False
-    if item.get('source') == 'rapidwombat' and not settings.get('rapidwombat_republication_rights_confirmed', False):
+    if source == "claude":
+        sources = item.get("sources", [])
+        if not sources or not all(
+            isinstance(src, dict) and src.get("url", "").startswith("https://") and src.get("checked")
+            for src in sources
+        ):
+            return False
+    return not UNCHECKED_RE.search(item.get("review_notes", ""))
+
+
+def _public_https_url(url: str) -> bool:
+    """Reject non-HTTPS, credential-bearing, local and private-literal source URLs."""
+    from ipaddress import ip_address
+    from urllib.parse import urlsplit
+
+    try:
+        parsed = urlsplit(url)
+        if parsed.scheme != "https" or not parsed.hostname or parsed.username or parsed.password:
+            return False
+        host = parsed.hostname.rstrip(".").lower()
+        if host in {"localhost", "localhost.localdomain"} or host.endswith(".localhost") or host.endswith(".local"):
+            return False
+        try:
+            address = ip_address(host)
+        except ValueError:
+            return True
+        return address.is_global
+    except ValueError:
         return False
-    if item.get('source') == 'claude' and not item.get('sources'):
-        return False
-    return not UNCHECKED_RE.search(item.get('review_notes', ''))
 
 
 def source_access_problems(item: dict) -> list[str]:
     problems = []
-    for source in item.get('sources', []):
-        url = source.get('url', '')
-        if not url.startswith(('https://', 'http://')):
-            problems.append(f'invalid source URL: {url!r}')
+    for source in item.get("sources", []):
+        url = source.get("url", "") if isinstance(source, dict) else ""
+        if not _public_https_url(url):
+            problems.append(f"invalid or non-public HTTPS source URL: {url!r}")
             continue
         try:
-            req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0 SifuFindsSourceCheck/1.0'})
+            req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 SifuFindsSourceCheck/1.0"})
             with urllib.request.urlopen(req, timeout=15) as response:
-                if response.status != 200 or not response.read(1024 * 1024):
-                    problems.append(f'source unavailable: {url}')
+                final_url = response.geturl()
+                if not _public_https_url(final_url):
+                    problems.append(f"source redirected to an invalid URL: {url}")
+                    continue
+                if not 200 <= response.status < 300 or not response.read(1024 * 1024):
+                    problems.append(f"source unavailable: {url}")
+        except urllib.error.HTTPError as exc:
+            if exc.code in (408, 425, 429, 500, 502, 503, 504):
+                problems.append(f"source could not be accessed ({type(exc).__name__}): {url}")
+            else:
+                problems.append(f"source unavailable: {url}")
         except Exception as exc:
-            problems.append(f'source could not be accessed ({type(exc).__name__}): {url}')
+            problems.append(f"source could not be accessed ({type(exc).__name__}): {url}")
     return problems
-
 
 def validate(item: dict, posts: list[dict]) -> list[str]:
     """Automatic checks only. Factual accuracy is what the human approval is for."""
