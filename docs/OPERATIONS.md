@@ -34,12 +34,11 @@ The two-hourly evergreen writer (`agent_priority_content.yml`) is manual-only.
 Actions tab > "Publishing Queue" > Run workflow. Choose `list`, `approve` (paste the item id), `reject` or `publish`. Or locally: `python3 agents/python/publish_queue.py list`.
 Drafts are JSON files in `agents/content_queue/items/`. The repo is public, so drafts are visible there before publication. Each file keeps its own history.
 
-Before approving, a person checks: facts against the listed sources, offers and licence statements, right to publish (RapidWombat), originality and usefulness.
-Automatic checks: length, title and description length, slug, near-duplicate title or body, relevance, banned wording, internal link and dated sources (Claude), dead external links.
+Automatic checks run before every publication: length, title and description length, slug, near-duplicate title or body, relevance, banned wording, internal link and dated sources (Claude), reachable cited sources, and dead external links. These checks reduce risk but do not prove factual accuracy or independently validate every claim. Do not write first-hand testing claims unless SifuFinds has recorded that testing.
 
 **Automatic publishing is enabled.** Pending Claude drafts can publish without manual approval when `auto_approve` is true, their review notes do not disclose unverified or blocked research, every cited source URL can be fetched successfully at publish time, and all content, duplicate and compliance checks pass. A source date in JSON is not proof of access: the publisher fetches each cited URL itself. If a source is blocked or temporarily unavailable, the item is marked failed and retried automatically on later hourly runs; permanent content or compliance failures remain held. `publish_unverified` must remain false.
 
-RapidWombat slot 1 is automatically held until `rapidwombat_republication_rights_confirmed` is set to true after the account's commercial terms have been checked. API access alone does not establish republication rights. The publisher also rejects unsupported first-hand claims that SifuFinds tested or verified a service. Set `paused` to true to stop all slots; set `auto_approve` to false to require manual approvals.
+RapidWombat slot 1 is held unless `rapidwombat_republication_rights_confirmed` is true. The owner has confirmed that the subscription terms permit commercial republication; keep this flag true only while that permission remains valid. The rights gate applies even to manually approved items. API access alone does not establish republication rights. The publisher also rejects unsupported first-hand claims that SifuFinds tested or verified a service. Set `paused` to true to stop all slots; set `auto_approve` to false to require manual approvals.
 
 Schedule (2027-01-01): the queue runs hourly from 07:17 to 23:17 UTC and fills every slot that is due and empty, so a late GitHub run catches up.
 
@@ -49,7 +48,7 @@ Manual import: save `{"id":..,"title":..,"content":..}` and run `python3 agents/
 
 ### Claude drafts
 No paid LLM API is used by this repo. Drafts come from the daily scheduled task described in `docs/DRAFTING.md`, or a Claude Code session, following these rules:
-pick from Search Console queries and gaps in existing pages; check `posts.json` for the same intent; verify time-sensitive facts at the source and record url and date in `sources`; follow `CONTENT-RULEBOOK.md` and the voice rules in `CLAUDE.md`; add with `publish_queue.py add draft.json`. Never approve your own drafts.
+pick from Search Console queries and gaps in existing pages; check `posts.json` for the same intent; verify time-sensitive facts at the source and record url and date in `sources`; follow `CONTENT-RULEBOOK.md` and the voice rules in `CLAUDE.md`; add with `publish_queue.py add draft.json`. Do not mark a draft approved merely to bypass automated checks. Automatic publishing is the normal path for eligible drafts.
 Draft fields: id, source, title, slug, excerpt, body (markdown), author, category, tags, sources, search_intent, review_notes.
 Set `updates` to an existing post's slug to rewrite that post in place instead of creating a competing page.
 
