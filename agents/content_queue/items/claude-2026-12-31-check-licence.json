@@ -41,7 +41,7 @@
   ],
   "review_notes": "UPDATES the existing article, which still names Kenya's replaced board and Nigeria's federal commission. Before approving: (1) The GRA list was read with certificate checking off because the site's certificate expired on 25 July 2026. (2) Ghana 2026 end date comes from data/licence_register.json, checked 25 Dec.",
   "problems": [],
-  "status": "approved",
+  "status": "published",
   "created_at": "2026-12-31T14:47:47.110720+00:00",
   "history": [
     {
@@ -63,8 +63,14 @@
     {
       "at": "2027-01-01T14:45:45.297496+00:00",
       "event": "approved: by Claude on the owner's instruction (1 January 2027): facts checked"
+    },
+    {
+      "at": "2027-01-01T19:49:00.525745+00:00",
+      "event": "published to /blog/how-to-choose-safe-licensed-betting-site-africa/"
     }
   ],
   "updates": "how-to-choose-safe-licensed-betting-site-africa",
-  "search_intent": "A bettor wants to verify that a site is licensed before depositing."
+  "search_intent": "A bettor wants to verify that a site is licensed before depositing.",
+  "slot": 2,
+  "published_at": "2027-01-01T19:49:00.525716+00:00"
 }
