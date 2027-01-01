@@ -37,7 +37,9 @@ Drafts are JSON files in `agents/content_queue/items/`. The repo is public, so d
 Before approving, a person checks: facts against the listed sources, offers and licence statements, right to publish (RapidWombat), originality and usefulness.
 Automatic checks: length, title and description length, slug, near-duplicate title or body, relevance, banned wording, internal link and dated sources (Claude), dead external links.
 
-Auto-approval (on since 2027-01-01, owner's request): in `agents/content_queue/settings.json`, `auto_approve` publishes pending drafts that pass the automatic checks. Drafts whose notes say their sources are unverified are held unless `publish_unverified` is true. RapidWombat articles claiming SifuFinds tested something are refused. Set `auto_approve` to false to go back to manual approval.
+**Automatic publishing is enabled.** Pending Claude drafts can publish without manual approval when `auto_approve` is true, their review notes do not disclose unverified or blocked research, every cited source URL can be fetched successfully at publish time, and all content, duplicate and compliance checks pass. A source date in JSON is not proof of access: the publisher fetches each cited URL itself. If a source is blocked or unavailable, the item is marked failed and is not published. `publish_unverified` must remain false.
+
+RapidWombat slot 1 is automatically held until `rapidwombat_republication_rights_confirmed` is set to true after the account's commercial terms have been checked. API access alone does not establish republication rights. The publisher also rejects unsupported first-hand claims that SifuFinds tested or verified a service. Set `paused` to true to stop all slots; set `auto_approve` to false to require manual approvals.
 
 Schedule (2027-01-01): the queue runs hourly from 07:17 to 23:17 UTC and fills every slot that is due and empty, so a late GitHub run catches up.
 
