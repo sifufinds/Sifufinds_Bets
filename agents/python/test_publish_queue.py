@@ -17,7 +17,7 @@ DRAFT = {"id": "claude-test", "source": "claude", "title": "How accumulator odds
 class PublishQueueTest(unittest.TestCase):
     def setUp(self):
         root = Path(tempfile.mkdtemp())
-        (root / "settings.json").write_text('{"paused": false}')
+        (root / "settings.json").write_text('{"paused": false, "auto_approve": true, "rapidwombat_republication_rights_confirmed": true}')
         self.saved = []
         for patch in (mock.patch.object(q, "QUEUE", root),
                       mock.patch.object(agent_sports_blog, "load_posts", lambda: list(self.saved)),
@@ -126,13 +126,27 @@ class PublishQueueTest(unittest.TestCase):
         rapid = {**item, "source": "rapidwombat"}
         self.assertFalse(q.eligible(rapid, settings))
         self.assertTrue(q.eligible(rapid, {**settings, "rapidwombat_republication_rights_confirmed": True}))
+        self.assertFalse(q.eligible({**rapid, "status": "approved"}, settings))
+        self.assertTrue(q.eligible({**rapid, "status": "approved"}, {**settings, "rapidwombat_republication_rights_confirmed": True}))
         self.assertTrue(q.eligible({**item, "status": "approved"}, settings))
+        for note in ("unable to verify", "not independently checked", "verification failed"):
+            self.assertFalse(q.eligible({**item, "review_notes": note}, settings))
 
     def test_source_access_check_rejects_invalid_and_unreachable_sources(self):
         self.assertTrue(q.source_access_problems({"sources": [{"url": "not-a-url"}]}))
         with mock.patch("publish_queue.urllib.request.urlopen", side_effect=OSError("blocked")):
             problems = q.source_access_problems({"sources": [{"url": "https://example.org"}]})
         self.assertIn("could not be accessed", problems[0])
+        for url in ("http://example.org", "https://localhost/admin", "https://127.0.0.1/"):
+            self.assertTrue(q.source_access_problems({"sources": [{"url": url}]}))
+        response = mock.MagicMock()
+        response.status = 200
+        response.geturl.return_value = "http://127.0.0.1/internal"
+        response.read.return_value = b"content"
+        response.__enter__.return_value = response
+        with mock.patch("publish_queue.urllib.request.urlopen", return_value=response):
+            problems = q.source_access_problems({"sources": [{"url": "https://example.org"}]})
+        self.assertIn("redirected to an invalid URL", problems[0])
 
     def test_rapidwombat_testing_claims_are_caught(self):
         self.assertTrue(q.FIRST_HAND_RE.search("SifuFinds tracks withdrawal times"))
