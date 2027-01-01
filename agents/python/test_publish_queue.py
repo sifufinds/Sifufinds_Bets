@@ -112,14 +112,23 @@ class PublishQueueTest(unittest.TestCase):
         problems = " | ".join(q.validate({**DRAFT, "updates": DRAFT["slug"]}, []))
         self.assertIn("nothing to update", problems)
 
-    def test_auto_approval_takes_checked_drafts_only(self):
-        item = {"status": "pending", "review_notes": "Sources opened."}
-        on = {"auto_approve": True}
-        self.assertTrue(q.eligible(item, on))
-        self.assertFalse(q.eligible(item, {}))
-        self.assertFalse(q.eligible({**item, "review_notes": "UNVERIFIED SOURCES: x"}, on))
-        self.assertTrue(q.eligible({**item, "review_notes": "UNVERIFIED"}, {**on, "publish_unverified": True}))
-        self.assertFalse(q.eligible({**item, "status": "rejected"}, on))
+    def test_auto_approval_requires_source_notes_and_rapidwombat_rights(self):
+        item = {"status": "pending", "source": "claude", "sources": [{"url": "https://example.org"}], "review_notes": "Sources opened."}
+        settings = {"auto_approve": True, "publish_unverified": False}
+        self.assertTrue(q.eligible(item, settings))
+        self.assertFalse(q.eligible({**item, "review_notes": "not opened; network blocked"}, settings))
+        self.assertFalse(q.eligible({**item, "sources": []}, settings))
+        self.assertFalse(q.eligible({**item, "status": "rejected"}, settings))
+        rapid = {**item, "source": "rapidwombat"}
+        self.assertFalse(q.eligible(rapid, settings))
+        self.assertTrue(q.eligible(rapid, {**settings, "rapidwombat_republication_rights_confirmed": True}))
+        self.assertTrue(q.eligible({**item, "status": "approved"}, settings))
+
+    def test_source_access_check_rejects_invalid_and_unreachable_sources(self):
+        self.assertTrue(q.source_access_problems({"sources": [{"url": "not-a-url"}]}))
+        with mock.patch("publish_queue.urllib.request.urlopen", side_effect=OSError("blocked")):
+            problems = q.source_access_problems({"sources": [{"url": "https://example.org"}]})
+        self.assertIn("could not be accessed", problems[0])
 
     def test_rapidwombat_testing_claims_are_caught(self):
         self.assertTrue(q.FIRST_HAND_RE.search("SifuFinds tracks withdrawal times"))
