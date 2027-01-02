@@ -1,13 +1,19 @@
 {
   "date": "2027-01-02",
-  "total": 240,
+  "total": 241,
   "by_severity": {
     "CRITICAL": 0,
-    "HIGH": 1,
+    "HIGH": 2,
     "MEDIUM": 238,
     "INFO": 1
   },
   "issues": [
+    {
+      "severity": "HIGH",
+      "check": "title_length",
+      "page": "january-transfer-moves-sylla-yildiz-lewis-skelly-leif-davis",
+      "detail": "Title 66 chars (max 60): 'January Transfer Moves: Sylla, Yildiz, Lewis-Skelly and Leif Davis'"
+    },
     {
       "severity": "HIGH",
       "check": "title_length",
