@@ -27,12 +27,16 @@
     "banned wording: guaranteed\\s+win",
     "claims SifuFinds tested or verified something; no such testing is recorded"
   ],
-  "status": "pending",
+  "status": "failed",
   "created_at": "2027-01-02T02:15:37.316202+00:00",
   "history": [
     {
       "at": "2027-01-02T02:15:37.316222+00:00",
       "event": "queued"
+    },
+    {
+      "at": "2027-01-02T14:42:20.925672+00:00",
+      "event": "failed validation"
     }
   ]
 }
