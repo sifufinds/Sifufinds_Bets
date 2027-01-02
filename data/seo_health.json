@@ -1,16 +1,17 @@
 {
   "date": "2027-01-02",
-  "fixes_applied": 4,
+  "fixes_applied": 5,
   "warnings": 2,
   "fixes": [
+    "llms.txt: Last Updated \u2192 2027-01-02, blog post count refreshed",
     "Blog HTML: refreshed dateModified on 2197 stale pages",
-    "Blog HTML regenerated: \u2705 blog archive: 2739 posts across 28 pages; hub updated=False",
+    "Blog HTML regenerated: \u2705 blog archive: 2740 posts across 28 pages; hub updated=False",
     "Sitemap regenerated:   \u2713  sitemap.xml (index) \u2014 7 child sitemaps, 2981 total URLs",
     "Crawler pings sent (Google, Bing, Yandex)"
   ],
   "warnings_list": [
-    "657 posts below 900 words: implied-probability-betting-odds-explained, premier-league-transfer-window-january-plans-deals-and-battles, oyo-lg-poll-apm-wins-all-33-councils-nigeria-betting-guide, cfp-quarterfinals-man-utd-turnaround-betting-insights, rugby-news-beirne-munster-slade-springboks-betting-guide...",
-    "513 posts missing FAQ section: premier-league-transfer-window-january-plans-deals-and-battles, cfp-quarterfinals-man-utd-turnaround-betting-insights, rugby-news-beirne-munster-slade-springboks-betting-guide, premier-league-boxing-day-betting-analysis, sam-kerr-returns-chelsea-betting-angle"
+    "658 posts below 900 words: january-transfer-moves-sylla-yildiz-lewis-skelly-leif-davis, implied-probability-betting-odds-explained, premier-league-transfer-window-january-plans-deals-and-battles, oyo-lg-poll-apm-wins-all-33-councils-nigeria-betting-guide, cfp-quarterfinals-man-utd-turnaround-betting-insights...",
+    "514 posts missing FAQ section: january-transfer-moves-sylla-yildiz-lewis-skelly-leif-davis, premier-league-transfer-window-january-plans-deals-and-battles, cfp-quarterfinals-man-utd-turnaround-betting-insights, rugby-news-beirne-munster-slade-springboks-betting-guide, premier-league-boxing-day-betting-analysis"
   ],
   "status": "warnings"
 }
